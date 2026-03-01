@@ -1,0 +1,63 @@
+@startuml SharedBusinessServices
+!theme plain
+
+title Shared Business Services
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam roundcorner 8
+
+skinparam package {
+    BackgroundColor #F0F2F8
+    BorderColor #5C6BC0
+    BorderThickness 2
+    FontColor #283593
+    FontSize 14
+    FontStyle bold
+    stereotypeFontSize 0
+}
+
+skinparam rectangle {
+    BorderThickness 1.5
+    FontSize 11
+    FontColor #263238
+}
+
+skinparam database {
+    BackgroundColor #FFF3E0
+    BorderColor #E65100
+    FontColor #37474F
+    FontSize 11
+}
+
+skinparam queue {
+    BackgroundColor #FCE4EC
+    BorderColor #C62828
+    FontColor #37474F
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #546E7A
+    FontColor #455A64
+    FontSize 10
+    Thickness 1.5
+}
+
+top to bottom direction
+
+package "Shared Business Services" {
+    rectangle "**Holdings**\nQuery layer for balances,\ntransactions, contracts" as Holdings #B3E5FC
+    database "Holdings DB\n(NoSQL)" as HDB
+    rectangle "**Party**\nCustomer data proxy\nfor modular solutions" as Party #B3E5FC
+    database "Party DB\n(NoSQL)" as PDB
+
+    Holdings --> HDB : Reads/Writes
+    Party --> PDB : Reads/Writes
+}
+
+PubSubBroker -[#E91E63]-> Holdings : <color:#E91E63>Ingests Holdings Data</color>
+PubSubBroker -[#E91E63]-> Party : <color:#E91E63>Ingests Party Data</color>
+EventStore -[#E91E63]-> PubSubBroker : <color:#E91E63>Publishes Events</color>
+
+@enduml

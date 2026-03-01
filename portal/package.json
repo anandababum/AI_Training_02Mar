@@ -1,0 +1,15 @@
+{
+  "name": "hdfc-temenos-portal",
+  "version": "1.0.0",
+  "description": "HDFC Bank Temenos Composable Banking Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "stripe": "^14.21.0"
+  }
+}

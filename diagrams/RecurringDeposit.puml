@@ -1,0 +1,115 @@
+@startuml RecurringDeposit
+!theme plain
+
+title <b>Recurring Deposit Installment</b>\n<size:11><color:#546E7A>Auto-Debit from CASA via Adapter Pattern</color></size>
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 8
+skinparam maxmessagesize 280
+skinparam responseMessageBelowArrow true
+
+skinparam sequence {
+    ArrowColor #4A6FA5
+    LifeLineBorderColor #B0BEC5
+    LifeLineBackgroundColor #F5F7FA
+    ParticipantBorderThickness 1.5
+    GroupBorderColor #5C6BC0
+    GroupBackgroundColor #E8EAF6
+    DividerBorderColor #546E7A
+    DividerBackgroundColor #ECEFF1
+    DividerFontColor #37474F
+    DividerFontStyle bold
+}
+
+skinparam participant {
+    FontColor #263238
+    FontSize 12
+    padding 10
+}
+
+skinparam note {
+    BackgroundColor #FFF8E1
+    BorderColor #FFB300
+    FontColor #37474F
+    FontSize 11
+}
+
+actor "Scheduler\n(Batch)" as Scheduler #E3F2FD
+participant "Deposits\nService" as Deposits #E1BEE7
+queue "Inbox\nTopic" as InboxTopic #F8BBD0
+database "Event\nStore" as EventStore #FFCDD2
+queue "Event\nTopic" as EventTopic #F8BBD0
+participant "Adapter" as Adapter #BBDEFB
+participant "Account\nSystem" as AccSys #FFE0B2
+database "Holdings\n(Query)" as Holdings #B3E5FC
+
+== Phase 1: Periodic Installment Trigger ==
+
+Scheduler -> Deposits : Trigger Auto-Debit\n(rdId, amount, casaAccId)
+activate Deposits #E1BEE7
+
+Deposits -[#78909C]> Deposits : Verify RD Status (Active)
+Deposits -[#78909C]> Deposits : Validate Installment Date
+Deposits -[#78909C]> Deposits : Set Status: INSTALLMENT_PENDING
+
+Deposits -[#E91E63]> InboxTopic : Publish "requestInstallmentDebit"
+Deposits --[#43A047]> Scheduler : Installment Request Queued
+deactivate Deposits
+
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish
+deactivate EventStore
+
+== Phase 2: CASA Debit ==
+
+EventTopic -[#E91E63]> Adapter : Consume "requestInstallmentDebit"
+activate Adapter #BBDEFB
+Adapter -[#78909C]> Adapter : Transform & Route
+Adapter -> AccSys : POST Debit CASA (Amount)
+activate AccSys #FFE0B2
+AccSys -[#78909C]> AccSys : Process Debit
+AccSys -[#E91E63]> InboxTopic : Publish "installmentDebited"
+AccSys --[#43A047]> Adapter : Debit Successful
+deactivate AccSys
+deactivate Adapter
+
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish "installmentDebited"
+deactivate EventStore
+
+== Phase 3: RD Balance Update ==
+
+EventTopic -[#E91E63]> Adapter : Consume "installmentDebited"
+activate Adapter #BBDEFB
+Adapter -[#78909C]> Adapter : Transform for RD Credit
+Adapter -> Deposits : POST Credit Installment\n(rdId, amount)
+activate Deposits #E1BEE7
+Deposits -[#78909C]> Deposits : Update RD Principal Balance
+Deposits -[#E91E63]> InboxTopic : Publish "installmentCredited"
+Deposits --[#43A047]> Adapter : Credit Confirmed
+deactivate Deposits
+deactivate Adapter
+
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish "installmentCredited"
+deactivate EventStore
+
+EventTopic -[#E91E63]> Holdings : Update RD Balance
+activate Holdings #B3E5FC
+Holdings -[#78909C]> Holdings : Update RD & CASA Balances
+deactivate Holdings
+
+note over Scheduler,Holdings
+  **Key Points:**
+  1. Three-phase flow: Trigger → Debit CASA → Credit RD
+  2. Same Adapter pattern as TD funding (event-driven cross-service)
+  3. GL postings: Debit CASA / Credit RD for each installment
+  4. Notification sent to customer on successful installment
+end note
+
+@enduml

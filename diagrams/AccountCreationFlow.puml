@@ -1,0 +1,90 @@
+@startuml AccountCreation
+!theme plain
+
+title <b>Account Creation Flow</b>\n<size:11><color:#546E7A>Deposits Service Event-Driven Architecture</color></size>
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 8
+skinparam maxmessagesize 280
+skinparam responseMessageBelowArrow true
+
+skinparam sequence {
+    ArrowColor #4A6FA5
+    LifeLineBorderColor #B0BEC5
+    LifeLineBackgroundColor #F5F7FA
+    ParticipantBorderThickness 1.5
+    GroupBorderColor #5C6BC0
+    GroupBackgroundColor #E8EAF6
+    DividerBorderColor #546E7A
+    DividerBackgroundColor #ECEFF1
+    DividerFontColor #37474F
+    DividerFontStyle bold
+}
+
+skinparam participant {
+    FontColor #263238
+    FontSize 12
+    padding 10
+}
+
+skinparam note {
+    BackgroundColor #FFF8E1
+    BorderColor #FFB300
+    FontColor #37474F
+    FontSize 11
+}
+
+actor "Client" as Client #E3F2FD
+participant "Deposits\nAPI" as API #C8E6C9
+participant "Deposits\nService" as Deposits #E1BEE7
+queue "Inbox\nTopic" as InboxTopic #F8BBD0
+database "Event\nStore" as EventStore #FFCDD2
+queue "Event\nTopic" as EventTopic #F8BBD0
+database "Holdings\n(Query)" as Holdings #B3E5FC
+
+group Step 1: Create Account
+  Client -> API : POST /deposits/accounts\n(partyId, productId, currency)
+  activate API #C8E6C9
+  API -> Deposits : Create Account
+  activate Deposits #E1BEE7
+  Deposits -[#78909C]> Deposits : Validate & Process\nAccount Creation
+  Deposits --[#43A047]> API : Account Created
+  deactivate Deposits
+  API --[#43A047]> Client : Account Created Response\n(accountId, status)
+  deactivate API
+end
+
+group Step 2: Event Publishing
+  Deposits -[#E91E63]> InboxTopic : Publish "AccountCreated" Event\n(ms-eventstore-inbox-topic)
+  InboxTopic -[#E91E63]> EventStore : Consume Event
+  activate EventStore #FFCDD2
+  EventStore -[#78909C]> EventStore : Persist Event
+  EventStore -[#E91E63]> EventTopic : Republish to deposits-event-topic
+  deactivate EventStore
+end
+
+group Step 3: Holdings Update
+  EventTopic -[#E91E63]> Holdings : Account Creation Event
+  activate Holdings #B3E5FC
+  Holdings -[#78909C]> Holdings : Update Holdings Data
+  deactivate Holdings
+end
+
+group Step 4: Query Account
+  Client -> Holdings : GET /holdings/accounts/{accountId}
+  activate Holdings #B3E5FC
+  Holdings --[#43A047]> Client : Account Details\n(balance, status, product)
+  deactivate Holdings
+end
+
+note over Client,Holdings
+  **Key Points:**
+  1. Deposits Service is the system of record (writes)
+  2. Events flow through Inbox Topic → Event Store → Event Topic
+  3. Holdings is the query layer (reads) updated asynchronously
+  4. CQRS pattern: writes go to Deposits, reads from Holdings
+end note
+
+@enduml

@@ -1,0 +1,228 @@
+@startuml BIAN Operations and Execution
+
+title <b>BIAN Operations and Execution</b>\n<size:11><color:#546E7A>v12.0 Business Area</color></size>
+
+!theme plain
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam roundcorner 8
+
+skinparam package {
+    BackgroundColor #F0F2F8
+    BorderColor #5C6BC0
+    BorderThickness 2
+    FontColor #283593
+    FontSize 13
+    FontStyle bold
+    stereotypeFontSize 0
+}
+
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #78909C
+    BorderThickness 1.5
+    HeaderBackgroundColor #E8EAF6
+    FontColor #263238
+    FontSize 11
+    AttributeFontSize 10
+    AttributeFontColor #37474F
+}
+
+skinparam arrow {
+    Color #546E7A
+    FontColor #455A64
+    FontSize 10
+    Thickness 1.5
+}
+
+' Row 1 - Core Products
+together {
+  package "Deposits & Accounts" as DEP {
+    class "Deposits & Accounts <color:#0000CC>(Temenos: Deposits module)</color>" as DEP_SVC {
+      <color:#0000CC>Current Account</color>
+      <color:#0000CC>Savings Account</color>
+      <color:#0000CC>Term Deposit</color>
+      <color:#0000CC>Multicurrency Account</color>
+      <color:#0000CC>Standing Order</color>
+      Virtual Account
+      <color:#0000CC>Internal Bank Account</color>
+    }
+  }
+
+  package "Retail Lending" as RETAIL_LENDING_PKG {
+    class "Retail Lending <color:#0000CC>(Temenos: Lending module)</color>" as RETAIL_LENDING {
+      <color:#0000CC>Consumer Loan</color>
+      <color:#0000CC>Mortgage Loan</color>
+      <color:#0000CC>Merchandising Loan</color>
+      Leasing
+    }
+  }
+}
+
+' Row 2 - Payments
+together {
+  package "Payments" as PAYMENTS {
+    class "Payment Services <color:#0000CC>(Temenos: Payments Hub)</color>" as PAY {
+      <color:#0000CC>Payment Order</color>
+      <color:#0000CC>Payment Execution</color>
+      <color:#0000CC>Financial Message Analysis</color>
+      Financial Gateway
+      Central Cash Handling
+      Card Financial Settlement
+      Card eCommerce Gateway
+      Card Clearing
+      ACH Operations
+      <color:#0000CC>Cheque Processing</color>
+      <color:#0000CC>Payment Instruction</color>
+      <color:#0000CC>Direct Debit</color>
+    }
+  }
+
+  package "Pricing" as PRICING_PKG {
+    class "Pricing <color:#0000CC>(Temenos: Pricing)</color>" as PRICING {
+      <color:#0000CC>Discount Pricing</color>
+      <color:#0000CC>Special Pricing Conditions</color>
+      <color:#0000CC>Product Pricing</color>
+      <color:#0000CC>Rate Management</color>
+    }
+  }
+}
+
+' Row 3 - Corporate Products
+together {
+  package "Corporate Deposits" as CORP_BANKING_PKG {
+    class "Corporate Deposits" as CORP {
+      Corporate Current Account
+      Cash Management And Account Services
+      Cash Concentration
+      Notional Pooling
+      Corporate Payroll Services
+    }
+  }
+
+  package "Corporate Lending" as CORP_LENDING_PKG {
+    class "Corporate Lending" as CORP_LENDING {
+      Corporate Loan
+      Syndicated Loan
+      Syndicate Management
+      Project Finance
+      Corporate Lease
+    }
+  }
+}
+
+' Row 4 - Investment & Cards
+together {
+  package "Investment Management" as INVESTMENT {
+    class "Investment Services" as INVEST {
+      Investment Portfolio Planning
+      Investment Portfolio Analysis
+      Investment Portfolio Management
+      Investment Account
+      eTrading Workbench
+    }
+  }
+
+  package "Cards" as CARDS {
+    class "Card Services" as CARD_SVC {
+      Credit Card
+      Card Authorization
+      Card Transaction Capture
+      Merchant Relations
+      Merchant Acquiring Facility
+      Credit Card Position Keeping
+    }
+  }
+}
+
+' Row 5 - Account Management & Operations Support
+together {
+  package "Account Management" as ACCT_MGMT {
+    class "Account Services" as ACCT {
+      <color:#0000CC>Position Keeping</color>
+      <color:#7B1FA2><i>Position Keeping (Temenos: Unified Ledger - Planned)</i></color>
+      <color:#0000CC>Position Management (Temenos: Deposits/Lending modules)</color>
+      Reward Points Account
+      Product Combination
+      Customer Position
+      Account Reconciliation
+      Transaction Engine
+    }
+  }
+
+  package "Operational Services" as OPS_SVC {
+    class "Operations Support" as OPS {
+      Open Item Management
+      Issued Device Tracking
+      Issued Device Administration
+      <color:#0000CC>Disbursement (Temenos: Lending Module)</color>
+      Delinquent Account Handling
+      Customer Billing
+      Processing Order
+    }
+  }
+}
+
+' Row 6 - Trade & Collateral
+together {
+  package "Trade Banking" as TRADE {
+    class "Trade Finance" as TRADE_FIN {
+      Letter of Credit
+      Bank Guarantee
+      Factoring
+      Documentary Collections
+    }
+  }
+
+  package "Limits & Collateral" as LIMITS_COLLATERAL_PKG {
+    class "Limits & Collateral" as LIMITS_COLLATERAL {
+      Credit Management
+      Collateral Asset Administration
+      Guarantee
+      Exposure Management
+      Credit Line Management
+      Credit Facility
+    }
+  }
+}
+
+' Row 7 - Wholesale Trading (Not Offered)
+together {
+  package "Wholesale Trading" as WHOLESALE_TRADING {
+    class "Trading Operations" as TRADING_OPS {
+      Trading Book Oversight
+      Trading Models
+      Dealer Desk
+      Quote Management
+      Suitability Checking
+      Credit Risk Operations
+    }
+
+    class "Market Operations" as MARKET_OPS {
+      Market Making
+      ECM and DCM
+      Program Trading
+      Trader Position Operations
+      Market Order
+      Market Order Execution
+    }
+  }
+}
+
+' Layout positioning
+DEP -[hidden]right- RETAIL_LENDING_PKG
+PAYMENTS -[hidden]right- PRICING_PKG
+CORP_BANKING_PKG -[hidden]right- CORP_LENDING_PKG
+INVESTMENT -[hidden]right- CARDS
+ACCT_MGMT -[hidden]right- OPS_SVC
+TRADE -[hidden]right- LIMITS_COLLATERAL_PKG
+
+DEP -[hidden]down- PAYMENTS
+PAYMENTS -[hidden]down- CORP_BANKING_PKG
+CORP_BANKING_PKG -[hidden]down- INVESTMENT
+INVESTMENT -[hidden]down- ACCT_MGMT
+ACCT_MGMT -[hidden]down- TRADE
+TRADE -[hidden]down- WHOLESALE_TRADING
+
+@enduml

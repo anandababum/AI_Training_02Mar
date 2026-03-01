@@ -1,0 +1,118 @@
+@startuml PrematureClosure
+!theme plain
+
+title <b>Premature TD Closure with Penalty</b>\n<size:11><color:#546E7A>Early Withdrawal with Pricing-Driven Penalty Calculation</color></size>
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 8
+skinparam maxmessagesize 280
+skinparam responseMessageBelowArrow true
+
+skinparam sequence {
+    ArrowColor #4A6FA5
+    LifeLineBorderColor #B0BEC5
+    LifeLineBackgroundColor #F5F7FA
+    ParticipantBorderThickness 1.5
+    GroupBorderColor #5C6BC0
+    GroupBackgroundColor #E8EAF6
+    DividerBorderColor #546E7A
+    DividerBackgroundColor #ECEFF1
+    DividerFontColor #37474F
+    DividerFontStyle bold
+}
+
+skinparam participant {
+    FontColor #263238
+    FontSize 12
+    padding 10
+}
+
+skinparam note {
+    BackgroundColor #FFF8E1
+    BorderColor #FFB300
+    FontColor #37474F
+    FontSize 11
+}
+
+actor "Client" as Client #E3F2FD
+participant "Deposits\nAPI" as API #C8E6C9
+participant "Deposits\nService" as Deposits #E1BEE7
+participant "Pricing\nService" as Pricing #DCEDC8
+queue "Inbox\nTopic" as InboxTopic #F8BBD0
+database "Event\nStore" as EventStore #FFCDD2
+queue "Event\nTopic" as EventTopic #F8BBD0
+participant "Adapter" as Adapter #BBDEFB
+participant "Account\nSystem" as AccSys #FFE0B2
+database "Holdings\n(Query)" as Holdings #B3E5FC
+
+== Phase 1: Closure Request & Penalty Calculation ==
+
+Client -> API : POST /deposits/close-prematurely\n(depositId)
+activate API #C8E6C9
+API -> Deposits : Process Premature Closure
+activate Deposits #E1BEE7
+
+Deposits -> Pricing : GET /penalty-amount\n(depositId, closureDate)
+activate Pricing #DCEDC8
+Pricing --[#43A047]> Deposits : Penalty Amount &\nRevised Interest Rate
+deactivate Pricing
+
+Deposits -[#78909C]> Deposits : Recompute Interest (Revised Rate)
+Deposits -[#78909C]> Deposits : Apply Penalty Debit
+Deposits -[#78909C]> Deposits : Calculate Net Payout
+Deposits -[#78909C]> Deposits : Set Status: PREMATURELY_CLOSED
+
+Deposits -[#E91E63]> InboxTopic : Publish "depositClosed"\n& "requestClosurePayout"
+Deposits --[#43A047]> API : Closure Initiated
+deactivate Deposits
+API --[#43A047]> Client : Request Accepted\n(Processing Payout)
+deactivate API
+
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish Events
+deactivate EventStore
+
+note over EventTopic
+  Parallel consumption:
+  • Adapter → requestClosurePayout
+  • Holdings → Update Status: Closed
+  • Notification → Closure & Penalty Applied
+end note
+
+== Phase 2: Payout to CASA ==
+
+EventTopic -[#E91E63]> Adapter : Consume "requestClosurePayout"
+activate Adapter #BBDEFB
+Adapter -[#78909C]> Adapter : Transform & Route
+Adapter -> AccSys : POST Credit CASA (Net Amount)
+activate AccSys #FFE0B2
+AccSys -[#78909C]> AccSys : Credit Net Payout
+AccSys -[#E91E63]> InboxTopic : Publish "maturityFundsCredited"
+AccSys --[#43A047]> Adapter : Credit Successful
+deactivate AccSys
+deactivate Adapter
+
+== Phase 3: Final Settlement & GL ==
+
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish
+deactivate EventStore
+
+EventTopic -[#E91E63]> Holdings : Final Balance Update
+activate Holdings #B3E5FC
+Holdings -[#78909C]> Holdings : Update TD & CASA Balances
+deactivate Holdings
+
+note over Client,Holdings
+  **Key Points:**
+  1. Pricing Service determines penalty amount and revised interest rate
+  2. Net payout = Principal + Revised Interest - Penalty
+  3. GL postings: Penalty Income, Interest Adjustment, Payout
+  4. Adapter routes net payout to CASA via Account System
+end note
+
+@enduml

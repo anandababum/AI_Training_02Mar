@@ -1,0 +1,92 @@
+@startuml SharedTechnology
+!theme plain
+
+title Shared Technology Services
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam roundcorner 8
+
+skinparam package {
+    BackgroundColor #F0F2F8
+    BorderColor #5C6BC0
+    BorderThickness 2
+    FontColor #283593
+    FontSize 14
+    FontStyle bold
+    stereotypeFontSize 0
+}
+
+skinparam rectangle {
+    BorderThickness 1.5
+    FontSize 11
+    FontColor #263238
+}
+
+skinparam database {
+    BackgroundColor #FFF3E0
+    BorderColor #E65100
+    FontColor #37474F
+    FontSize 11
+}
+
+skinparam queue {
+    BackgroundColor #FCE4EC
+    BorderColor #C62828
+    FontColor #37474F
+    FontSize 11
+}
+
+skinparam cloud {
+    BackgroundColor #F5F5F5
+    BorderColor #9E9E9E
+    FontColor #37474F
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #546E7A
+    FontColor #455A64
+    FontSize 10
+    Thickness 1.5
+}
+
+top to bottom direction
+
+package "Shared Technology Services" {
+    rectangle "**Event Store**\nCentralized event history,\naudit & replay" as EventStore #FFCDD2
+    database "Event Store DB\n(SQL)" as ESDB
+    rectangle "**Generic Configuration**\nSystem-wide configuration\nand MDAL settings" as GenericConfiguration #BBDEFB
+    database "Generic Config DB\n(NoSQL)" as GCDB
+    rectangle "**Workbench**\nSingle UI for all\nextensions & configuration" as Workbench #E8EAF6
+    rectangle "**Packager**\nPackages configuration,\nextensions & code" as Packager #E8EAF6
+    rectangle "**Adapter**\nProtocol transformation\n& data conversion" as Adapter #BBDEFB
+    database "Adapter DB\n(NoSQL)" as ADB
+    rectangle "**Virtual Table**\nHosts custom\ntables" as VirtualTable #BBDEFB
+    database "Virtual Table DB\n(NoSQL)" as VTDB
+    queue "**PubSub Broker**\n(Kafka)" as PubSubBroker
+    rectangle "**API Gateway**\nCentral API management\nand routing" as APIGateway #C8E6C9
+
+    GenericConfiguration --> GCDB : Reads/Writes
+    EventStore --> ESDB : Stores Events
+    EventStore -[#E91E63]-> PubSubBroker : <color:#E91E63>Publishes Events</color>
+    Workbench -[#5C6BC0,dashed]-> Adapter : Configures
+    Workbench -[#5C6BC0,dashed]-> VirtualTable : Configures
+    Adapter --> ADB : Reads/Writes
+    VirtualTable --> VTDB : Reads/Writes
+    Workbench -[#5C6BC0,dashed]-> GenericConfiguration : Stores Configuration
+    Adapter -[#E91E63]-> PubSubBroker : <color:#E91E63>Publishes Events</color>
+    PubSubBroker -[#E91E63]-> Adapter : Subscribes to Topics
+    Adapter -[#1565C0]-> APIGateway : Consumes API
+    APIGateway -[#1565C0]-> Adapter : Calls API
+    VirtualTable -[#E91E63]-> PubSubBroker : <color:#E91E63>Publishes Events</color>
+    Packager --> Workbench : Packages Changes
+}
+
+cloud "SFTP" as SFTP
+cloud "GIT" as GIT
+
+SFTP --> Adapter : Reads Files
+Packager --> GIT : Pushes Changes
+
+@enduml

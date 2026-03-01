@@ -1,0 +1,4 @@
+.swagger-ui .topbar, .swagger-ui .topbar-wrapper { display: none !important; }
+.swagger-ui .info { display: none !important; }
+.swagger-ui button.authorize, .swagger-ui .authorize, .swagger-ui .auth-wrapper { display: none !important; }
+.swagger-ui section.models, .swagger-ui .models { display: none !important; }

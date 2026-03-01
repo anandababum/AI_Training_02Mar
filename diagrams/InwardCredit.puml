@@ -1,0 +1,84 @@
+@startuml InwardCredit
+!theme plain
+
+title <b>Inward Credit from Payment Rail</b>\n<size:11><color:#546E7A>External Payment Processing via Deposits Service</color></size>
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 8
+skinparam maxmessagesize 280
+skinparam responseMessageBelowArrow true
+
+skinparam sequence {
+    ArrowColor #4A6FA5
+    LifeLineBorderColor #B0BEC5
+    LifeLineBackgroundColor #F5F7FA
+    ParticipantBorderThickness 1.5
+    GroupBorderColor #5C6BC0
+    GroupBackgroundColor #E8EAF6
+    DividerBorderColor #546E7A
+    DividerBackgroundColor #ECEFF1
+    DividerFontColor #37474F
+    DividerFontStyle bold
+}
+
+skinparam participant {
+    FontColor #263238
+    FontSize 12
+    padding 10
+}
+
+skinparam note {
+    BackgroundColor #FFF8E1
+    BorderColor #FFB300
+    FontColor #37474F
+    FontSize 11
+}
+
+actor "Payment\nRail" as Rail #CFD8DC
+participant "Deposits\nAPI" as API #C8E6C9
+participant "Deposits\nService" as Deposits #E1BEE7
+queue "Inbox\nTopic" as InboxTopic #F8BBD0
+database "Event\nStore" as EventStore #FFCDD2
+queue "Event\nTopic" as EventTopic #F8BBD0
+database "Holdings\n(Query)" as Holdings #B3E5FC
+
+group Phase 1: Inbound Credit Request
+  Rail -> API : POST /inward-credit\n(txnRef, amount, currency, beneficiaryAcc)
+  activate API #C8E6C9
+  API -> Deposits : Process Inward Credit
+  activate Deposits #E1BEE7
+end
+
+group Phase 2: Internal Accounting
+  Deposits -[#78909C]> Deposits : Debit Washthrough Account
+  Deposits -[#78909C]> Deposits : Credit Deposits Account
+  Deposits -[#78909C]> Deposits : Update Balances
+  Deposits -[#E91E63]> InboxTopic : Publish "FundsCredited"
+  Deposits --[#43A047]> API : Credit Successful
+  deactivate Deposits
+  API --[#43A047]> Rail : 200 OK
+  deactivate API
+end
+
+group Phase 3: Parallel Event Distribution
+  InboxTopic -[#E91E63]> EventStore : Consume & Persist
+  activate EventStore #FFCDD2
+  EventStore -[#E91E63]> EventTopic : Republish "FundsCredited"
+  deactivate EventStore
+  EventTopic -[#E91E63]> Holdings : Update Holdings View
+  activate Holdings #B3E5FC
+  Holdings -[#78909C]> Holdings : Update Balance & Transactions
+  deactivate Holdings
+end
+
+note over Rail,Holdings
+  **Key Points:**
+  1. Payment Rail sends inbound credit (e.g., incoming wire, clearing settlement)
+  2. Deposits Service handles washthrough accounting internally
+  3. Events propagate to Ledger (GL Posting), Holdings, and Notification (SMS/Push)
+  4. Single synchronous API call triggers asynchronous downstream processing
+end note
+
+@enduml

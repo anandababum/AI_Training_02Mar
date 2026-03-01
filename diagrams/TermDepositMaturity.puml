@@ -1,0 +1,106 @@
+@startuml TermDepositMaturity
+!theme plain
+
+title <b>Term Deposit Maturity Payout</b>\n<size:11><color:#546E7A>TD Maturity with Payout to CASA via Adapter</color></size>
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 8
+skinparam maxmessagesize 280
+skinparam responseMessageBelowArrow true
+
+skinparam sequence {
+    ArrowColor #4A6FA5
+    LifeLineBorderColor #B0BEC5
+    LifeLineBackgroundColor #F5F7FA
+    ParticipantBorderThickness 1.5
+    GroupBorderColor #5C6BC0
+    GroupBackgroundColor #E8EAF6
+    DividerBorderColor #546E7A
+    DividerBackgroundColor #ECEFF1
+    DividerFontColor #37474F
+    DividerFontStyle bold
+}
+
+skinparam participant {
+    FontColor #263238
+    FontSize 12
+    padding 10
+}
+
+skinparam note {
+    BackgroundColor #FFF8E1
+    BorderColor #FFB300
+    FontColor #37474F
+    FontSize 11
+}
+
+actor "Scheduler\n(Batch)" as Scheduler #E3F2FD
+participant "Deposits\nService" as Deposits #E1BEE7
+queue "Inbox\nTopic" as InboxTopic #F8BBD0
+database "Event\nStore" as EventStore #FFCDD2
+queue "Event\nTopic" as EventTopic #F8BBD0
+participant "Adapter" as Adapter #BBDEFB
+participant "Account\nSystem" as AccSys #FFE0B2
+database "Holdings\n(Query)" as Holdings #B3E5FC
+
+== Phase 1: Maturity Trigger ==
+
+Scheduler -> Deposits : Trigger Deposit Maturity (depositId)
+activate Deposits #E1BEE7
+
+Deposits -[#78909C]> Deposits : Calculate Final Balance
+Deposits -[#78909C]> Deposits : Close Deposit State
+Deposits -[#78909C]> Deposits : Set Status: MATURED
+
+Deposits -[#E91E63]> InboxTopic : Publish "depositMatured"\n& "requestMaturityPayout"
+Deposits --[#43A047]> Scheduler : Maturity Process Initiated
+deactivate Deposits
+
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish Events
+deactivate EventStore
+
+note over EventTopic
+  Parallel consumption:
+  • Adapter → requestMaturityPayout
+  • Holdings → Update Status to Matured
+  • Notification → Notify Client of Maturity
+end note
+
+== Phase 2: Payout to CASA ==
+
+EventTopic -[#E91E63]> Adapter : Consume "requestMaturityPayout"
+activate Adapter #BBDEFB
+Adapter -[#78909C]> Adapter : Transform & Route
+Adapter -> AccSys : POST Credit CASA\n(Principal + Interest)
+activate AccSys #FFE0B2
+AccSys -[#78909C]> AccSys : Update CASA Balance
+AccSys -[#E91E63]> InboxTopic : Publish "maturityFundsCredited"
+AccSys --[#43A047]> Adapter : Credit Successful
+deactivate AccSys
+deactivate Adapter
+
+== Phase 3: Final Settlement ==
+
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish "maturityFundsCredited"
+deactivate EventStore
+
+EventTopic -[#E91E63]> Holdings : Final Account Update
+activate Holdings #B3E5FC
+Holdings -[#78909C]> Holdings : Update TD & CASA Balances
+deactivate Holdings
+
+note over Scheduler,Holdings
+  **Key Points:**
+  1. Scheduler triggers maturity at term end date
+  2. Deposits Service closes TD and emits payout request event
+  3. Adapter routes the payout to the CASA (Account System)
+  4. GL postings close the deposit liability; notifications confirm payout
+end note
+
+@enduml

@@ -1,0 +1,3941 @@
+<!DOCTYPE html>
+
+<html lang="" xml:lang="" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>-</title>
+<style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<link href="assets/css/style.css" rel="stylesheet"/>
+</head>
+<body>
+<h1 id="api-vocabulary-glossary">API Vocabulary Glossary</h1>
+<blockquote>
+<p>Version: 1.0.0 | Last Updated: 2025-12-05 | Build Date:
+2026-02-10</p>
+</blockquote>
+<p><a href="index.html">Documentation Home</a></p>
+<hr/>
+<ul>
+<li><p><a href="#account">account</a></p></li>
+<li><p><a href="#accountBalance">accountBalance</a></p></li>
+<li><p><a href="#accountIBAN">accountIBAN</a></p></li>
+<li><p><a href="#accountId">accountId</a></p></li>
+<li><p><a href="#accountName">accountName</a></p></li>
+<li><p><a href="#accountOwner">accountOwner</a></p></li>
+<li><p><a href="#accountReference">accountReference</a></p></li>
+<li><p><a href="#accountReferences">accountReferences</a></p></li>
+<li><p><a href="#accounts">accounts</a></p></li>
+<li><p><a href="#accountType">accountType</a></p></li>
+<li><p><a href="#accrualAmount">accrualAmount</a></p></li>
+<li><p><a href="#accrualDate">accrualDate</a></p></li>
+<li><p><a href="#accrualDays">accrualDays</a></p></li>
+<li><p><a href="#accrualEndDate">accrualEndDate</a></p></li>
+<li><p><a href="#accruals">accruals</a></p></li>
+<li><p><a href="#accrualStartDate">accrualStartDate</a></p></li>
+<li><p><a href="#accruedInterest">accruedInterest</a></p></li>
+<li><p><a href="#acquirer">acquirer</a></p></li>
+<li><p><a href="#activities">activities</a></p></li>
+<li><p><a href="#activityAmount">activityAmount</a></p></li>
+<li><p><a href="#activityDate">activityDate</a></p></li>
+<li><p><a href="#activityReference">activityReference</a></p></li>
+<li><p><a href="#adjustCustMarginFreq">adjustCustMarginFreq</a></p></li>
+<li><p><a href="#adjustCustMarginGrid">adjustCustMarginGrid</a></p></li>
+<li><p><a href="#adjustCustMarginOper">adjustCustMarginOper</a></p></li>
+<li><p><a href="#adjustCustMarginType">adjustCustMarginType</a></p></li>
+<li><p><a href="#adjustCustomRate">adjustCustomRate</a></p></li>
+<li><p><a href="#adjustedFee">adjustedFee</a></p></li>
+<li><p><a href="#adjustedHolidayAmount">adjustedHolidayAmount</a></p></li>
+<li><p><a href="#adjustExpirydate">adjustExpirydate</a></p></li>
+<li><p><a href="#adjustFixedRate">adjustFixedRate</a></p></li>
+<li><p><a href="#adjustFloatingIndex">adjustFloatingIndex</a></p></li>
+<li><p><a href="#adjustFloatingNotice">adjustFloatingNotice</a></p></li>
+<li><p><a href="#adjustFloatingRate">adjustFloatingRate</a></p></li>
+<li><p><a href="#adjustInitialResetDate">adjustInitialResetDate</a></p></li>
+<li><p><a href="#adjustLinkedRate">adjustLinkedRate</a></p></li>
+<li><p><a href="#adjustmentReason">adjustmentReason</a></p></li>
+<li><p><a href="#adjustPeriodicIndex">adjustPeriodicIndex</a></p></li>
+<li><p><a href="#adjustPeriodicMethod">adjustPeriodicMethod</a></p></li>
+<li><p><a href="#adjustPeriodicPeriod">adjustPeriodicPeriod</a></p></li>
+<li><p><a href="#adjustPeriodicPeriodType">adjustPeriodicPeriodType</a></p></li>
+<li><p><a href="#adjustPeriodicRate">adjustPeriodicRate</a></p></li>
+<li><p><a href="#adjustPeriodicReset">adjustPeriodicReset</a></p></li>
+<li><p><a href="#adjustPricingClassName">adjustPricingClassName</a></p></li>
+<li><p><a href="#adjustPricingName">adjustPricingName</a></p></li>
+<li><p><a href="#adjustRateGrid">adjustRateGrid</a></p></li>
+<li><p><a href="#adjustRateType">adjustRateType</a></p></li>
+<li><p><a href="#adjustSpreadOper">adjustSpreadOper</a></p></li>
+<li><p><a href="#adjustSpreadRate">adjustSpreadRate</a></p></li>
+<li><p><a href="#adjustSpreadType">adjustSpreadType</a></p></li>
+<li><p><a href="#adjustTierAmount">adjustTierAmount</a></p></li>
+<li><p><a href="#adjustTierMaxRate">adjustTierMaxRate</a></p></li>
+<li><p><a href="#adjustTierMinRate">adjustTierMinRate</a></p></li>
+<li><p><a href="#adjustTierNegativeRate">adjustTierNegativeRate</a></p></li>
+<li><p><a href="#adjustTierPercent">adjustTierPercent</a></p></li>
+<li><p><a href="#adjustType">adjustType</a></p></li>
+<li><p><a href="#adjustUsagePercent">adjustUsagePercent</a></p></li>
+<li><p><a href="#adjustValue">adjustValue</a></p></li>
+<li><p><a href="#amortisationTerm">amortisationTerm</a></p></li>
+<li><p><a href="#amortizationTerm">amortizationTerm</a></p></li>
+<li><p><a href="#amount">amount</a></p></li>
+<li><p><a href="#amountBlocked">amountBlocked</a></p></li>
+<li><p><a href="#applicationId">applicationId</a></p></li>
+<li><p><a href="#autoRollover">autoRollover</a></p></li>
+<li><p><a href="#availabilityStatus">availabilityStatus</a></p></li>
+<li><p><a href="#availableBalance">availableBalance</a></p></li>
+<li><p><a href="#balance">balance</a></p></li>
+<li><p><a href="#balanceAmount">balanceAmount</a></p></li>
+<li><p><a href="#balanceName">balanceName</a></p></li>
+<li><p><a href="#balances">balances</a></p></li>
+<li><p><a href="#balanceType">balanceType</a></p></li>
+<li><p><a href="#beneficiaryCustomerId">beneficiaryCustomerId</a></p></li>
+<li><p><a href="#beneficiaryCustomerName">beneficiaryCustomerName</a></p></li>
+<li><p><a href="#beneficiaryId">beneficiaryId</a></p></li>
+<li><p><a href="#beneficiaryName">beneficiaryName</a></p></li>
+<li><p><a href="#benefitAmount">benefitAmount</a></p></li>
+<li><p><a href="#benefitDetails">benefitDetails</a></p></li>
+<li><p><a href="#benefitProgram">benefitProgram</a></p></li>
+<li><p><a href="#benefitType">benefitType</a></p></li>
+<li><p><a href="#billType">billType</a></p></li>
+<li><p><a href="#blockedAmount">blockedAmount</a></p></li>
+<li><p><a href="#blockedFunds">blockedFunds</a></p></li>
+<li><p><a href="#blockFundsKey">blockFundsKey</a></p></li>
+<li><p><a href="#blockingCode">blockingCode</a></p></li>
+<li><p><a href="#blockingReason">blockingReason</a></p></li>
+<li><p><a href="#blockingReference">blockingReference</a></p></li>
+<li><p><a href="#blockRemarks">blockRemarks</a></p></li>
+<li><p><a href="#bookingDate">bookingDate</a></p></li>
+<li><p><a href="#branch">branch</a></p></li>
+<li><p><a href="#changeProduct">changeProduct</a></p></li>
+<li><p><a href="#channel">channel</a></p></li>
+<li><p><a href="#closingBalance">closingBalance</a></p></li>
+<li><p><a href="#code">code</a></p></li>
+<li><p><a href="#codeId">codeId</a></p></li>
+<li><p><a href="#codeName">codeName</a></p></li>
+<li><p><a href="#commitment">commitment</a></p></li>
+<li><p><a href="#commitmentAmount">commitmentAmount</a></p></li>
+<li><p><a href="#commitments">commitments</a></p></li>
+<li><p><a href="#companyCode">companyCode</a></p></li>
+<li><p><a href="#companyId">companyId</a></p></li>
+<li><p><a href="#contractDate">contractDate</a></p></li>
+<li><p><a href="#credentials">credentials</a></p></li>
+<li><p><a href="#creditAccount">creditAccount</a></p></li>
+<li><p><a href="#creditActivity">creditActivity</a></p></li>
+<li><p><a href="#creditCurrency">creditCurrency</a></p></li>
+<li><p><a href="#creditLimit">creditLimit</a></p></li>
+<li><p><a href="#currency">currency</a></p></li>
+<li><p><a href="#currentBalance">currentBalance</a></p></li>
+<li><p><a href="#customerName">customerName</a></p></li>
+<li><p><a href="#dateOpened">dateOpened</a></p></li>
+<li><p><a href="#dayBasisParts">dayBasisParts</a></p></li>
+<li><p><a href="#dayInclusionType">dayInclusionType</a></p></li>
+<li><p><a href="#debitAccount">debitAccount</a></p></li>
+<li><p><a href="#debitActivity">debitActivity</a></p></li>
+<li><p><a href="#debitCurrency">debitCurrency</a></p></li>
+<li><p><a href="#defaultBeneficiaryId">defaultBeneficiaryId</a></p></li>
+<li><p><a href="#defaultFrequency">defaultFrequency</a></p></li>
+<li><p><a href="#defaultSettlementAccountId">defaultSettlementAccountId</a></p></li>
+<li><p><a href="#depositAmount">depositAmount</a></p></li>
+<li><p><a href="#depositBalance">depositBalance</a></p></li>
+<li><p><a href="#deposits">deposits</a></p></li>
+<li><p><a href="#depositTerm">depositTerm</a></p></li>
+<li><p><a href="#deviceId">deviceId</a></p></li>
+<li><p><a href="#disablePagination">disablePagination</a></p></li>
+<li><p><a href="#disbursementAccount">disbursementAccount</a></p></li>
+<li><p><a href="#dormancyStatus">dormancyStatus</a></p></li>
+<li><p><a href="#dormancyStatusDate">dormancyStatusDate</a></p></li>
+<li><p><a href="#effectiveDate">effectiveDate</a></p></li>
+<li><p><a href="#effectiveRate">effectiveRate</a></p></li>
+<li><p><a href="#enablePayinSettlement">enablePayinSettlement</a></p></li>
+<li><p><a href="#enablePayoutSettlement">enablePayoutSettlement</a></p></li>
+<li><p><a href="#endDate">endDate</a></p></li>
+<li><p><a href="#error">error</a></p></li>
+<li><p><a href="#expireOnTermChanges">expireOnTermChanges</a></p></li>
+<li><p><a href="#feeAmount">feeAmount</a></p></li>
+<li><p><a href="#feeDetails">feeDetails</a></p></li>
+<li><p><a href="#feeName">feeName</a></p></li>
+<li><p><a href="#fees">fees</a></p></li>
+<li><p><a href="#feeType">feeType</a></p></li>
+<li><p><a href="#finalFee">finalFee</a></p></li>
+<li><p><a href="#frequency">frequency</a></p></li>
+<li><p><a href="#fundBlockId">fundBlockId</a></p></li>
+<li><p><a href="#fundingAccount">fundingAccount</a></p></li>
+<li><p><a href="#fundingAmount">fundingAmount</a></p></li>
+<li><p><a href="#holidayDate">holidayDate</a></p></li>
+<li><p><a href="#holidayPeriod">holidayPeriod</a></p></li>
+<li><p><a href="#holidaySchedules">holidaySchedules</a></p></li>
+<li><p><a href="#identificationCode">identificationCode</a></p></li>
+<li><p><a href="#identifications">identifications</a></p></li>
+<li><p><a href="#identificationType">identificationType</a></p></li>
+<li><p><a href="#installmentAmount">installmentAmount</a></p></li>
+<li><p><a href="#installmentIndex">installmentIndex</a></p></li>
+<li><p><a href="#installmentNumber">installmentNumber</a></p></li>
+<li><p><a href="#interest">interest</a></p></li>
+<li><p><a href="#interestAdjustment">interestAdjustment</a></p></li>
+<li><p><a href="#interestAmount">interestAmount</a></p></li>
+<li><p><a href="#interestDayBasis">interestDayBasis</a></p></li>
+<li><p><a href="#interestFrequency">interestFrequency</a></p></li>
+<li><p><a href="#interestPayoutFrequency">interestPayoutFrequency</a></p></li>
+<li><p><a href="#interestPayoutOption">interestPayoutOption</a></p></li>
+<li><p><a href="#interestRate">interestRate</a></p></li>
+<li><p><a href="#interestRateDate">interestRateDate</a></p></li>
+<li><p><a href="#interests">interests</a></p></li>
+<li><p><a href="#interestType">interestType</a></p></li>
+<li><p><a href="#ledgerBalance">ledgerBalance</a></p></li>
+<li><p><a href="#lineOfBusiness">lineOfBusiness</a></p></li>
+<li><p><a href="#loanAmount">loanAmount</a></p></li>
+<li><p><a href="#loanCode">loanCode</a></p></li>
+<li><p><a href="#loanOutstanding">loanOutstanding</a></p></li>
+<li><p><a href="#loanTerm">loanTerm</a></p></li>
+<li><p><a href="#maturityDate">maturityDate</a></p></li>
+<li><p><a href="#maximumPayinAmount">maximumPayinAmount</a></p></li>
+<li><p><a href="#maximumPayoutAmount">maximumPayoutAmount</a></p></li>
+<li><p><a href="#merchant">merchant</a></p></li>
+<li><p><a href="#merchantCategoryCode">merchantCategoryCode</a></p></li>
+<li><p><a href="#message">message</a></p></li>
+<li><p><a href="#narrative">narrative</a></p></li>
+<li><p><a href="#newAmount">newAmount</a></p></li>
+<li><p><a href="#newBranch">newBranch</a></p></li>
+<li><p><a href="#newChannel">newChannel</a></p></li>
+<li><p><a href="#newFrequency">newFrequency</a></p></li>
+<li><p><a href="#newInstallmentAmount">newInstallmentAmount</a></p></li>
+<li><p><a href="#newLineOfBusiness">newLineOfBusiness</a></p></li>
+<li><p><a href="#newProductId">newProductId</a></p></li>
+<li><p><a href="#nextPaymentAmount">nextPaymentAmount</a></p></li>
+<li><p><a href="#nextPaymentDate">nextPaymentDate</a></p></li>
+<li><p><a href="#nickName">nickName</a></p></li>
+<li><p><a href="#numberOfInstallments">numberOfInstallments</a></p></li>
+<li><p><a href="#openingBalance">openingBalance</a></p></li>
+<li><p><a href="#openingDate">openingDate</a></p></li>
+<li><p><a href="#originalContractDate">originalContractDate</a></p></li>
+<li><p><a href="#originalFee">originalFee</a></p></li>
+<li><p><a href="#originalInstallmentAmount">originalInstallmentAmount</a></p></li>
+<li><p><a href="#outstandingAmount">outstandingAmount</a></p></li>
+<li><p><a href="#overdraftAvailable">overdraftAvailable</a></p></li>
+<li><p><a href="#overdraftLimit">overdraftLimit</a></p></li>
+<li><p><a href="#overdraftLimitAmount">overdraftLimitAmount</a></p></li>
+<li><p><a href="#overdraftStatus">overdraftStatus</a></p></li>
+<li><p><a href="#overdueAmount">overdueAmount</a></p></li>
+<li><p><a href="#overdueBalance">overdueBalance</a></p></li>
+<li><p><a href="#overdueStatus">overdueStatus</a></p></li>
+<li><p><a href="#ownerCustomerId">ownerCustomerId</a></p></li>
+<li><p><a href="#page_size">page_size</a></p></li>
+<li><p><a href="#page_start">page_start</a></p></li>
+<li><p><a href="#page_token">page_token</a></p></li>
+<li><p><a href="#parties">parties</a></p></li>
+<li><p><a href="#partyId">partyId</a></p></li>
+<li><p><a href="#partyRole">partyRole</a></p></li>
+<li><p><a href="#payinAccountId">payinAccountId</a></p></li>
+<li><p><a href="#payinActivity">payinActivity</a></p></li>
+<li><p><a href="#payinBeneficiaryId">payinBeneficiaryId</a></p></li>
+<li><p><a href="#payinInstructions">payinInstructions</a></p></li>
+<li><p><a href="#payinPaymentType">payinPaymentType</a></p></li>
+<li><p><a href="#payinPercentage">payinPercentage</a></p></li>
+<li><p><a href="#payinPoProduct">payinPoProduct</a></p></li>
+<li><p><a href="#payinSettlementType">payinSettlementType</a></p></li>
+<li><p><a href="#paymentAmount">paymentAmount</a></p></li>
+<li><p><a href="#paymentChanges">paymentChanges</a></p></li>
+<li><p><a href="#paymentDate">paymentDate</a></p></li>
+<li><p><a href="#paymentDescription">paymentDescription</a></p></li>
+<li><p><a href="#paymentFrequency">paymentFrequency</a></p></li>
+<li><p><a href="#paymentHoliday">paymentHoliday</a></p></li>
+<li><p><a href="#paymentMethod">paymentMethod</a></p></li>
+<li><p><a href="#paymentReservationReference">paymentReservationReference</a></p></li>
+<li><p><a href="#paymentSchedule">paymentSchedule</a></p></li>
+<li><p><a href="#paymentSchedules">paymentSchedules</a></p></li>
+<li><p><a href="#paymentTransactionReference">paymentTransactionReference</a></p></li>
+<li><p><a href="#paymentType">paymentType</a></p></li>
+<li><p><a href="#paymentValueDate">paymentValueDate</a></p></li>
+<li><p><a href="#payOffAmount">payOffAmount</a></p></li>
+<li><p><a href="#payoffDate">payoffDate</a></p></li>
+<li><p><a href="#payoutAccount">payoutAccount</a></p></li>
+<li><p><a href="#payoutAccountId">payoutAccountId</a></p></li>
+<li><p><a href="#payoutActivity">payoutActivity</a></p></li>
+<li><p><a href="#payoutBeneficiaryId">payoutBeneficiaryId</a></p></li>
+<li><p><a href="#payoutInstructions">payoutInstructions</a></p></li>
+<li><p><a href="#payoutPercentage">payoutPercentage</a></p></li>
+<li><p><a href="#payoutPoProduct">payoutPoProduct</a></p></li>
+<li><p><a href="#payoutProperty">payoutProperty</a></p></li>
+<li><p><a href="#payoutPropertyClass">payoutPropertyClass</a></p></li>
+<li><p><a href="#pricingAdjustment">pricingAdjustment</a></p></li>
+<li><p><a href="#principal">principal</a></p></li>
+<li><p><a href="#principalAmount">principalAmount</a></p></li>
+<li><p><a href="#principalFrequency">principalFrequency</a></p></li>
+<li><p><a href="#principalOutstanding">principalOutstanding</a></p></li>
+<li><p><a href="#product">product</a></p></li>
+<li><p><a href="#productCode">productCode</a></p></li>
+<li><p><a href="#productId">productId</a></p></li>
+<li><p><a href="#productType">productType</a></p></li>
+<li><p><a href="#properties">properties</a></p></li>
+<li><p><a href="#property">property</a></p></li>
+<li><p><a href="#propertyAmount">propertyAmount</a></p></li>
+<li><p><a href="#propertyName">propertyName</a></p></li>
+<li><p><a href="#quotationReference">quotationReference</a></p></li>
+<li><p><a href="#recalculationMethod">recalculationMethod</a></p></li>
+<li><p><a href="#reference">reference</a></p></li>
+<li><p><a href="#referenceCodes">referenceCodes</a></p></li>
+<li><p><a href="#referenceType">referenceType</a></p></li>
+<li><p><a href="#relationCode">relationCode</a></p></li>
+<li><p><a href="#relationName">relationName</a></p></li>
+<li><p><a href="#remainingAmount">remainingAmount</a></p></li>
+<li><p><a href="#repaymentAccount">repaymentAccount</a></p></li>
+<li><p><a href="#repaymentFrequency">repaymentFrequency</a></p></li>
+<li><p><a href="#repaymentPeriod">repaymentPeriod</a></p></li>
+<li><p><a href="#repaymentStartDate">repaymentStartDate</a></p></li>
+<li><p><a href="#repaymentType">repaymentType</a></p></li>
+<li><p><a href="#requestParse_time">requestParse_time</a></p></li>
+<li><p><a href="#responseParse_time">responseParse_time</a></p></li>
+<li><p><a href="#restrictionCode">restrictionCode</a></p></li>
+<li><p><a href="#restrictions">restrictions</a></p></li>
+<li><p><a href="#reversalIndicator">reversalIndicator</a></p></li>
+<li><p><a href="#rolloverOption">rolloverOption</a></p></li>
+<li><p><a href="#rolloverToProduct">rolloverToProduct</a></p></li>
+<li><p><a href="#scheduleReduction">scheduleReduction</a></p></li>
+<li><p><a href="#schedules">schedules</a></p></li>
+<li><p><a href="#serviceCode">serviceCode</a></p></li>
+<li><p><a href="#services">services</a></p></li>
+<li><p><a href="#simulationReference">simulationReference</a></p></li>
+<li><p><a href="#simulationRunReference">simulationRunReference</a></p></li>
+<li><p><a href="#startDate">startDate</a></p></li>
+<li><p><a href="#status">status</a></p></li>
+<li><p><a href="#subAccount">subAccount</a></p></li>
+<li><p><a href="#subAccountBalance">subAccountBalance</a></p></li>
+<li><p><a href="#subAccountCurrency">subAccountCurrency</a></p></li>
+<li><p><a href="#subAccountNumber">subAccountNumber</a></p></li>
+<li><p><a href="#subAccountProduct">subAccountProduct</a></p></li>
+<li><p><a href="#subAccounts">subAccounts</a></p></li>
+<li><p><a href="#taxationPercent">taxationPercent</a></p></li>
+<li><p><a href="#term">term</a></p></li>
+<li><p><a href="#tierAmount">tierAmount</a></p></li>
+<li><p><a href="#tierPercent">tierPercent</a></p></li>
+<li><p><a href="#tierThreshold">tierThreshold</a></p></li>
+<li><p><a href="#tierThresholdType">tierThresholdType</a></p></li>
+<li><p><a href="#tierType">tierType</a></p></li>
+<li><p><a href="#totalAccrualAmount">totalAccrualAmount</a></p></li>
+<li><p><a href="#totalAmount">totalAmount</a></p></li>
+<li><p><a href="#totalBalance">totalBalance</a></p></li>
+<li><p><a href="#totalDisbursedAmount">totalDisbursedAmount</a></p></li>
+<li><p><a href="#totalInterest">totalInterest</a></p></li>
+<li><p><a href="#totalPayoffAmount">totalPayoffAmount</a></p></li>
+<li><p><a href="#transactionAmount">transactionAmount</a></p></li>
+<li><p><a href="#transactionCode">transactionCode</a></p></li>
+<li><p><a href="#transactionDescription">transactionDescription</a></p></li>
+<li><p><a href="#transactionReference">transactionReference</a></p></li>
+<li><p><a href="#transactions">transactions</a></p></li>
+<li><p><a href="#transactionStatus">transactionStatus</a></p></li>
+<li><p><a href="#trusted">trusted</a></p></li>
+<li><p><a href="#type">type</a></p></li>
+<li><p><a href="#unavailability">unavailability</a></p></li>
+<li><p><a href="#unblockingCode">unblockingCode</a></p></li>
+<li><p><a href="#unblockingReason">unblockingReason</a></p></li>
+<li><p><a href="#unblockRestrictions">unblockRestrictions</a></p></li>
+<li><p><a href="#undisbursedAmount">undisbursedAmount</a></p></li>
+<li><p><a href="#userRole">userRole</a></p></li>
+<li><p><a href="#validate_only">validate_only</a></p></li>
+<li><p><a href="#valueDate">valueDate</a></p></li>
+<li><p><a href="#versionNumber">versionNumber</a></p></li>
+<li><p><a href="#withdrawalAmount">withdrawalAmount</a></p></li>
+<li><p><a href="#withdrawalType">withdrawalType</a></p></li>
+</ul>
+<hr/>
+<h2 id="account">account</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Identifies the specific account in
+which funds are blocked, typically the account number.</p>
+<p><strong>Example</strong>: <code>1013724489</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accountBalance">accountBalance</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Represents the real-time available
+balance of the account, showing accessible funds.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accountIBAN">accountIBAN</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the IBAN code of the
+beneficiary’s account.</p>
+<p><strong>Example</strong>: <code>GB83DEMO6016131013724489</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>IBAN.BEN</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accountId">accountId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Unique identifier of the account. For
+example - 123456.</p>
+<p><strong>Example</strong>: <code>123456</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><p><code>AA.ARRANGEMENT.ACTIVITY_Arrangement</code></p></li>
+<li><p><code>BEN.ACCT.NO</code></p></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>simulateEarlyWithdrawals</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_Arrangement</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accountName">accountName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the name of the account. For
+example, “MySavingsAccount” or “MyCurrentAccount”.</p>
+<p><strong>Example</strong>:
+<code>MySavingsAccount" or "MyCurrentAccount</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accountOwner">accountOwner</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the name of the customer
+associated with the term deposit account.</p>
+<p><strong>Example</strong>: <code>accountOwner</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accountReference">accountReference</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the unique alternate account
+identifier linked to referenceType, e.g., IBAN or legacy system.</p>
+<p><strong>Example</strong>: <code>QUOT246813</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accountReferences">accountReferences</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains the array of alternate
+references for the account. This is an optional array to be used only
+when alternate identification has to be updated at the time of account
+opening.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#accountReference">accountReference</a></p></li>
+<li><p><a href="#referenceType">referenceType</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accounts">accounts</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains all of the accounts related to
+the specified party.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#accountBalance">accountBalance</a></p></li>
+<li><p><a href="#accountId">accountId</a></p></li>
+<li><p><a href="#accountName">accountName</a></p></li>
+<li><p><a href="#branch">branch</a></p></li>
+<li><p><a href="#channel">channel</a></p></li>
+<li><p><a href="#companyCode">companyCode</a></p></li>
+<li><p><a href="#contractDate">contractDate</a></p></li>
+<li><p><a href="#currency">currency</a></p></li>
+<li><p><a href="#dormancyStatus">dormancyStatus</a></p></li>
+<li><p><a href="#dormancyStatusDate">dormancyStatusDate</a></p></li>
+<li><p><a href="#lineOfBusiness">lineOfBusiness</a></p></li>
+<li><p><a href="#parties">parties</a></p></li>
+<li><p><a href="#partyId">partyId</a></p></li>
+<li><p><a href="#partyRole">partyRole</a></p></li>
+<li><p><a href="#productId">productId</a></p></li>
+<li><p><a href="#productType">productType</a></p></li>
+<li><p><a href="#startDate">startDate</a></p></li>
+<li><p><a href="#status">status</a></p></li>
+<li><p><a href="#subAccount">subAccount</a></p></li>
+<li><p><a href="#subAccountBalance">subAccountBalance</a></p></li>
+<li><p><a href="#subAccountCurrency">subAccountCurrency</a></p></li>
+<li><p><a href="#subAccountProduct">subAccountProduct</a></p></li>
+<li><p><a href="#subAccounts">subAccounts</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accountType">accountType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the type of the beneficiary’s
+account as identified by their bank (e.g., Current, Savings, CLABE,
+Mobile).</p>
+<p><strong>Example</strong>: <code>accountType</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>BACC.PRP.SCH.NAME</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accrualAmount">accrualAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the interest amount accrued for
+that specific day or period.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accrualDate">accrualDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date for which interest was
+accrued. The format of the date is yyyy-mm-dd.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accrualDays">accrualDays</h2>
+<p><strong>Type</strong>: <code>integer</code></p>
+<p><strong>Description</strong>: Defines the number of days for which
+the interest was accrued.</p>
+<p><strong>Example</strong>: <code>30</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accrualEndDate">accrualEndDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date on which the interest
+accrual period ends. The format of the date is yyyy-mm-dd.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accruals">accruals</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains a detailed breakdown of daily
+or periodic accruals.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#accrualAmount">accrualAmount</a></p></li>
+<li><p><a href="#accrualDate">accrualDate</a></p></li>
+<li><p><a href="#accrualDays">accrualDays</a></p></li>
+<li><p><a href="#balance">balance</a></p></li>
+<li><p><a href="#interestRate">interestRate</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accrualStartDate">accrualStartDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date on which the interest
+accrual period starts. The format of the date is yyyy-mm-dd.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="accruedInterest">accruedInterest</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Reflects the total interest accrued on
+the deposit to date.</p>
+<p><strong>Example</strong>: <code>accruedInterest</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getLoanBalances</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Reflects the total interest accrued on
+the loan to date.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="acquirer">acquirer</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Identifies the acquiring institution or
+acquirer code linked to the transaction.</p>
+<p><strong>Example</strong>: <code>acquirer</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="activities">activities</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Provides the list of activity records
+or entries associated with the account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#activityAmount">activityAmount</a></p></li>
+<li><p><a href="#activityDate">activityDate</a></p></li>
+<li><p><a href="#activityReference">activityReference</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="activityAmount">activityAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Captures the monetary value involved in
+a specific account activity.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="activityDate">activityDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Captures the banking or booking date of
+an activity. The format of the date is yyyy-mm-dd.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="activityReference">activityReference</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the unique reference id
+generated for the activity that was performed.</p>
+<p><strong>Example</strong>: <code>AAACT25105T3FKC472</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.ARRANGEMENT.ACTIVITY_Id</code></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>reversePostedActivity</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the unique reference id of
+the activity that will be reversed.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustCustMarginFreq">adjustCustMarginFreq</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Frequency at which the customer margin
+component of the interest adjustment is reset, reviewed or
+recalculated.</p>
+<p><strong>Example</strong>: <code>Quarterly</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustCustMarginGrid">adjustCustMarginGrid</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Identifier of the customer margin grid
+used to determine margin adjustments at arrangement level.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustCustMarginOper">adjustCustMarginOper</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Operation applied to combine the
+customer margin with the base rate, such as adding or subtracting.</p>
+<p><strong>Example</strong>: <code>ADD</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustCustMarginType">adjustCustMarginType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines whether there are single or
+multiple customer margins to be considered while arriving at the
+negotiated interest rate.</p>
+<p><strong>Example</strong>: <code>SINGLE</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustCustomRate">adjustCustomRate</h2>
+<p><strong>Type</strong>: <code>boolean</code></p>
+<p><strong>Description</strong>: Indicates whether a custom interest
+rate is used instead of a standard rate for this adjustment.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustedFee">adjustedFee</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the pricing adjustment, if any,
+applied to the respective fee type.</p>
+<p><strong>Example</strong>: <code>adjustedFee</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustedHolidayAmount">adjustedHolidayAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>1250.00</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the installment amount
+associated with the holiday date.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustExpirydate">adjustExpirydate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Date on which the pricing adjustment
+expires and is no longer applied.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustFixedRate">adjustFixedRate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Negotiated fixed rate applied.</p>
+<p><strong>Example</strong>: <code>3.75</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustFloatingIndex">adjustFloatingIndex</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Reference index used to determine the
+floating rate component of the adjustment.</p>
+<p><strong>Example</strong>: <code>SOFR</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustFloatingNotice">adjustFloatingNotice</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Floating notice defined at the time of
+negotiation.</p>
+<p><strong>Example</strong>: <code>2 days</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustFloatingRate">adjustFloatingRate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Floating rate based on the index or
+override floating rate defined at the time of negotiation.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustInitialResetDate">adjustInitialResetDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Initial date on which the floating or
+periodic rate is first reset.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustLinkedRate">adjustLinkedRate</h2>
+<p><strong>Type</strong>: <code>boolean</code></p>
+<p><strong>Description</strong>: Indicates whether the pricing
+adjustment is tied to a linked rate product or index.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustmentReason">adjustmentReason</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Explanation for granting the pricing
+adjustment.</p>
+<p><strong>Example</strong>: <code>Valued Customer</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustPeriodicIndex">adjustPeriodicIndex</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Denotes the periodic index for
+adjustments defined at the time of negotiation.</p>
+<p><strong>Example</strong>: <code>SOFR</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustPeriodicMethod">adjustPeriodicMethod</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Method used to derive the periodic rate
+from an index.</p>
+<p><strong>Example</strong>: <code>CLOSEST</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustPeriodicPeriod">adjustPeriodicPeriod</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Period over which the periodic rate
+adjustment applies.</p>
+<p><strong>Example</strong>: <code>6 months</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustPeriodicPeriodType">adjustPeriodicPeriodType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the period context for
+periodic rate adjustments (e.g., at maturity, renewal or reset
+period).</p>
+<p><strong>Example</strong>: <code>RESET.PERIOD</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustPeriodicRate">adjustPeriodicRate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Interest rate applied during the
+specified periodic period of the adjustment.</p>
+<p><strong>Example</strong>: <code>1.50</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustPeriodicReset">adjustPeriodicReset</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Frequency or schedule at which the
+periodic rate resets.</p>
+<p><strong>Example</strong>: <code>Monthly</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustPricingClassName">adjustPricingClassName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Class name or category under which this
+pricing adjustment is grouped.</p>
+<p><strong>Example</strong>: <code>INTEREST</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustPricingName">adjustPricingName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Indicates the interest, charge and
+periodic charges attribute name which has to be adjusted with manual
+pricing.</p>
+<p><strong>Example</strong>: <code>SpecialRate2026</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustRateGrid">adjustRateGrid</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Identifier of the rate grid used to
+look up standard rates.</p>
+<p><strong>Example</strong>: <code>RATE_GRID_01</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustRateType">adjustRateType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the type of interest rate being
+adjusted.</p>
+<p><strong>Example</strong>: <code>FIXED</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustSpreadOper">adjustSpreadOper</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Operation applied to the spread
+relative to the base rate, such as Add, Multiply or Sub.</p>
+<p><strong>Example</strong>: <code>ADD</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustSpreadRate">adjustSpreadRate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Spread, in percentage points, applied
+to the base rate as part of the adjustment.</p>
+<p><strong>Example</strong>: <code>0.50</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustSpreadType">adjustSpreadType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Categorizes the type of spread being
+adjusted, such as pricing spread, product spread, risk-free rate spread
+or customer margin.</p>
+<p><strong>Example</strong>: <code>Pricing Spread</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustTierAmount">adjustTierAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Monetary amount defining the upper
+threshold of a deposit balance tier for which the adjustment
+applies.</p>
+<p><strong>Example</strong>: <code>100000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustTierMaxRate">adjustTierMaxRate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Indicates the maximum rate that can be
+applied for the respective tier at the time of negotiation at an
+arrangement level.</p>
+<p><strong>Example</strong>: <code>5.50</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustTierMinRate">adjustTierMinRate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Lower limit of the interest rate
+applicable to a specific tier within the pricing adjustment.</p>
+<p><strong>Example</strong>: <code>1.00</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustTierNegativeRate">adjustTierNegativeRate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Negative interest rate that can be
+applied at each tier.</p>
+<p><strong>Example</strong>: <code>FLOOR.MARGIN</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustTierPercent">adjustTierPercent</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Interest rate percentage assigned to
+the tier in the pricing adjustment.</p>
+<p><strong>Example</strong>: <code>2.50</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustType">adjustType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies how the pricing adjustment is
+applied.</p>
+<p><strong>Example</strong>: <code>ADJUST.RATE</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustUsagePercent">adjustUsagePercent</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: The percent defined will be applied on
+the reference rate or reference rate + margin based on Usage Percent
+basis configuration at the time of negotiation at an arrangement
+level.</p>
+<p><strong>Example</strong>: <code>75</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="adjustValue">adjustValue</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Numeric value representing the
+adjustment amount or percentage to be applied, depending on the
+adjustment type.</p>
+<p><strong>Example</strong>: <code>0.5</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="amortisationTerm">amortisationTerm</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>1Y</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createMortgages</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the term for which the loan
+repayment must be amortised. This is used to calculate the actual
+payment amount.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="amortizationTerm">amortizationTerm</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Length of the amortization period for a
+mortgage.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="amount">amount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Example</strong>: <code>250000.0</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>updateCommitmentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Monetary amount associated with the
+commitment update.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="amountBlocked">amountBlocked</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Denotes the portion of funds that are
+reserved, blocked, or placed on hold within the account, rendering them
+unavailable for customer use.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="applicationId">applicationId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the application id of the
+service.</p>
+<p><strong>Example</strong>: <code>189993</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="autoRollover">autoRollover</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines whether the rollover type is
+automatic (Yes) or manual (No).</p>
+<p><strong>Example</strong>: <code>autoRollover</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="availabilityStatus">availabilityStatus</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Indicates availability of the
+respective service. Defaults to ‘AVAILABLE’ if omitted.</p>
+<p><strong>Example</strong>: <code>CURRENT</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="availableBalance">availableBalance</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the usable balance in the
+account after considering cleared balance, pending debits, blocked
+funds, and limits.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="balance">balance</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the balance considered for
+interest calculation on the respective accrual date.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the outstanding balance after
+the installment has been paid.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="balanceAmount">balanceAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Specifies the amount associated with
+the respective balance type.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="balanceName">balanceName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Name or type of balance to which the
+repayment applies, such as principal or interest.</p>
+<p><strong>Example</strong>: <code>PRINCIPAL</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="balances">balances</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: List of balance details being migrated
+for the account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#balanceAmount">balanceAmount</a></p></li>
+<li><p><a href="#balanceType">balanceType</a></p></li>
+<li><p><a href="#property">property</a></p></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>loanRepayment</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains details of the balances being
+repaid for the loan.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="balanceType">balanceType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Indicates the type of balance
+displayed.</p>
+<p><strong>Example</strong>: <code>balanceType</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="beneficiaryCustomerId">beneficiaryCustomerId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Customer ID of the beneficiary.
+Mutually exclusive with beneficiaryCustomerName.</p>
+<p><strong>Example</strong>: <code>189993</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createBeneficiary</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>BEN.CUSTOMER</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>updateBeneficiary</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>BEN.CUSTOMER</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="beneficiaryCustomerName">beneficiaryCustomerName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the customer name of the
+beneficiary.</p>
+<p><strong>Example</strong>: <code>Name</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>BEN.CUSTOMER.NAME</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="beneficiaryId">beneficiaryId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Unique identifier of the beneficiary.
+For example - BEN2507609209.</p>
+<p><strong>Example</strong>: <code>BEN2507609209</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="beneficiaryName">beneficiaryName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Full name of the beneficiary.</p>
+<p><strong>Example</strong>: <code>John Smith</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="benefitAmount">benefitAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the adjustment performed to the
+respective fee type, for the specified benefit type.</p>
+<p><strong>Example</strong>: <code>benefitAmount</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="benefitDetails">benefitDetails</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains the benefit details such as
+program, type, and amount.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#benefitAmount">benefitAmount</a></p></li>
+<li><p><a href="#benefitProgram">benefitProgram</a></p></li>
+<li><p><a href="#benefitType">benefitType</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="benefitProgram">benefitProgram</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the benefit program name that
+was applied to the respective fee type in order to adjust the original
+fee amount.</p>
+<p><strong>Example</strong>: <code>benefitProgram</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="benefitType">benefitType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the benefit type applied to the
+fee.</p>
+<p><strong>Example</strong>: <code>benefitType</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="billType">billType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the type of bill associated
+with the loan that the status will be changed for, e.g. PAYMENT or
+INSTALLMENT.</p>
+<p><strong>Example</strong>: <code>PAYMENT</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="blockedAmount">blockedAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the amount of funds locked or
+blocked in the account.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.LOCKED.EVENTS_LockedAmount</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="blockedFunds">blockedFunds</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: List of blocked fund entries for the
+account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#amountBlocked">amountBlocked</a></p></li>
+<li><p><a href="#blockFundsKey">blockFundsKey</a></p></li>
+<li><p><a href="#blockingReference">blockingReference</a></p></li>
+<li><p><a href="#blockRemarks">blockRemarks</a></p></li>
+<li><p><a href="#endDate">endDate</a></p></li>
+<li><p><a href="#startDate">startDate</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="blockFundsKey">blockFundsKey</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Provides the unique identifier assigned
+to a blocked fund entry.</p>
+<p><strong>Example</strong>: <code>blockFundsKey</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="blockingCode">blockingCode</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Predefined code used to apply a posting
+restriction linked to restrictionCode.</p>
+<p><strong>Example</strong>: <code>ABC123</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="blockingReason">blockingReason</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Free text explaining why a posting
+restriction was applied.</p>
+<p><strong>Example</strong>: <code>blockingReason</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="blockingReference">blockingReference</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the unique reference id
+generated for the blocked funds activity that was performed.</p>
+<p><strong>Example</strong>: <code>QUOT246813</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.LOCKED.EVENTS_ReserveAltKey</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="blockRemarks">blockRemarks</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Short description explaining why the
+funds are blocked.</p>
+<p><strong>Example</strong>: <code>blockRemarks</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="bookingDate">bookingDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Captures the official booking date of
+the transaction in the bank’s records.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="branch">branch</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the branch to which the account
+belongs.</p>
+<p><strong>Example</strong>: <code>01123</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createConsumerLoans</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the branch to which the loan
+belongs.</li>
+</ul></li>
+<li><p><strong>createLOC</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the branch to which the loan
+belongs.</li>
+</ul></li>
+<li><p><strong>createMortgages</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the branch to which the loan
+belongs.</li>
+</ul></li>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the branch to which the loan
+belongs.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="changeProduct">changeProduct</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines whether to change the
+product.</p>
+<p><strong>Example</strong>: <code>changeProduct</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="channel">channel</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Captures the origination or servicing
+channel through which the account or transaction was initiated, such as
+BRANCH or ONLINE.</p>
+<p><strong>Example</strong>: <code>channel</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="closingBalance">closingBalance</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Reflects the closing balance of the
+account at the end date of the statement period.</p>
+<p><strong>Example</strong>: <code>closingBalance</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="code">code</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Identifier of the business/system error
+message encountered during the request.</p>
+<p><strong>Example</strong>: <code>ABC123</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="codeId">codeId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the id of the reference
+code.</p>
+<p><strong>Example</strong>: <code>189993</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="codeName">codeName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the name of the reference
+code.</p>
+<p><strong>Example</strong>: <code>ABC123</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="commitment">commitment</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Commitment details for each commitment
+associated with a loan, including start and end dates with the total
+amount.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="commitmentAmount">commitmentAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Term length for the loan, using D,W,M,Y
+to indicate days, weeks, months and years.</p>
+<p><strong>Example</strong>: <code>15Y</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="commitments">commitments</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: List of commitment entries associated
+with the arrangement, each detailing committed amounts and effective
+periods.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#commitment">commitment</a></p></li>
+<li><p><a href="#commitmentAmount">commitmentAmount</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="companyCode">companyCode</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the company/entity to which the
+account is maintained.</p>
+<p><strong>Example</strong>: <code>GB0010001</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="companyId">companyId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: The system supports multiple
+companies/entities within it. This tag defines the company code to which
+the new account will be created.</p>
+<p><strong>Example</strong>: <code>189993</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>accountTakeoverAccounts</strong>:</p>
+<ul>
+<li><strong>Description</strong>: The system supports multiple
+companies/entities within it. This tag defines the company code to which
+the new account will be created.</li>
+</ul></li>
+<li><p><strong>createAccountSim</strong>:</p>
+<ul>
+<li><strong>Description</strong>: The system supports multiple
+companies/entities within it. This tag defines the company code to which
+the new account will be created.</li>
+</ul></li>
+<li><p><strong>createCurrentAccounts</strong>:</p>
+<ul>
+<li><strong>Description</strong>: The system supports multiple
+companies/entities within it. This tag defines the company code to which
+the new account will be created.</li>
+</ul></li>
+<li><p><strong>createSavingsAccounts</strong>:</p>
+<ul>
+<li><strong>Description</strong>: The system supports multiple
+companies/entities within it. This tag defines the company code to which
+the new account will be created.</li>
+</ul></li>
+<li><p><strong>getReference</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the company/entity to which
+the account is maintained.</li>
+</ul></li>
+<li><p><strong>getScheduleForDeposit</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the company/entity to which
+the account is maintained.</li>
+</ul></li>
+<li><p><strong>simulateAccountsExecution</strong>:</p>
+<ul>
+<li><strong>Description</strong>: The system supports multiple
+companies/entities within it. This tag defines the company code to which
+the new account will be created.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="contractDate">contractDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date on which the account
+was created. The format of the date is yyyy-mm-dd.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="credentials">credentials</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Username and password to authenticate
+the API request in the system.</p>
+<p><strong>Example</strong>: <code>credentials</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getReference</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Username and password to authenticate
+the API request in the system.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="creditAccount">creditAccount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the account for which funds
+will be credited for the transaction.</p>
+<p><strong>Example</strong>: <code>creditAccount</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createCreditAccount</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.ENTRY.PARAM_Account</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>createDisbursement</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the account to which funds
+will be credited for the transaction.</li>
+</ul></li>
+<li><p><strong>createInternalTransfer</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.ENTRY.PARAM_Account</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="creditActivity">creditActivity</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the activity code used to
+credit the settlement account for the appropriate bill amount.</p>
+<p><strong>Example</strong>: <code>creditActivity</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="creditCurrency">creditCurrency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the 3-digit ISO currency code
+that indicates the currency in which the funds are credited. For example
+- USD.</p>
+<p><strong>Example</strong>: <code>USD</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createCreditAccount</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.ENTRY.PARAM_Currency</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="creditLimit">creditLimit</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the credit limit given to the
+customer when the line of credit is created.</p>
+<p><strong>Example</strong>: <code>25000</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getCommitmentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Credit limit given to the customer
+when the line of credit was created.</li>
+</ul></li>
+<li><p><strong>updateCommitmentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: New credit limit for the line of
+credit account.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="currency">currency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the 3-digit ISO currency code
+that indicates the currency of the account. For example - USD.</p>
+<p><strong>Example</strong>: <code>USD</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><p><code>AA.ARRANGEMENT.ACTIVITY_Currency</code></p></li>
+<li><p><code>PAYMENT.CCY</code></p></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createConsumerLoans</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the 3-digit ISO currency code
+that indicates the currency of the loan. For example - USD.</li>
+</ul></li>
+<li><p><strong>createLOC</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the 3-digit ISO currency code
+that indicates the currency of the loan. For example - USD.</li>
+</ul></li>
+<li><p><strong>createMortgages</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the 3-digit ISO currency code
+that indicates the currency of the loan. For example - USD.</li>
+</ul></li>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_Currency</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the 3-digit ISO currency code
+that indicates the currency of the loan. For example - USD.</li>
+</ul></li>
+<li><p><strong>getLoanBalances</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the 3-digit ISO currency code
+that indicates the currency of the loan. For example - USD.</li>
+</ul></li>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the 3-digit ISO currency code
+that indicates the currency of the loan. For example - USD.</li>
+</ul></li>
+<li><p><strong>loanRepayment</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the 3-digit ISO currency code
+that indicates the currency of the loan. For example - USD.</li>
+</ul></li>
+<li><p><strong>simulateEarlyWithdrawals</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_Currency</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="currentBalance">currentBalance</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>15000</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the current outstanding
+balance of the loan.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="customerName">customerName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Full name of the customer associated
+with the loan or credit product.</p>
+<p><strong>Example</strong>: <code>Jane Doe</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="dateOpened">dateOpened</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: The date when the account was
+opened.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="dayBasisParts">dayBasisParts</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Day-count convention used for interest
+calculation.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="dayInclusionType">dayInclusionType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Indicates whether both first and last
+day are included in the interest calculation.</p>
+<p><strong>Example</strong>: <code>dayInclusionType</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="debitAccount">debitAccount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the account from which funds
+will be debited for the transaction.</p>
+<p><strong>Example</strong>: <code>debitAccount</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.ENTRY.PARAM_Account</code></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createReserveFunds</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the account in which funds
+will be reserved for the transaction.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="debitActivity">debitActivity</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the activity code used to debit
+the settlement account for the appropriate bill amount.</p>
+<p><strong>Example</strong>: <code>debitActivity</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="debitCurrency">debitCurrency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the 3-digit ISO currency code
+that indicates the currency in which the funds are debited. For example
+- USD.</p>
+<p><strong>Example</strong>: <code>USD</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.ENTRY.PARAM_Currency</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="defaultBeneficiaryId">defaultBeneficiaryId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the beneficiary to be debited
+or credited by default, when no detailed instructions exist, for the
+billed amount.</p>
+<p><strong>Example</strong>: <code>189993</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>settlementInstructions</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.SETTLEMENT_DefaultBeneficiary</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="defaultFrequency">defaultFrequency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the default frequency used
+for payments or interest accrual when unspecified in the loan
+agreement.</p>
+<p><strong>Example</strong>: <code>Monthly</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="defaultSettlementAccountId">defaultSettlementAccountId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the account number to be
+debited or credited by default, when no detailed instructions exist, for
+the billed amount.</p>
+<p><strong>Example</strong>: <code>1013724489</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>settlementInstructions</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.SETTLEMENT_DefaultSettlementAccount</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="depositAmount">depositAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Principal amount for which the deposit
+account is opened.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createTermDeposits</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.TERM.AMOUNT_Amount</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.TERM.AMOUNT_Amount</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="depositBalance">depositBalance</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Reflects the principal amount currently
+held in the deposit arrangement.</p>
+<p><strong>Example</strong>: <code>depositBalance</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="deposits">deposits</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains all of the deposits related to
+the specified party.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#accountBalance">accountBalance</a></p></li>
+<li><p><a href="#accountId">accountId</a></p></li>
+<li><p><a href="#accountName">accountName</a></p></li>
+<li><p><a href="#branch">branch</a></p></li>
+<li><p><a href="#channel">channel</a></p></li>
+<li><p><a href="#companyCode">companyCode</a></p></li>
+<li><p><a href="#contractDate">contractDate</a></p></li>
+<li><p><a href="#currency">currency</a></p></li>
+<li><p><a href="#dormancyStatus">dormancyStatus</a></p></li>
+<li><p><a href="#dormancyStatusDate">dormancyStatusDate</a></p></li>
+<li><p><a href="#lineOfBusiness">lineOfBusiness</a></p></li>
+<li><p><a href="#maturityDate">maturityDate</a></p></li>
+<li><p><a href="#parties">parties</a></p></li>
+<li><p><a href="#partyId">partyId</a></p></li>
+<li><p><a href="#partyRole">partyRole</a></p></li>
+<li><p><a href="#productId">productId</a></p></li>
+<li><p><a href="#productType">productType</a></p></li>
+<li><p><a href="#startDate">startDate</a></p></li>
+<li><p><a href="#status">status</a></p></li>
+<li><p><a href="#subAccount">subAccount</a></p></li>
+<li><p><a href="#subAccountBalance">subAccountBalance</a></p></li>
+<li><p><a href="#subAccountCurrency">subAccountCurrency</a></p></li>
+<li><p><a href="#subAccountProduct">subAccountProduct</a></p></li>
+<li><p><a href="#subAccounts">subAccounts</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="depositTerm">depositTerm</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Duration of the deposit in D/W/M/Y
+format to indicate days, weeks, months and years. For example, 7D, 2W,
+or 1M.</p>
+<p><strong>Example</strong>: <code>7D, 2W, or 1M</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createTermDeposits</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.ARRANGEMENT.ACTIVITY_Term</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_Term</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="deviceId">deviceId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Identifies the device type.</p>
+<p><strong>Example</strong>: <code>189993</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getReference</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Identifies the device type.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="disablePagination">disablePagination</h2>
+<p><strong>Type</strong>: <code>boolean</code></p>
+<p><strong>Description</strong>: Defines the availability of the
+pagination attributes in the header. If it is set to true, the system
+will fetch all the data without pagination.</p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getBeneficiary</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the availability of the
+pagination attributes in the header. If it is set to true, the system
+will fetch all the data without pagination.</li>
+</ul></li>
+<li><p><strong>getReference</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the availability of the
+pagination attributes in the header. If it is set to true, the system
+will fetch all the data without pagination.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="disbursementAccount">disbursementAccount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the account id to which the
+loan amount will be disbursed at the time of loan creation.</p>
+<p><strong>Example</strong>: <code>15000</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="dormancyStatus">dormancyStatus</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the operative status of the
+account (e.g., active, inactive, dormant, unclaimed).</p>
+<p><strong>Example</strong>: <code>CURRENT</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="dormancyStatusDate">dormancyStatusDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Records the date when the account’s
+dormancy status became effective or was last updated. The format of the
+date is yyyy-mm-dd.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="effectiveDate">effectiveDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date on which the change
+goes into effect. Defaults to the current banking date if omitted. The
+format of the date is yyyy-mm-dd.</p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.ARRANGEMENT.ACTIVITY_EffectiveDate</code></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>simulateEarlyWithdrawals</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_EffectiveDate</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="effectiveRate">effectiveRate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the effective rate of the term
+deposit account.</p>
+<p><strong>Example</strong>: <code>effectiveRate</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="enablePayinSettlement">enablePayinSettlement</h2>
+<p><strong>Type</strong>: <code>boolean</code></p>
+<p><strong>Description</strong>: Defines if the settlement instructions
+that are configured for receiving amounts are active (true) or not
+(false).</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="enablePayoutSettlement">enablePayoutSettlement</h2>
+<p><strong>Type</strong>: <code>boolean</code></p>
+<p><strong>Description</strong>: Defines if the settlement instructions
+that are configured for paying out amounts are active (true) or not
+(false).</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="endDate">endDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date on which the
+transaction, payment, or change ends. The format of the date is
+yyyy-mm-dd.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="error">error</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: The business, arrangement, or system
+error messages raised.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#code">code</a></p></li>
+<li><p><a href="#message">message</a></p></li>
+<li><p><a href="#property">property</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="expireOnTermChanges">expireOnTermChanges</h2>
+<p><strong>Type</strong>: <code>boolean</code></p>
+<p><strong>Description</strong>: Indicates whether the adjustment to be
+expired or retained during reset activities. Set the value to true if
+adjustment need to be expired or set the value to false if adjustment
+need to be retained</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="feeAmount">feeAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Example</strong>: <code>25.0</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>earlyPayoffSimulation</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Fee charged associated with the
+specific fee that must be paid in the early payoff simulation</li>
+</ul></li>
+<li><p><strong>simulateEarlyWithdrawals</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Fee charged to the customer for
+executing an early withdrawal simulation.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="feeDetails">feeDetails</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains the fee details such as name,
+type, and calculated fee values.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#adjustedFee">adjustedFee</a></p></li>
+<li><p><a href="#feeName">feeName</a></p></li>
+<li><p><a href="#feeType">feeType</a></p></li>
+<li><p><a href="#finalFee">finalFee</a></p></li>
+<li><p><a href="#originalFee">originalFee</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="feeName">feeName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the name of the applied
+fee.</p>
+<p><strong>Example</strong>: <code>Name</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="fees">fees</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: The fees associated for this activity
+and account</p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>earlyPayoffSimulation</strong>:</p>
+<ul>
+<li><strong>Description</strong>: All of the fees incurred when
+committing an early payoff simulation activity.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="feeType">feeType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines if the fee is payable to the
+customer (CREDIT such as cash back or bonus) or payable by the customer
+(DEBIT).</p>
+<p><strong>Example</strong>: <code>feeType</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="finalFee">finalFee</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the final fee amount, for the
+respective fee type, after the fee adjustment.</p>
+<p><strong>Example</strong>: <code>finalFee</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="frequency">frequency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies how often events in the
+commitment schedule take place, such as monthly or quarterly.</p>
+<p><strong>Example</strong>: <code>Monthly</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="fundBlockId">fundBlockId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the unique reference id
+generated for the blocked funds activity that was performed.</p>
+<p><strong>Example</strong>: <code>189993</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="fundingAccount">fundingAccount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the account from which funds
+are debited to create the deposit.</p>
+<p><strong>Example</strong>: <code>fundingAccount</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createTermDeposits</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.SETTLEMENT_PayinAccount</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.SETTLEMENT_PayinAccount</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="fundingAmount">fundingAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Contains the amount that must be
+credited to the account.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="holidayDate">holidayDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date of the installment
+that was defined as a holiday. The format of the date is yyyy-mm-dd.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="holidayPeriod">holidayPeriod</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains the holiday period details,
+including the respective dates and amounts of the holiday.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#holidayDate">holidayDate</a></p></li>
+<li><p><a href="#newAmount">newAmount</a></p></li>
+<li><p><a href="#originalInstallmentAmount">originalInstallmentAmount</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="holidaySchedules">holidaySchedules</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#adjustedHolidayAmount">adjustedHolidayAmount</a></p></li>
+<li><p><a href="#holidayDate">holidayDate</a></p></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: List of holiday dates and their
+adjusted amounts.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="identificationCode">identificationCode</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the id of the identification
+document used to verify the beneficiary.</p>
+<p><strong>Example</strong>: <code>ABC123</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="identifications">identifications</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Defines the identification documents
+that verify the beneficiary.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#identificationCode">identificationCode</a></p></li>
+<li><p><a href="#identificationType">identificationType</a></p></li>
+</ul>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>BENEFICIARY.OT</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="identificationType">identificationType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the type of identification
+document used to verify the beneficiary (e.g Ta Number, SSN, etc).</p>
+<p><strong>Example</strong>: <code>identificationType</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="installmentAmount">installmentAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>1000</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the total amount due for the
+installment.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="installmentIndex">installmentIndex</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Numerical index representing the order
+of installments in a payment schedule.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="installmentNumber">installmentNumber</h2>
+<p><strong>Type</strong>: <code>integer</code></p>
+<p><strong>Example</strong>: <code>3</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the sequential number of the
+respective installment.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="interest">interest</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains the interest details, such as
+frequency and type of an account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#interestRate">interestRate</a></p></li>
+<li><p><a href="#interestRateDate">interestRateDate</a></p></li>
+<li><p><a href="#interestType">interestType</a></p></li>
+<li><p><a href="#tierThreshold">tierThreshold</a></p></li>
+<li><p><a href="#tierThresholdType">tierThresholdType</a></p></li>
+<li><p><a href="#tierType">tierType</a></p></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the interest amount for the
+respective installment.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="interestAdjustment">interestAdjustment</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Identifiers representing interest
+adjustments enforced on the account.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="interestAmount">interestAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Example</strong>: <code>150.0</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>earlyPayoffSimulation</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Total accrued interest that must be
+paid in the early payoff simulation.</li>
+</ul></li>
+<li><p><strong>simulateEarlyWithdrawals</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Amount of interest that would be paid
+out in the early withdrawal simulation.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="interestDayBasis">interestDayBasis</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the basis for the interest rate
+(e.g., Actual/360).</p>
+<p><strong>Example</strong>: <code>interestDayBasis</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="interestFrequency">interestFrequency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines how often interest accrues or
+is payable on the loan.</p>
+<p><strong>Example</strong>: <code>Monthly</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="interestPayoutFrequency">interestPayoutFrequency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the frequency at which the
+interest payments will be made.</p>
+<p><strong>Example</strong>: <code>interestPayoutFrequency</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createTermDeposits</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.PAYMENT.SCHEDULE_PaymentFreq</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.PAYMENT.SCHEDULE_PaymentFreq</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="interestPayoutOption">interestPayoutOption</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines how the interest must be paid
+to the customer.</p>
+<p><strong>Example</strong>: <code>interestPayoutOption</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createTermDeposits</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><p><code>AA.PRD.DES.PAYMENT.SCHEDULE_StartDate</code></p></li>
+<li><p><code>AA.PRD.DES.PAYMENT.SCHEDULE_PaymentMethod</code></p></li>
+</ul></li>
+</ul></li>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><p><code>AA.PRD.DES.PAYMENT.SCHEDULE_StartDate</code></p></li>
+<li><p><code>AA.PRD.DES.PAYMENT.SCHEDULE_PaymentMethod</code></p></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="interestRate">interestRate</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the applied interest rate for
+the respective accrual date.</p>
+<p><strong>Example</strong>: <code>4.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="interestRateDate">interestRateDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date at which the interest
+rate becomes effective.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="interests">interests</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains a list of interest accrual
+details for different interest types.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#accrualAmount">accrualAmount</a></p></li>
+<li><p><a href="#accrualDate">accrualDate</a></p></li>
+<li><p><a href="#accrualDays">accrualDays</a></p></li>
+<li><p><a href="#accrualEndDate">accrualEndDate</a></p></li>
+<li><p><a href="#accruals">accruals</a></p></li>
+<li><p><a href="#accrualStartDate">accrualStartDate</a></p></li>
+<li><p><a href="#balance">balance</a></p></li>
+<li><p><a href="#interestDayBasis">interestDayBasis</a></p></li>
+<li><p><a href="#interestRate">interestRate</a></p></li>
+<li><p><a href="#interestType">interestType</a></p></li>
+<li><p><a href="#totalAccrualAmount">totalAccrualAmount</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="interestType">interestType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the type of interest that is
+applicable to the account.</p>
+<p><strong>Example</strong>: <code>interestType</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="ledgerBalance">ledgerBalance</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the actual account balance,
+including uncleared credits.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="lineOfBusiness">lineOfBusiness</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the banking line of business
+(e.g., RETAIL, CORPORATE) under which the account is managed.</p>
+<p><strong>Example</strong>: <code>lineOfBusiness</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="loanAmount">loanAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the amount for which the loan
+is created.</p>
+<p><strong>Example</strong>: <code>250000</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="loanCode">loanCode</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Unique identifier of the loan. For
+example - 12345.</p>
+<p><strong>Example</strong>: <code>1235673</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="loanOutstanding">loanOutstanding</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>102003.25</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getLoanBalances</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the amount that is to be
+repaid by the customer. This is the sum of the principal outstanding,
+interest accrued, and overdue amount (if any) in the loan
+arrangement.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="loanTerm">loanTerm</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Duration of the loan in D/W/M/Y format
+to indicate days, weeks, months and years. For example, 7D, 2W, or
+1M.</p>
+<p><strong>Example</strong>: <code>15Y</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="maturityDate">maturityDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the maturity date of the
+account. It is applicable to term deposit and lending products. The
+format of the date is yyyy-mm-dd.</p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the maturity date of the loan.
+The format of the date is yyyy-mm-dd.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="maximumPayinAmount">maximumPayinAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the maximum bill amount that
+can be debited to this settlement account. Settlement is processed
+top-down; totals are not validated against the bill amount.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="maximumPayoutAmount">maximumPayoutAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the maximum bill amount that
+can be credited to this settlement account. Settlement is processed
+top-down; totals are not validated against the bill amount.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="merchant">merchant</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the merchant code provided in
+the transaction, enabling transaction source identification.</p>
+<p><strong>Example</strong>: <code>merchant</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="merchantCategoryCode">merchantCategoryCode</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the merchant category code
+(MCC) used to classify the merchant for the transaction.</p>
+<p><strong>Example</strong>: <code>ABC123</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="message">message</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the actual error message that
+was received during the request.</p>
+<p><strong>Example</strong>: <code>message</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="narrative">narrative</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains an explanation of the changes
+that were made.</p>
+<p><strong>Example</strong>: <code>narrative</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.ARRANGEMENT.ACTIVITY_Narrative</code></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_Narrative</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>simulateEarlyWithdrawals</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_Narrative</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="newAmount">newAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the new (reduced) installment
+amount. If not defined, it is assumed that the new installment will be
+zero (no amount to be paid).</p>
+<p><strong>Example</strong>: <code>1250</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="newBranch">newBranch</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the new branch to which the
+account will be moved.</p>
+<p><strong>Example</strong>: <code>01123</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="newChannel">newChannel</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the new origination or
+servicing channel to which the account will be moved, such as BRANCH or
+ONLINE.</p>
+<p><strong>Example</strong>: <code>newChannel</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="newFrequency">newFrequency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the new statement frequency for
+the account.</p>
+<p><strong>Example</strong>: <code>newFrequency</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>changeStatementFrequencies</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.STATEMENT_StmtFqu1</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>updateDepositStatementFrequencies</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.STATEMENT_StmtFqu1</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="newInstallmentAmount">newInstallmentAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the amount that is payable for
+the installment.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="newLineOfBusiness">newLineOfBusiness</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Specifies the new banking line of
+business (e.g., RETAIL, CORPORATE) to which the account will be
+moved.</p>
+<p><strong>Example</strong>: <code>100.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="newProductId">newProductId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the name of the new product to
+which the account will be moved (e.g., RegularCurrentAccount).</p>
+<p><strong>Example</strong>: <code>RESCL</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="nextPaymentAmount">nextPaymentAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>1200</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the installment amount that
+is due on the next payment date of the loan.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="nextPaymentDate">nextPaymentDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the next payment date of the
+loan based on the loan repayment schedule. The format of the date is
+yyyy-mm-dd.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="nickName">nickName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the nickname of the
+beneficiary. This name is unique across the system.</p>
+<p><strong>Example</strong>: <code>MyNickname</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>NICKNAME</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="numberOfInstallments">numberOfInstallments</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the number of installments for
+which the new installment amount will be applicable.</p>
+<p><strong>Example</strong>: <code>5</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="openingBalance">openingBalance</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Reflects the balance of the account
+prior to the start date of the statement period.</p>
+<p><strong>Example</strong>: <code>openingBalance</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="openingDate">openingDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date of the account
+opening. The format of the date is yyyy-mm-dd.</p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.ARRANGEMENT.ACTIVITY_EffectiveDate</code></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createConsumerLoans</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the date of the loan creation.
+The format of the date is yyyy-mm-dd.</li>
+</ul></li>
+<li><p><strong>createLOC</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the date of the loan creation.
+The format of the date is yyyy-mm-dd.</li>
+</ul></li>
+<li><p><strong>createMortgages</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the date of the loan creation.
+The format of the date is yyyy-mm-dd.</li>
+</ul></li>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_EffectiveDate</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the date on which the loan
+account is opened for the customer. The format of the date is
+yyyy-mm-dd.</li>
+</ul></li>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the date on which the loan
+account is opened for the customer. The format of the date is
+yyyy-mm-dd.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="originalContractDate">originalContractDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date on which the account
+was originally created. The format of the date is yyyy-mm-dd.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="originalFee">originalFee</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the original fee, calculated
+for the respective fee type.</p>
+<p><strong>Example</strong>: <code>originalFee</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="originalInstallmentAmount">originalInstallmentAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the original amount of the
+installment.</p>
+<p><strong>Example</strong>: <code>1000</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="outstandingAmount">outstandingAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: The total outstanding amount of the
+loan that needs to be paid off for the early payoff.</p>
+<p><strong>Example</strong>: <code>257183.32</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="overdraftAvailable">overdraftAvailable</h2>
+<p><strong>Type</strong>: <code>boolean</code></p>
+<p><strong>Description</strong>: Indicates whether the overdraft limit
+is available for use.</p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.LIMIT_UseSecondaryLimit</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="overdraftLimit">overdraftLimit</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the overdraft limit of the
+account.</p>
+<p><strong>Example</strong>: <code>overdraftLimit</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="overdraftLimitAmount">overdraftLimitAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Maximum amount allowed for overdraft
+usage.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.LIMIT_SecondaryLimitAmt</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="overdraftStatus">overdraftStatus</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the new overdraft ageing status
+that will be applied.</p>
+<p><strong>Example</strong>: <code>CURRENT</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="overdueAmount">overdueAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>1233.00</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>earlyPayoffSimulation</strong>:</p>
+<ul>
+<li><strong>Description</strong>: The overdue amount that must be paid
+for the early payoff simulation.</li>
+</ul></li>
+<li><p><strong>getLoanBalances</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the total amount of overdue
+payments (includes principal, interest, fees, and charges).</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="overdueBalance">overdueBalance</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>1200</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the total balance of the
+overdue payments (including principal, interest, fees, and
+charges).</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="overdueStatus">overdueStatus</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the ageing status that the loan
+will be moved to as a result of a bill being overdue.</p>
+<p><strong>Example</strong>: <code>GRC</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="ownerCustomerId">ownerCustomerId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the account id of the owner of
+the beneficiary.</p>
+<p><strong>Example</strong>: <code>189993</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>OWNING.CUSTOMER</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="page_size">page_size</h2>
+<p><strong>Type</strong>: <code>integer</code></p>
+<p><strong>Description</strong>: The total number of records per
+page.</p>
+<p><strong>Example</strong>: <code>1000</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getBeneficiary</strong>:</p>
+<ul>
+<li><strong>Description</strong>: The total number of records per
+page.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="page_start">page_start</h2>
+<p><strong>Type</strong>: <code>integer</code></p>
+<p><strong>Description</strong>: The record from which the response
+should be displayed.</p>
+<p><strong>Example</strong>: <code>1</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getBeneficiary</strong>:</p>
+<ul>
+<li><strong>Description</strong>: The record from which the response
+should be displayed.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="page_token">page_token</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Unique id expected to be returned as
+part of the response from the system.</p>
+<p><strong>Example</strong>: <code>page_token</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getBeneficiary</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Unique id expected to be returned as
+part of the response from the system.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="parties">parties</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Defines the parties of the account and
+their respective roles.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#partyId">partyId</a></p></li>
+<li><p><a href="#partyRole">partyRole</a></p></li>
+<li><p><a href="#taxationPercent">taxationPercent</a></p></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createConsumerLoans</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the parties of the loan and
+their respective roles.</li>
+</ul></li>
+<li><p><strong>createLOC</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the parties of the loan and
+their respective roles.</li>
+</ul></li>
+<li><p><strong>createMortgages</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the parties of the loan and
+their respective roles.</li>
+</ul></li>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the parties of the loan and
+their respective roles.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="partyId">partyId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: The party identification number
+associated with the account.</p>
+<p><strong>Example</strong>: <code>189993</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.ARRANGEMENT.ACTIVITY_Customer</code></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createConsumerLoans</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the party involved in the
+loan.</li>
+</ul></li>
+<li><p><strong>createLOC</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the party involved in the
+loan.</li>
+</ul></li>
+<li><p><strong>createMortgages</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the party involved in the
+loan.</li>
+</ul></li>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_Customer</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>getAccountDetails</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Customer identifier associated with
+the account.</li>
+</ul></li>
+<li><p><strong>getCustomerAccountDetails</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the unique customer
+identifier used in the account opening process.</li>
+</ul></li>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the party involved in the
+loan.</li>
+</ul></li>
+<li><p><strong>getPartyAccountDetails</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Unique identifier of the customer. Can
+represent multiple parties for joint accounts. For example -
+189993.</li>
+</ul></li>
+<li><p><strong>getPartyDepositDetails</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Unique customer identifier used during
+account opening. Can represent multiple parties for joint accounts.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="partyRole">partyRole</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the role of the party in the
+account.</p>
+<p><strong>Example</strong>: <code>partyRole</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createConsumerLoans</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the role of the party in the
+loan.</li>
+</ul></li>
+<li><p><strong>createLOC</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the role of the party in the
+loan.</li>
+</ul></li>
+<li><p><strong>createMortgages</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the role of the party in the
+loan.</li>
+</ul></li>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the role of the party in the
+loan.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payinAccountId">payinAccountId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the account number to be
+debited for the billed amount.</p>
+<p><strong>Example</strong>: <code>1013724489</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payinActivity">payinActivity</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the activity code used to
+settle the amount for the respective payment type(s).</p>
+<p><strong>Example</strong>: <code>payinActivity</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payinBeneficiaryId">payinBeneficiaryId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the beneficiary to be debited
+for the billed amount.</p>
+<p><strong>Example</strong>: <code>189993</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payinInstructions">payinInstructions</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains an array of identifiers
+representing pay in settlement instructions enforced on the account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#debitActivity">debitActivity</a></p></li>
+<li><p><a href="#enablePayinSettlement">enablePayinSettlement</a></p></li>
+<li><p><a href="#maximumPayinAmount">maximumPayinAmount</a></p></li>
+<li><p><a href="#payinAccountId">payinAccountId</a></p></li>
+<li><p><a href="#payinActivity">payinActivity</a></p></li>
+<li><p><a href="#payinBeneficiaryId">payinBeneficiaryId</a></p></li>
+<li><p><a href="#payinPaymentType">payinPaymentType</a></p></li>
+<li><p><a href="#payinPercentage">payinPercentage</a></p></li>
+<li><p><a href="#payinPoProduct">payinPoProduct</a></p></li>
+<li><p><a href="#payinSettlementType">payinSettlementType</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payinPaymentType">payinPaymentType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the payment type to which the
+settlement configuration applies (e.g., for current/savings accounts -
+Interest, Charge, or Payoff; for deposits - Funding or Charge).</p>
+<p><strong>Example</strong>: <code>payinPaymentType</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payinPercentage">payinPercentage</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the percentage of the bill
+amount debited to this settlement account. Total percentages for a
+payment type must not exceed 100%. The last entry should be left blank
+to represent the remainder. Settlement is processed top-down.</p>
+<p><strong>Example</strong>: <code>4.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payinPoProduct">payinPoProduct</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the payment order product that
+will be used to perform the payment.</p>
+<p><strong>Example</strong>: <code>payinPoProduct</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payinSettlementType">payinSettlementType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines how the settlement will be
+handled in case of insufficient funds (e.g., Full, Partial, or
+None).</p>
+<p><strong>Example</strong>: <code>payinSettlementType</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentAmount">paymentAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the amount to be transferred
+for the transaction.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.ENTRY.PARAM_Amount</code></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createReserveFunds</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the amount to be reserved for
+the transaction.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentChanges">paymentChanges</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains the array of payment changes
+to be made to the account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#effectiveDate">effectiveDate</a></p></li>
+<li><p><a href="#narrative">narrative</a></p></li>
+<li><p><a href="#paymentFrequency">paymentFrequency</a></p></li>
+<li><p><a href="#paymentType">paymentType</a></p></li>
+<li><p><a href="#property">property</a></p></li>
+<li><p><a href="#startDate">startDate</a></p></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>changePaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the array of payment changes
+to be made to the loan.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentDate">paymentDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the date of the scheduled
+payment. The format of the date is yyyy-mm-dd.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentDescription">paymentDescription</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains a description of the purpose
+or reason for the transaction.</p>
+<p><strong>Example</strong>: <code>paymentDescription</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.ENTRY.PARAM_Narrative</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentFrequency">paymentFrequency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Indicates the recurrence interval at
+which payments are generated.</p>
+<p><strong>Example</strong>: <code>paymentFrequency</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentHoliday">paymentHoliday</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#holidayDate">holidayDate</a></p></li>
+<li><p><a href="#holidayPeriod">holidayPeriod</a></p></li>
+<li><p><a href="#newAmount">newAmount</a></p></li>
+<li><p><a href="#originalInstallmentAmount">originalInstallmentAmount</a></p></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines whether a payment holiday has
+been set.</li>
+</ul></li>
+<li><p><strong>setPaymentHoliday</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the payment holiday details
+returned by the system.</li>
+</ul></li>
+<li><p><strong>setPaymentHolidaySimulation</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the payment holiday details
+returned by the system.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentMethod">paymentMethod</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Describes the payment mechanism used to
+fulfil scheduled payments, such as direct debit or internal
+transfer.</p>
+<p><strong>Example</strong>: <code>Capitalise</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentReservationReference">paymentReservationReference</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Unique reference key for reserved funds
+in a transaction.</p>
+<p><strong>Example</strong>: <code>QUOT246813</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.ENTRY.PARAM_ReservationKey</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentSchedule">paymentSchedule</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains the payment schedule details
+for an account, such as frequency and type.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#paymentFrequency">paymentFrequency</a></p></li>
+<li><p><a href="#paymentType">paymentType</a></p></li>
+<li><p><a href="#property">property</a></p></li>
+<li><p><a href="#startDate">startDate</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentSchedules">paymentSchedules</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#balance">balance</a></p></li>
+<li><p><a href="#installmentAmount">installmentAmount</a></p></li>
+<li><p><a href="#installmentNumber">installmentNumber</a></p></li>
+<li><p><a href="#interest">interest</a></p></li>
+<li><p><a href="#paymentDate">paymentDate</a></p></li>
+<li><p><a href="#paymentType">paymentType</a></p></li>
+<li><p><a href="#principal">principal</a></p></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: List of all scheduled payments for the
+loan.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentTransactionReference">paymentTransactionReference</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Unique reference for transactions in
+deposit/account operations.</p>
+<p><strong>Example</strong>: <code>QUOT246813</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.ENTRY.PARAM_TransReference</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentType">paymentType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Indicates the type of payment defined
+in the payment schedule (e.g., interest, principal).</p>
+<p><strong>Example</strong>: <code>paymentType</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>setPaymentHoliday</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Indicates the type of payment (e.g.,
+interest, principal), for which the payment holiday will be
+applied.</li>
+</ul></li>
+<li><p><strong>setPaymentHolidaySimulation</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Indicates the type of payment (e.g.,
+interest, principal), for which the payment holiday will be
+applied.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="paymentValueDate">paymentValueDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date when the transfer is
+executed (current, past, or future). The format of the date is
+yyyy-mm-dd.</p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.ENTRY.PARAM_ValueDate</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payOffAmount">payOffAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Total amount that must be paid to close
+the account, including principal and any outstanding interest or
+fees.</p>
+<p><strong>Example</strong>: <code>10500.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payoffDate">payoffDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Scheduled date for paying off and
+closing the account.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payoutAccount">payoutAccount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the account designated to
+receive the deposit proceeds, including principal and interest.</p>
+<p><strong>Example</strong>: <code>payoutAccount</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createTermDeposits</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.SETTLEMENT_PayoutAccount</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.PRD.DES.SETTLEMENT_PayoutAccount</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payoutAccountId">payoutAccountId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the account number to be
+credited with the billed amount.</p>
+<p><strong>Example</strong>: <code>1013724489</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payoutActivity">payoutActivity</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the activity code used to
+settle the amount for the respective payment type(s).</p>
+<p><strong>Example</strong>: <code>payoutActivity</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payoutBeneficiaryId">payoutBeneficiaryId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the beneficiary to be
+credited with the billed amount.</p>
+<p><strong>Example</strong>: <code>189993</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payoutInstructions">payoutInstructions</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains an array of identifiers
+representing pay out settlement instructions enforced on the
+account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#creditActivity">creditActivity</a></p></li>
+<li><p><a href="#enablePayoutSettlement">enablePayoutSettlement</a></p></li>
+<li><p><a href="#maximumPayoutAmount">maximumPayoutAmount</a></p></li>
+<li><p><a href="#payoutAccountId">payoutAccountId</a></p></li>
+<li><p><a href="#payoutActivity">payoutActivity</a></p></li>
+<li><p><a href="#payoutBeneficiaryId">payoutBeneficiaryId</a></p></li>
+<li><p><a href="#payoutPercentage">payoutPercentage</a></p></li>
+<li><p><a href="#payoutPoProduct">payoutPoProduct</a></p></li>
+<li><p><a href="#payoutProperty">payoutProperty</a></p></li>
+<li><p><a href="#payoutPropertyClass">payoutPropertyClass</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payoutPercentage">payoutPercentage</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the percentage of the bill
+amount credited to this settlement account. Total percentages for a
+payment type must not exceed 100%. The last entry should be left blank
+to represent the remainder. Settlement is processed top-down.</p>
+<p><strong>Example</strong>: <code>4.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payoutPoProduct">payoutPoProduct</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the payment order product that
+will be used to perform the payment.</p>
+<p><strong>Example</strong>: <code>payoutPoProduct</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payoutProperty">payoutProperty</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the property which will be used
+to credit the respective settlement Account.</p>
+<p><strong>Example</strong>: <code>payoutProperty</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="payoutPropertyClass">payoutPropertyClass</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the property class which will
+be used to credit the respective settlement Account.</p>
+<p><strong>Example</strong>: <code>payoutPropertyClass</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="pricingAdjustment">pricingAdjustment</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Array of pricing adjustment objects
+defining the details of simple or advanced adjustments to be applied to
+the account.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="principal">principal</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>1000</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the principal amount for the
+respective installment.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="principalAmount">principalAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Example</strong>: <code>10000.0</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>simulateEarlyWithdrawals</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Amount of the principal deposit
+returned to the customer in the early withdrawal simulation.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="principalFrequency">principalFrequency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Indicates how often principal payments
+are made on the loan or line of credit.</p>
+<p><strong>Example</strong>: <code>Quarterly</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="principalOutstanding">principalOutstanding</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>10000</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getLoanBalances</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Gives the current outstanding amount
+of the principal balance for the loan.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="product">product</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the product code to which the
+account belongs.</p>
+<p><strong>Example</strong>: <code>product</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="productCode">productCode</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the code of the product
+associated with the account (e.g., RegularCurrentAccount).</p>
+<p><strong>Example</strong>: <code>CurrentAccount</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the code of the product
+associated with the loan.</li>
+</ul></li>
+<li><p><strong>getPaymentSchedule</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the code of the product
+associated with the loan.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="productId">productId</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the name of the product
+associated with the account (e.g., RegularCurrentAccount).</p>
+<p><strong>Example</strong>: <code>RESCL</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.ARRANGEMENT.ACTIVITY_Product</code></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createConsumerLoans</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the name of the product
+associated with the loan (e.g., RESCL).</li>
+</ul></li>
+<li><p><strong>createLOC</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the name of the product
+associated with the loan (e.g., RESCL).</li>
+</ul></li>
+<li><p><strong>createMortgages</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the name of the product
+associated with the loan (e.g., RESCL).</li>
+</ul></li>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_Product</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>getLoanBalances</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the name of the product
+associated with the loan (e.g., RESCL).</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="productType">productType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the broader product group
+under which the account’s product is categorized.</p>
+<p><strong>Example</strong>: <code>productType</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="properties">properties</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains the properties associated with
+the payment type.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><a href="#property">property</a></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="property">property</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the property associated with
+the respective payment or balance type.</p>
+<p><strong>Example</strong>: <code>property</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="propertyAmount">propertyAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Indicates the payment amount that
+corresponds to the property name.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="propertyName">propertyName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Indicates the name of the property
+associated with the term deposit account.</p>
+<p><strong>Example</strong>: <code>Name</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="quotationReference">quotationReference</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Reference from the origination or
+simulation system used to open the account.</p>
+<p><strong>Example</strong>: <code>QUOT246813</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><p><code>AA.ARRANGEMENT.ACTIVITY_ContextName</code></p></li>
+<li><p><code>AA.ARRANGEMENT.ACTIVITY_ContextValue</code></p></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createConsumerLoans</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Reference from the origination or
+simulation system used to create the loan.</li>
+</ul></li>
+<li><p><strong>createLOC</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Reference from the origination or
+simulation system used to create the loan.</li>
+</ul></li>
+<li><p><strong>createMortgages</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Reference from the origination or
+simulation system used to create the loan.</li>
+</ul></li>
+<li><p><strong>createTermDepositsSimulation</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><p><code>AA.SIMULATION.CAPTURE_ContextName</code></p></li>
+<li><p><code>AA.SIMULATION.CAPTURE_ContextValue</code></p></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="recalculationMethod">recalculationMethod</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines how the system will recalculate
+the payment schedule.</p>
+<p><strong>Example</strong>: <code>DEFER</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="reference">reference</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Provides the transaction reference
+identifier for reconciliation and tracking.</p>
+<p><strong>Example</strong>: <code>QUOT246813</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="referenceCodes">referenceCodes</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains the reference codes and
+descriptions.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#codeId">codeId</a></p></li>
+<li><p><a href="#codeName">codeName</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="referenceType">referenceType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the type of alternate reference
+used for the account, such as IBAN, LEGACY, or system-specific
+identifiers.</p>
+<p><strong>Example</strong>: <code>IBAN</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="relationCode">relationCode</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the code that defines the
+relation the customer has with the account owner.</p>
+<p><strong>Example</strong>: <code>ABC123</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="relationName">relationName</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the name that defines the
+relation the customer has with the account owner.</p>
+<p><strong>Example</strong>: <code>Name</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="remainingAmount">remainingAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>12000</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the amount that is to be
+repaid by the customer. This is the sum of the principal outstanding,
+interest accrued, and overdue amount (if any) in the loan
+arrangement.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="repaymentAccount">repaymentAccount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the account id from which funds
+will be debited for the repayment of the loan.</p>
+<p><strong>Example</strong>: <code>1235469</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="repaymentFrequency">repaymentFrequency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the recurrence interval at
+which the customer will make payments towards the loan.</p>
+<p><strong>Example</strong>: <code>1M</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="repaymentPeriod">repaymentPeriod</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the number of installments that
+the holiday period’s accruals will be split over.</p>
+<p><strong>Example</strong>: <code>12</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="repaymentStartDate">repaymentStartDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date on which the customer
+will begin paying back the loan. The format of the date is
+yyyy-mm-dd.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="repaymentType">repaymentType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines how the interest accrued during
+the holiday will be repaid.</p>
+<p><strong>Example</strong>: <code>REPAY_TYPE</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="requestParse_time">requestParse_time</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Contains the time taken for IRIS to
+parse the request.</p>
+<p><strong>Example</strong>: <code>100.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="responseParse_time">responseParse_time</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Contains the time taken for IRIS to
+parse the response.</p>
+<p><strong>Example</strong>: <code>100.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="restrictionCode">restrictionCode</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Predefined code indicating the type of
+posting restriction (1-&gt;DR_BLOCK, 2-&gt;CR_BLOCK,
+3-&gt;ALL_BLOCK).</p>
+<p><strong>Example</strong>: <code>ABC123</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="restrictions">restrictions</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains an array of identifiers
+representing posting restrictions enforced on the account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#blockingCode">blockingCode</a></p></li>
+<li><p><a href="#blockingReason">blockingReason</a></p></li>
+<li><p><a href="#endDate">endDate</a></p></li>
+<li><p><a href="#restrictionCode">restrictionCode</a></p></li>
+<li><p><a href="#startDate">startDate</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="reversalIndicator">reversalIndicator</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Indicates whether the transaction
+represents a reversal of a prior entry.</p>
+<p><strong>Example</strong>: <code>reversalIndicator</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="rolloverOption">rolloverOption</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines how the amount of the term
+deposit rollover is calculated.</p>
+<p><strong>Example</strong>: <code>rolloverOption</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="rolloverToProduct">rolloverToProduct</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the name of the term deposit
+product to which the account will change at the rollover date (e.g.,
+TermDepositWor).</p>
+<p><strong>Example</strong>: <code>rolloverToProduct</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="scheduleReduction">scheduleReduction</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Reduction amount applied to the
+commitment schedule.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="schedules">schedules</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: List of payment schedule details for
+the account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#paymentFrequency">paymentFrequency</a></p></li>
+<li><p><a href="#paymentType">paymentType</a></p></li>
+<li><p><a href="#properties">properties</a></p></li>
+<li><p><a href="#property">property</a></p></li>
+<li><p><a href="#startDate">startDate</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="serviceCode">serviceCode</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the service that will be
+modified for the account. Available values for this field can be
+retrieved from the /reference API from the static reference APIs for
+reference tables.</p>
+<p><strong>Example</strong>: <code>ABC123</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="services">services</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains an array of identifiers
+representing services on the account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#availabilityStatus">availabilityStatus</a></p></li>
+<li><p><a href="#serviceCode">serviceCode</a></p></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>removeServicesDeposits</strong>:</p>
+<ul>
+<li><strong>Description</strong>: This field contains an array of
+identifiers representing services present on the account.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="simulationReference">simulationReference</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Unique identifier of the simulation.
+For example - AASIM25105G946Y65X.</p>
+<p><strong>Example</strong>: <code>AASIM25105G946Y65X</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="simulationRunReference">simulationRunReference</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Identifier assigned to a simulation
+run.</p>
+<p><strong>Example</strong>: <code>SIM123456</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="startDate">startDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the date on which the
+transaction, payment, or change gets initiated. The format of the date
+is yyyy-mm-dd.</p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>addAccountsBlockFunds</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.LOCKED.EVENTS_FromDate</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>createPostingRestrictions</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.LOCKED.EVENTS_StartDate</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>updateAccountsBlockFunds</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.LOCKED.EVENTS_FromDate</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="status">status</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Indicates the funding status of the
+account (e.g., Current, Unauthorized or Fully funded, Partially funded,
+Not Funded).</p>
+<p><strong>Example</strong>: <code>CURRENT</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="subAccount">subAccount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the subaccount number within
+a parent account structure.</p>
+<p><strong>Example</strong>: <code>subAccount</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="subAccountBalance">subAccountBalance</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Represents the current balance
+maintained in the sub-account.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="subAccountCurrency">subAccountCurrency</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Contains the 3-digit ISO currency code
+that indicates the currency of the sub-account. For example - USD.</p>
+<p><strong>Example</strong>: <code>USD</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="subAccountNumber">subAccountNumber</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: For multi-currency accounts, identifies
+the sub-account to which a transaction was posted.</p>
+<p><strong>Example</strong>: <code>subAccountNumber</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="subAccountProduct">subAccountProduct</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Identifies the product assigned to the
+sub-account within the account structure.</p>
+<p><strong>Example</strong>: <code>subAccountProduct</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="subAccounts">subAccounts</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains an array of sub-accounts. Each
+entry has the sub-account code and currency. Applies if the requested
+account is multi-currency.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><a href="#currency">currency</a></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="taxationPercent">taxationPercent</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the corresponding percentage of
+the tax on interest.</p>
+<p><strong>Example</strong>: <code>taxationPercent</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="term">term</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the term of the account. It is
+applicable to term deposit and lending products.</p>
+<p><strong>Example</strong>: <code>term</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="tierAmount">tierAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the balance amount to which the
+interest rate corresponds.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="tierPercent">tierPercent</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the percentage of the balance
+to which the interest rate corresponds.</p>
+<p><strong>Example</strong>: <code>tierPercent</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="tierThreshold">tierThreshold</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the tier threshold to which the
+interest rate corresponds.</p>
+<p><strong>Example</strong>: <code>tierThreshold</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="tierThresholdType">tierThresholdType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines if the tiers are configured as
+percentage of the balance or as balance amount.</p>
+<p><strong>Example</strong>: <code>tierThresholdType</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="tierType">tierType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the type of tiers defined, such
+as BAND or LEVEL.</p>
+<p><strong>Example</strong>: <code>tierType</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="totalAccrualAmount">totalAccrualAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the total interest amount
+accrued for the period.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="totalAmount">totalAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the principal amount that will
+be paid.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="totalBalance">totalBalance</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Example</strong>: <code>100000</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getCustomerLoanInfo</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Contains the total balance of the
+loan, including both the current balance and overdue balance.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="totalDisbursedAmount">totalDisbursedAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the total amount given as a
+loan.</p>
+<p><strong>Example</strong>: <code>1330.00</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="totalInterest">totalInterest</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Total interest accrued on the account
+up to the closure date.</p>
+<p><strong>Example</strong>: <code>500.0</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="totalPayoffAmount">totalPayoffAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: The total amount of the loan that needs
+to be paid off for the early payoff.</p>
+<p><strong>Example</strong>: <code>307183.32</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="transactionAmount">transactionAmount</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the transaction value in the
+stated currency. Negative values denote debits; positive values denote
+credits.</p>
+<p><strong>Example</strong>: <code>transactionAmount</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createDisbursement</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Indicates the amount of the loan that
+will be repaid in this transaction.</li>
+</ul></li>
+<li><p><strong>loanRepayment</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Indicates the amount of the loan that
+will be repaid in this transaction.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="transactionCode">transactionCode</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the code used to classify and
+identify the transaction type.</p>
+<p><strong>Example</strong>: <code>ABC123</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="transactionDescription">transactionDescription</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the descriptive text associated
+with the transaction code.</p>
+<p><strong>Example</strong>: <code>transactionDescription</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="transactionReference">transactionReference</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Unique reference for transactions in
+deposit/account operations.</p>
+<p><strong>Example</strong>: <code>QUOT246813</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AC.INWARD.ENTRY_Id</code></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="transactions">transactions</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Defines the transaction details of the
+account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#acquirer">acquirer</a></p></li>
+<li><p><a href="#bookingDate">bookingDate</a></p></li>
+<li><p><a href="#merchant">merchant</a></p></li>
+<li><p><a href="#merchantCategoryCode">merchantCategoryCode</a></p></li>
+<li><p><a href="#narrative">narrative</a></p></li>
+<li><p><a href="#reference">reference</a></p></li>
+<li><p><a href="#reversalIndicator">reversalIndicator</a></p></li>
+<li><p><a href="#subAccountNumber">subAccountNumber</a></p></li>
+<li><p><a href="#transactionAmount">transactionAmount</a></p></li>
+<li><p><a href="#transactionCode">transactionCode</a></p></li>
+<li><p><a href="#transactionDescription">transactionDescription</a></p></li>
+<li><p><a href="#valueDate">valueDate</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="transactionStatus">transactionStatus</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: The status of the transaction</p>
+<p><strong>Example</strong>: <code>CURRENT</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="trusted">trusted</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines whether the beneficiary is
+considered trusted (Yes) or not (No).</p>
+<p><strong>Example</strong>: <code>trusted</code></p>
+<p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>TRUSTED</code></li>
+</ul>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getBeneficiary</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines whether the beneficiary is
+considered trusted (true) or not (false).</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="type">type</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: The identifier of the type of error
+(e.g., System, Business, or Query).</p>
+<p><strong>Example</strong>: <code>type</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="unavailability">unavailability</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Describes the amount of funds that is
+marked as unavailable for commitment schedules.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="unblockingCode">unblockingCode</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Predefined code used to lift a posting
+restriction linked to restrictionCode.</p>
+<p><strong>Example</strong>: <code>ABC123</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="unblockingReason">unblockingReason</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Free text capturing the reason for
+removing a posting restriction.</p>
+<p><strong>Example</strong>: <code>unblockingReason</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="unblockRestrictions">unblockRestrictions</h2>
+<p><strong>Type</strong>: <code>array</code></p>
+<p><strong>Description</strong>: Contains an array of identifiers
+representing posting restrictions enforced on the account.</p>
+<p><strong>Items</strong>:</p>
+<ul>
+<li><p><a href="#restrictionCode">restrictionCode</a></p></li>
+<li><p><a href="#unblockingCode">unblockingCode</a></p></li>
+<li><p><a href="#unblockingReason">unblockingReason</a></p></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="undisbursedAmount">undisbursedAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Example</strong>: <code>5000</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createDisbursement</strong>:</p>
+<ul>
+<li><strong>Description</strong>: Defines the remaining amount that can
+be disbursed from the loan.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="userRole">userRole</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: User who initiated the transaction.</p>
+<p><strong>Example</strong>: <code>userRole</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>getReference</strong>:</p>
+<ul>
+<li><strong>Description</strong>: User who initiated the
+transaction.</li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="validate_only">validate_only</h2>
+<p><strong>Type</strong>: <code>boolean</code></p>
+<p><strong>Description</strong>: Indicates whether the request should be
+validated only (true) or executed (false).</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="valueDate">valueDate</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Specifies the value date on which the
+transaction amount becomes effective for interest or settlement
+purposes.</p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="versionNumber">versionNumber</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines the CURR.NO. of the record.</p>
+<p><strong>Example</strong>: <code>versionNumber</code></p>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="withdrawalAmount">withdrawalAmount</h2>
+<p><strong>Type</strong>: <code>number</code></p>
+<p><strong>Description</strong>: Defines the amount withdrawn for a
+partial early withdrawal.</p>
+<p><strong>Example</strong>: <code>1000.0</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createEarlyWithdrawals</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.ARRANGEMENT.ACTIVITY_TxnAmount</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>simulateEarlyWithdrawals</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_TxnAmount</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+<h2 id="withdrawalType">withdrawalType</h2>
+<p><strong>Type</strong>: <code>string</code></p>
+<p><strong>Description</strong>: Defines whether an early withdrawal is
+full or partial.</p>
+<p><strong>Example</strong>: <code>withdrawalType</code></p>
+<p><strong>Contexts</strong>:</p>
+<ul>
+<li><p><strong>createEarlyWithdrawals</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.ARRANGEMENT.ACTIVITY_Activity</code></li>
+</ul></li>
+</ul></li>
+<li><p><strong>simulateEarlyWithdrawals</strong>:</p>
+<ul>
+<li><p><strong>Linked Fields</strong>:</p>
+<ul>
+<li><code>AA.SIMULATION.CAPTURE_Activity</code></li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong><a href="#api-vocabulary-glossary">Back to
+Top</a></strong></p>
+</body>
+</html>

@@ -1,0 +1,134 @@
+@startuml DepositCreationFunding
+!theme plain
+
+title <b>Term Deposit Creation & Funding</b>\n<size:11><color:#546E7A>Cross-Service Deposit Funding via Adapter Pattern</color></size>
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 8
+skinparam maxmessagesize 280
+skinparam responseMessageBelowArrow true
+
+skinparam sequence {
+    ArrowColor #4A6FA5
+    LifeLineBorderColor #B0BEC5
+    LifeLineBackgroundColor #F5F7FA
+    ParticipantBorderThickness 1.5
+    GroupBorderColor #5C6BC0
+    GroupBackgroundColor #E8EAF6
+    DividerBorderColor #546E7A
+    DividerBackgroundColor #ECEFF1
+    DividerFontColor #37474F
+    DividerFontStyle bold
+}
+
+skinparam participant {
+    FontColor #263238
+    FontSize 12
+    padding 10
+}
+
+skinparam note {
+    BackgroundColor #FFF8E1
+    BorderColor #FFB300
+    FontColor #37474F
+    FontSize 11
+}
+
+actor "Client" as Client #E3F2FD
+participant "Deposits\nAPI" as API #C8E6C9
+participant "Deposits\nService" as Deposits #E1BEE7
+queue "Inbox\nTopic" as InboxTopic #F8BBD0
+database "Event\nStore" as EventStore #FFCDD2
+queue "Event\nTopic" as EventTopic #F8BBD0
+participant "Adapter" as Adapter #BBDEFB
+participant "Account\nSystem" as AccSys #FFE0B2
+database "Holdings\n(Query)" as Holdings #B3E5FC
+
+== Phase 1: Deposit Creation ==
+
+Client -> API : POST /holdings/deposits/termDeposits\n(partyId, currency, depositAmount,\ndepositTerm, fundingAccount)
+activate API #C8E6C9
+API -> Deposits : Create Term Deposit
+activate Deposits #E1BEE7
+Deposits -[#78909C]> Deposits : Validate: Account State, Limits
+Deposits --[#43A047]> API : Deposit Created
+deactivate Deposits
+API --[#43A047]> Client : Deposit Created Response
+deactivate API
+
+Deposits -[#E91E63]> InboxTopic : Publish "depositCreated"\n& "requestPayIn"
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish Events
+deactivate EventStore
+
+note over EventTopic
+  Parallel consumption:
+  • Adapter → requestPayIn
+  • Holdings → depositCreated
+  • Notification → depositCreated
+end note
+
+== Phase 2: Funding — CASA Debit ==
+
+EventTopic -[#E91E63]> Adapter : Consume "requestPayIn"
+activate Adapter #BBDEFB
+Adapter -[#78909C]> Adapter : Transform & Route
+Adapter -> AccSys : POST Debit Funding Account
+activate AccSys #FFE0B2
+AccSys -[#78909C]> AccSys : Process Debit
+AccSys -[#E91E63]> InboxTopic : Publish "accountDebited"
+AccSys --[#43A047]> Adapter : Debit Confirmed
+deactivate AccSys
+deactivate Adapter
+
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish "accountDebited"
+deactivate EventStore
+
+note over EventTopic
+  Parallel consumption:
+  • Adapter → accountDebited
+  • Ledger → GL Posting (Debit)
+  • Holdings → Update Balance
+  • Notification → Funds Moved
+end note
+
+== Phase 3: Deposit Credit Posting ==
+
+EventTopic -[#E91E63]> Adapter : Consume "accountDebited"
+activate Adapter #BBDEFB
+Adapter -[#78909C]> Adapter : Transform for Credit
+Adapter -> API : POST Deposit Credit
+activate API #C8E6C9
+API -> Deposits : Credit Deposit
+activate Deposits #E1BEE7
+Deposits -[#E91E63]> InboxTopic : Publish "depositCredited"
+Deposits --[#43A047]> API : Credit Confirmed
+deactivate Deposits
+API --[#43A047]> Adapter : Credit Confirmed
+deactivate API
+deactivate Adapter
+
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish "depositCredited"
+deactivate EventStore
+
+EventTopic -[#E91E63]> Holdings : Final Balance Update
+activate Holdings #B3E5FC
+Holdings -[#78909C]> Holdings : Update Holdings Data
+deactivate Holdings
+
+note over Client,Holdings
+  **Key Points:**
+  1. Three-phase flow: Create TD → Debit CASA → Credit TD
+  2. Adapter orchestrates cross-service funding via events
+  3. Each phase produces events for Ledger, Holdings, and Notifications
+  4. Eventual consistency: CASA debit and TD credit happen asynchronously
+end note
+
+@enduml

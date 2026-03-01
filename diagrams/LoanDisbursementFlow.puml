@@ -1,0 +1,124 @@
+@startuml LoanDisbursement
+!theme plain
+
+title <b>Loan Disbursement Flow</b>\n<size:11><color:#546E7A>Transact (Lending) + Deposits Integration Workflow</color></size>
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 8
+skinparam maxmessagesize 280
+skinparam responseMessageBelowArrow true
+
+skinparam sequence {
+    ArrowColor #4A6FA5
+    LifeLineBorderColor #B0BEC5
+    LifeLineBackgroundColor #F5F7FA
+    ParticipantBorderThickness 1.5
+    GroupBorderColor #5C6BC0
+    GroupBackgroundColor #E8EAF6
+    DividerBorderColor #546E7A
+    DividerBackgroundColor #ECEFF1
+    DividerFontColor #37474F
+    DividerFontStyle bold
+}
+
+skinparam participant {
+    FontColor #263238
+    FontSize 12
+    padding 10
+}
+
+skinparam note {
+    BackgroundColor #FFF8E1
+    BorderColor #FFB300
+    FontColor #37474F
+    FontSize 11
+}
+
+actor "Client" as Client #E3F2FD
+participant "Transact\nAPI" as TransactAPI #C8E6C9
+database "Transact\n(Lending)" as LoanService #FFE0B2
+queue "Inbox\nTopic" as InboxTopic #F8BBD0
+database "Event\nStore" as EventStore #FFCDD2
+queue "Event Hub\n(Kafka)" as EventHub #F8BBD0
+participant "Adapter" as Adapter #BBDEFB
+participant "Deposits\nAPI" as DepositsAPI #C8E6C9
+participant "Deposits\nService" as AccountService #E1BEE7
+database "Holdings\n(Query)" as Holdings #B3E5FC
+
+group Step 1: Loan Creation Request
+  Client -> TransactAPI : POST /loans/consumerLoans\n(partyId, amount, term, settlementAccount)
+  note right : Settlement Account:\ndeposits|GB0010001|1013715196
+  TransactAPI -> LoanService : Create Consumer Loan
+  activate LoanService #FFE0B2
+  LoanService -[#78909C]> LoanService : Process Loan Application
+  LoanService --[#43A047]> TransactAPI : Loan Created
+  TransactAPI --[#43A047]> Client : Success Response
+  deactivate LoanService
+end
+
+group Step 2: Event Publishing
+  LoanService -[#E91E63]> InboxTopic : Publish "LoanCreated" Event\n(ms-eventstore-inbox-topic)
+  InboxTopic -[#E91E63]> EventStore : Consume Event
+  activate EventStore #FFCDD2
+  EventStore -[#78909C]> EventStore : Persist Event
+  EventStore -[#E91E63]> EventHub : Republish to modelbank-event-topic
+  deactivate EventStore
+  note over EventHub : Loan Disbursement Event\ncontains settlement details
+end
+
+group Step 3: Adapter Processing
+  EventHub -[#E91E63]> Adapter : Receive "LoanDisbursement" Event
+  activate Adapter #BBDEFB
+  Adapter -[#78909C]> Adapter : Transform Event\n(Extract settlement account)
+  deactivate Adapter
+end
+
+group Step 4: Credit Settlement Account
+  Adapter -> DepositsAPI : POST /payments/creditAccount\n(accountId, amount, description)
+  activate DepositsAPI #C8E6C9
+  DepositsAPI -> AccountService : Credit Settlement Account
+  activate AccountService #E1BEE7
+  AccountService -[#78909C]> AccountService : Update Balance
+  AccountService --[#43A047]> DepositsAPI : Credit Confirmed
+  deactivate AccountService
+  DepositsAPI --[#43A047]> Adapter : Success Response
+  deactivate DepositsAPI
+end
+
+group Step 5: Credit Event Publishing
+  AccountService -[#E91E63]> InboxTopic : Publish "AccountCredited" Event\n(ms-eventstore-inbox-topic)
+  InboxTopic -[#E91E63]> EventStore : Consume Event
+  activate EventStore #FFCDD2
+  EventStore -[#78909C]> EventStore : Persist Event
+  EventStore -[#E91E63]> EventHub : Republish to deposits-event-topic
+  deactivate EventStore
+end
+
+group Step 6: Balance Update Propagation
+  EventHub -[#E91E63]> Holdings : Balance Update Notification
+  activate Holdings #B3E5FC
+  Holdings -[#78909C]> Holdings : Update Cached Balance
+  deactivate Holdings
+end
+
+group Step 7: Verify Balance
+  Client -> Holdings : GET /accounts/{id}/transactions
+  activate Holdings #B3E5FC
+  Holdings --[#43A047]> Client : Transaction History\n(includes loan disbursement)
+  deactivate Holdings
+end
+
+note over Client,Holdings
+  **Flow Summary:**
+  1. Client requests loan via Transact API
+  2. Transact creates loan and publishes event via Inbox Topic
+  3. Event Store persists and republishes to modelbank-event-topic
+  4. Adapter transforms and calls Deposits API
+  5. Deposits credits account and publishes event via Inbox Topic
+  6. Event Store republishes to deposits-event-topic
+  7. Holdings updated asynchronously with new balance
+end note
+
+@enduml

@@ -1,0 +1,2888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CSV → XML Transformer</title>
+<style>
+:root {
+  --navy:   #0f1c3f;
+  --purple: #7c2d9a;
+  --teal:   #00a88e;
+  --red:    #cc1a2e;
+  --bg:     #f0f2f7;
+  --card:   #ffffff;
+  --border: #dde2ec;
+  --text:   #1e293b;
+  --muted:  #64748b;
+  --light:  #94a3b8;
+  --green:  #10b981;
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(15,28,63,.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  padding: 0 28px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+
+.logo {
+  width: 34px; height: 34px;
+  background: var(--red);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 15px; color: white;
+}
+
+header h1 {
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+header .badge {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 20px;
+  padding: 3px 11px;
+  font-size: 11.5px;
+  color: rgba(255,255,255,.7);
+  margin-left: 4px;
+}
+
+header .right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hdr-link {
+  font-size: 12.5px;
+  color: rgba(255,255,255,.55);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: all .15s;
+}
+.hdr-link:hover { color: white; background: rgba(255,255,255,.08); }
+
+/* ── MAIN LAYOUT ── */
+.container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── SETTINGS BAR ── */
+.settings-bar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  box-shadow: var(--shadow);
+}
+
+.setting {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.setting label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--muted);
+}
+
+.setting input,
+.setting select {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  background: white;
+  min-width: 140px;
+  transition: border-color .2s;
+}
+
+.setting input:focus,
+.setting select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(124,45,154,.1);
+}
+
+.setting-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  align-self: flex-end;
+}
+
+.settings-bar .hint {
+  font-size: 12px;
+  color: var(--light);
+  align-self: flex-end;
+  padding-bottom: 8px;
+}
+
+/* ── PANELS ── */
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 860px) {
+  .panels { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: #fafbfd;
+  flex-shrink: 0;
+}
+
+.panel-head h2 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  flex: 1;
+}
+
+.panel-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.tag-csv { background: #dbeafe; color: #1d4ed8; }
+.tag-xml { background: #d1fae5; color: #065f46; }
+
+.panel-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.icon-btn:hover { border-color: var(--purple); color: var(--purple); }
+.icon-btn.success { border-color: var(--green); color: var(--green); }
+
+.panel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── TEXTAREA ── */
+#csvInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 16px;
+  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+  background: white;
+  min-height: 360px;
+  tab-size: 2;
+}
+
+#csvInput::placeholder { color: var(--light); }
+
+/* ── XML OUTPUT ── */
+.xml-output-wrap {
+  flex: 1;
+  overflow: auto;
+  background: #0d1b38;
+  min-height: 360px;
+  padding: 16px;
+  position: relative;
+}
+
+.xml-output-wrap pre {
+  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  white-space: pre;
+  word-break: break-word;
+}
+
+/* XML syntax colours */
+.xml-decl   { color: #94a3b8; }
+.xml-tag    { color: #7dd3fc; }  /* light blue  */
+.xml-attr   { color: #fbbf24; }  /* amber       */
+.xml-value  { color: #86efac; }  /* green       */
+.xml-text   { color: #f1f5f9; }  /* near-white  */
+.xml-slash  { color: #7dd3fc; }
+.xml-comment{ color: #475569; font-style: italic; }
+
+/* empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: rgba(255,255,255,.2);
+  font-size: 13px;
+  gap: 10px;
+  min-height: 320px;
+}
+
+.empty-state svg { opacity: .25; }
+
+/* ── STATUS BAR ── */
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: #fafbfd;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat strong { color: var(--text); }
+.stat.ok strong { color: var(--green); }
+.stat.err strong { color: var(--red); }
+
+/* ── ERROR BANNER ── */
+.error-banner {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--red);
+  display: none;
+}
+.error-banner.visible { display: block; }
+
+/* ── DOWNLOAD BTN ── */
+.download-btn {
+  background: var(--purple);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.download-btn:hover { background: #9333c4; }
+.download-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ── SWIFT MT INPUT PANEL ── */
+.mt-wrap {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  min-height: 360px;
+  background: #0d1b38;
+}
+.mt-wrap.active { display: flex; }
+
+#mtInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 16px;
+  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #e2e8f0;
+  background: transparent;
+  min-height: 260px;
+  tab-size: 2;
+  spellcheck: false;
+}
+#mtInput::placeholder { color: rgba(255,255,255,.25); }
+
+.mt-info-bar {
+  background: #0a1628;
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.mt-detected {
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 5px;
+  padding: 3px 10px;
+  background: rgba(124,45,154,.4);
+  border: 1px solid rgba(124,45,154,.6);
+  color: #d8b4fe;
+}
+
+.mt-arrow {
+  color: rgba(255,255,255,.3);
+  font-size: 14px;
+}
+
+.mt-target {
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 5px;
+  padding: 3px 10px;
+  background: rgba(0,168,142,.2);
+  border: 1px solid rgba(0,168,142,.4);
+  color: #6ee7b7;
+}
+
+.mt-fields-toggle {
+  margin-left: auto;
+  background: none;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 5px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: rgba(255,255,255,.5);
+  cursor: pointer;
+  transition: all .15s;
+}
+.mt-fields-toggle:hover { border-color: rgba(255,255,255,.4); color: rgba(255,255,255,.8); }
+
+.mt-fields-wrap {
+  background: #0a1628;
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 0 14px 12px;
+  display: none;
+  flex-shrink: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.mt-fields-wrap.open { display: block; }
+
+.mt-fields-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+.mt-fields-table th {
+  color: rgba(255,255,255,.35);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  padding: 6px 8px 3px;
+  text-align: left;
+  font-weight: 600;
+}
+.mt-fields-table td {
+  padding: 3px 8px;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  color: rgba(255,255,255,.75);
+  font-family: 'SF Mono', Consolas, monospace;
+}
+.mt-fields-table td:first-child {
+  color: #7dd3fc;
+  font-weight: 700;
+  white-space: nowrap;
+  width: 60px;
+}
+.mt-fields-table td:nth-child(2) {
+  color: #fbbf24;
+  width: 160px;
+  white-space: nowrap;
+}
+.mt-fields-table td:last-child { color: #86efac; word-break: break-word; }
+
+.mt-error {
+  background: rgba(239,68,68,.15);
+  border: 1px solid rgba(239,68,68,.3);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #fca5a5;
+  margin: 0 14px 10px;
+}
+
+/* tag color coding in MT textarea (via overlay — pure CSS) */
+.mt-tag-sample { color: #7dd3fc; }
+
+/* ── INPUT TABLE VIEW ── */
+.input-tab-row {
+  display: flex;
+  gap: 2px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+  margin-left: 8px;
+}
+
+.csv-table-wrap {
+  flex: 1;
+  overflow: auto;
+  min-height: 360px;
+  display: none;
+  background: white;
+}
+
+.csv-table-wrap.active { display: block; }
+#csvInput.active       { display: block; }
+
+.csv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.csv-table thead th {
+  background: var(--navy);
+  color: rgba(255,255,255,.85);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding: 8px 10px;
+  text-align: left;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.csv-table thead th:first-child { width: 36px; text-align: center; }
+
+.csv-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background .1s;
+  cursor: grab;
+}
+
+.csv-table tbody tr:hover   { background: #f0f4ff; }
+.csv-table tbody tr.dragging { opacity: .4; }
+.csv-table tbody tr.selected {
+  background: #f0fdf4;
+  outline: 2px solid #bbf7d0;
+  outline-offset: -1px;
+}
+
+.csv-table tbody td {
+  padding: 7px 10px;
+  color: var(--text);
+  font-family: 'SF Mono', Consolas, monospace;
+  font-size: 12px;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drag-handle {
+  cursor: grab;
+  color: var(--light);
+  font-size: 14px;
+  text-align: center;
+  user-select: none;
+  padding: 7px 4px;
+}
+
+.drag-handle:active { cursor: grabbing; }
+
+.row-num {
+  color: var(--light);
+  font-size: 11px;
+  user-select: none;
+}
+
+/* ── XML DROP ZONE ── */
+.xml-drop-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(124,45,154,.08);
+  border: 2.5px dashed var(--purple);
+  border-radius: 8px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.xml-drop-overlay.active { display: flex; }
+
+.drop-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+.drop-sublabel {
+  font-size: 12px;
+  color: var(--purple);
+  opacity: .7;
+}
+
+/* ── SELECTION BADGE ── */
+.selection-bar {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: #f0fdf4;
+  border-top: 1px solid #bbf7d0;
+  font-size: 12px;
+  color: #065f46;
+}
+
+.selection-bar.visible { display: flex; }
+
+.sel-count {
+  font-weight: 700;
+  background: #dcfce7;
+  border-radius: 10px;
+  padding: 1px 8px;
+}
+
+.sel-clear {
+  background: none;
+  border: 1px solid #86efac;
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: #065f46;
+  cursor: pointer;
+  margin-left: auto;
+  transition: all .15s;
+}
+.sel-clear:hover { background: #dcfce7; }
+
+/* ── TAB TOGGLE ── */
+.tab-row {
+  display: flex;
+  gap: 2px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+}
+
+.tab-btn {
+  padding: 4px 12px;
+  border-radius: 5px;
+  border: none;
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  background: white;
+  color: var(--navy);
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+}
+
+/* ── TREE VIEW ── */
+.tree-output-wrap {
+  flex: 1;
+  overflow: auto;
+  background: #fafbfd;
+  min-height: 360px;
+  padding: 14px 16px;
+  display: none;
+}
+
+.tree-output-wrap.active { display: block; }
+.xml-output-wrap.active  { display: block; }
+
+.tree-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.tree-toolbar-btn {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--purple);
+  background: none;
+  border: 1px solid rgba(124,45,154,.3);
+  border-radius: 5px;
+  padding: 3px 9px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.tree-toolbar-btn:hover { background: var(--purple); color: white; }
+
+.tree-info { font-size: 11px; color: var(--light); margin-left: auto; }
+
+.tree-root { font-size: 13px; line-height: 1; }
+.tree-node { margin: 0; padding: 0; list-style: none; }
+.tree-node > li { position: relative; }
+
+.tree-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  user-select: none;
+  transition: background .1s;
+}
+
+.tree-item:hover { background: #eef0f6; }
+.tree-item.clickable { cursor: pointer; }
+
+.tree-arrow {
+  width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  border-radius: 3px;
+  font-size: 9px;
+  color: var(--muted);
+  transition: transform .18s;
+}
+
+.tree-arrow.open  { transform: rotate(90deg); }
+.tree-arrow.leaf  { color: transparent; pointer-events: none; }
+
+.tree-icon  { font-size: 14px; flex-shrink: 0; }
+
+.tree-label { font-family: 'SF Mono', Consolas, monospace; font-size: 12.5px; }
+
+.node-root  .tree-label { color: var(--purple); font-weight: 700; }
+.node-row   .tree-label { color: #1d4ed8; font-weight: 600; }
+.node-field .tree-label { color: #0f766e; }
+.node-attr  .tree-label { color: #b45309; font-weight: 600; font-style: italic; }
+
+.node-field .tree-value,
+.node-attr  .tree-value {
+  color: var(--text);
+  font-family: 'SF Mono', Consolas, monospace;
+  font-size: 12px;
+  margin-left: 4px;
+}
+.node-field .tree-value::before,
+.node-attr  .tree-value::before { content: '= '; color: var(--light); }
+
+.node-attr .tree-value { color: #065f46; }
+
+.row-badge {
+  font-size: 10px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 10px;
+  padding: 1px 6px;
+  font-weight: 700;
+  font-family: sans-serif;
+  margin-left: 4px;
+}
+
+.count-tag {
+  font-size: 10.5px;
+  background: rgba(124,45,154,.12);
+  color: var(--purple);
+  border-radius: 10px;
+  padding: 1px 7px;
+  margin-left: 4px;
+  font-family: sans-serif;
+}
+
+.tree-children {
+  padding-left: 22px;
+  border-left: 1.5px dashed #d1d5db;
+  margin-left: 14px;
+  margin-top: 1px;
+  margin-bottom: 1px;
+}
+
+.tree-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  color: var(--light);
+  font-size: 13px;
+  gap: 10px;
+}
+
+/* ── HOW IT WORKS ── */
+.how-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+}
+
+.how-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.step-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-text h4 { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.step-text p  { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ── SAMPLE BUTTON ── */
+.sample-btn {
+  background: none;
+  border: 1px dashed var(--border);
+  border-radius: 7px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .15s;
+}
+.sample-btn:hover { border-color: var(--purple); color: var(--purple); }
+
+/* ── UPLOAD BUTTON ── */
+.upload-btn {
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.upload-btn:hover { background: #1a2d5a; }
+
+/* ── DRAG-OVER STATE ── */
+#csvInput.drag-over {
+  outline: 2px dashed var(--purple);
+  outline-offset: -4px;
+  background: #fdf6ff;
+}
+
+/* ── FILE NAME CHIP ── */
+.file-chip {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  color: #065f46;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-chip.visible { display: flex; }
+.file-chip button {
+  background: none; border: none; cursor: pointer;
+  color: #065f46; font-size: 13px; padding: 0; line-height: 1;
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══════════════════════════════════════════════════════════════ -->
+<header>
+  <div class="logo">T</div>
+  <h1>CSV → XML Transformer</h1>
+  <span class="badge">Standalone Tool</span>
+  <div class="right">
+    <a class="hdr-link" href="/">← Banking Portal</a>
+    <a class="hdr-link" href="/explorer.html">API Explorer</a>
+  </div>
+</header>
+
+<!-- ═══ MAIN ══════════════════════════════════════════════════════════════════ -->
+<div class="container">
+
+  <!-- ── SETTINGS ── -->
+  <div class="settings-bar">
+    <div class="setting">
+      <label>Delimiter</label>
+      <select id="delimiter" onchange="convert()">
+        <option value=",">Comma  ( , )</option>
+        <option value=";">Semicolon  ( ; )</option>
+        <option value="	">Tab  ( → )</option>
+        <option value="|">Pipe  ( | )</option>
+      </select>
+    </div>
+    <div class="setting">
+      <label>Root Element</label>
+      <input id="rootEl" value="records" oninput="convert()" placeholder="records"/>
+    </div>
+    <div class="setting">
+      <label>Row Element</label>
+      <input id="rowEl" value="record" oninput="convert()" placeholder="record"/>
+    </div>
+    <div class="setting-divider"></div>
+    <div class="setting">
+      <label>XML Mode</label>
+      <select id="xmlMode" onchange="convert()">
+        <option value="elements">Child elements (default)</option>
+        <option value="attributes">XML attributes</option>
+      </select>
+    </div>
+    <div class="setting">
+      <label>Encoding</label>
+      <select id="encoding" onchange="convert()">
+        <option>UTF-8</option>
+        <option>UTF-16</option>
+        <option>ISO-8859-1</option>
+      </select>
+    </div>
+    <div class="setting-divider"></div>
+    <div class="setting">
+      <label>Format</label>
+      <select id="outputFormat" onchange="onFormatChange()">
+        <option value="standard">Standard XML</option>
+        <option value="iso20022">ISO 20022 (SWIFT)</option>
+      </select>
+    </div>
+    <div class="setting" id="msgTypeWrap" style="display:none">
+      <label>Message Type</label>
+      <select id="msgType" onchange="convert()">
+        <option value="pain.001">pain.001 — Credit Transfer</option>
+        <option value="camt.053">camt.053 — Account Statement</option>
+        <option value="camt.054">camt.054 — Debit/Credit Notification</option>
+        <option value="pacs.008">pacs.008 — FI-to-FI Transfer</option>
+      </select>
+    </div>
+    <div class="setting-divider"></div>
+    <span class="hint" id="settingsHint">Paste CSV text on the left → XML appears on the right instantly</span>
+  </div>
+  <!-- ISO 20022 info bar -->
+  <div id="iso20022Bar" style="display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:10px 16px;font-size:12px;color:#0369a1;display:none;align-items:center;gap:10px;flex-wrap:wrap">
+    <strong>ISO 20022</strong>
+    <span id="isoNsLabel" style="font-family:monospace;font-size:11px;background:#e0f2fe;padding:2px 8px;border-radius:4px"></span>
+    <span>Columns are auto-mapped to standard fields. Unmapped columns appear as &lt;AddtlInf&gt; children.</span>
+    <span id="isoMappingInfo" style="margin-left:auto;font-weight:600"></span>
+  </div>
+
+  <!-- ── ERROR BANNER ── -->
+  <div class="error-banner" id="errorBanner"></div>
+
+  <!-- ── PANELS ── -->
+  <div class="panels">
+
+    <!-- INPUT -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-tag tag-csv" id="inputPanelTag">CSV INPUT</span>
+        <div class="input-tab-row">
+          <button class="tab-btn active" id="inTabText"  onclick="setInputTab('text')">Raw Text</button>
+          <button class="tab-btn"        id="inTabTable" onclick="setInputTab('table')">⊞ Table</button>
+          <button class="tab-btn"        id="inTabMT"    onclick="setInputTab('mt')">⚡ SWIFT MT</button>
+        </div>
+        <div class="panel-actions">
+          <input type="file" id="fileInput"
+            accept=".csv,.txt,.fin,.mt,text/csv,text/plain"
+            style="display:none" onchange="handleFileInput(this)"/>
+          <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Upload
+          </button>
+          <span class="file-chip" id="fileChip">
+            <span id="fileChipName"></span>
+            <button onclick="clearFile()" title="Remove file">✕</button>
+          </span>
+          <!-- CSV samples -->
+          <span id="csvSamples">
+            <button class="sample-btn" onclick="loadSample('basic')">Basic</button>
+            <button class="sample-btn" onclick="loadSample('banking')">Banking</button>
+            <button class="sample-btn" onclick="loadSample('pain001')" title="ISO 20022 pain.001">pain.001</button>
+            <button class="sample-btn" onclick="loadSample('camt053')" title="ISO 20022 camt.053">camt.053</button>
+            <button class="sample-btn" onclick="loadSample('pacs008')" title="ISO 20022 pacs.008">pacs.008</button>
+          </span>
+          <!-- MT samples (hidden until MT tab active) -->
+          <span id="mtSamples" style="display:none">
+            <button class="sample-btn" onclick="loadMTSample('mt103')" title="Single Customer Credit Transfer">MT103</button>
+            <button class="sample-btn" onclick="loadMTSample('mt202')" title="FI Credit Transfer">MT202</button>
+            <button class="sample-btn" onclick="loadMTSample('mt940')" title="Customer Statement">MT940</button>
+            <button class="sample-btn" onclick="loadMTSample('mt910')" title="Confirmation of Credit">MT910</button>
+          </span>
+          <button class="icon-btn" onclick="clearAll()">✕ Clear</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <!-- CSV / Raw text -->
+        <textarea id="csvInput" class="active"
+          placeholder="Paste CSV here, or upload / drag-and-drop a .txt or .csv file…&#10;&#10;Example:&#10;Name,Age,City&#10;John,30,London&#10;Jane,25,Paris"
+          oninput="convert()"
+          spellcheck="false"
+          ondragover="onDragOver(event)"
+          ondragleave="onDragLeave(event)"
+          ondrop="onDrop(event)"></textarea>
+
+        <!-- Table view -->
+        <div class="csv-table-wrap" id="csvTableWrap">
+          <div style="padding:24px;color:var(--light);font-size:13px;text-align:center" id="tableEmpty">
+            Parse some CSV text first to see the Table view.<br/>
+            <span style="font-size:12px;margin-top:6px;display:block">Then drag any row onto the XML output →</span>
+          </div>
+          <table class="csv-table" id="csvTable" style="display:none">
+            <thead id="csvTableHead"></thead>
+            <tbody id="csvTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- SWIFT MT view -->
+        <div class="mt-wrap" id="mtWrap">
+          <textarea id="mtInput"
+            placeholder="{1:F01TEMNOGB0AXXX0000000000}&#10;{2:I103HDFCINGB0XXXXN}&#10;{4:&#10;:20:PAYREF20250314&#10;:23B:CRED&#10;:32A:250314USD5000,00&#10;:50K:/1013715579&#10;JOHN SMITH&#10;:59:/1013715580&#10;JANE DOE&#10;:70:SALARY PAYMENT&#10;:71A:OUR&#10;-}"
+            oninput="convertMT()"
+            spellcheck="false"
+            ondragover="onMTDragOver(event)"
+            ondragleave="onMTDragLeave(event)"
+            ondrop="onMTDrop(event)"></textarea>
+          <div class="mt-info-bar" id="mtInfoBar">
+            <span class="mt-detected" id="mtDetectedType">Paste an MT message above</span>
+            <span class="mt-arrow" id="mtArrow" style="display:none">→</span>
+            <span class="mt-target" id="mtTargetISO" style="display:none"></span>
+            <button class="mt-fields-toggle" id="mtFieldsToggle" onclick="toggleMTFields()" style="display:none">
+              Show fields ▾
+            </button>
+          </div>
+          <div class="mt-fields-wrap" id="mtFieldsWrap">
+            <table class="mt-fields-table">
+              <thead><tr><th>Tag</th><th>Field Name</th><th>Value</th></tr></thead>
+              <tbody id="mtFieldsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="statusbar" id="inputStatus">
+        <span class="stat" id="statRows">Rows: <strong id="rowCount">0</strong></span>
+        <span class="stat" id="statCols">Columns: <strong id="colCount">0</strong></span>
+        <span class="stat">Size: <strong id="inputSize">0 B</strong></span>
+        <span style="margin-left:auto;font-size:11px;color:var(--light)" id="dragHint"></span>
+      </div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-tag tag-xml">XML OUTPUT</span>
+        <div class="tab-row">
+          <button class="tab-btn active" id="tabRaw"  onclick="setTab('raw')">Raw XML</button>
+          <button class="tab-btn"        id="tabTree" onclick="setTab('tree')">🌲 Tree View</button>
+        </div>
+        <div class="panel-actions">
+          <button class="icon-btn" id="copyBtn" onclick="copyXml()">📋 Copy</button>
+          <button class="download-btn" id="downloadBtn" onclick="downloadXml()">
+            ⬇ Download .xml
+          </button>
+        </div>
+      </div>
+      <div class="panel-body" style="position:relative"
+           ondragover="onXmlDragOver(event)"
+           ondragleave="onXmlDragLeave(event)"
+           ondrop="onXmlDrop(event)">
+
+        <!-- Drop overlay (shown while dragging a row over the output panel) -->
+        <div class="xml-drop-overlay" id="xmlDropOverlay">
+          <div class="drop-label">⊕ Drop row here</div>
+          <div class="drop-sublabel">Adds this row to the XML selection</div>
+        </div>
+
+        <!-- Raw XML view -->
+        <div class="xml-output-wrap active" id="xmlOutput">
+          <div class="empty-state" id="emptyState">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            Paste CSV on the left to see XML here
+          </div>
+          <pre id="xmlPre" style="display:none"></pre>
+        </div>
+
+        <!-- Tree view -->
+        <div class="tree-output-wrap" id="treeOutput">
+          <div class="tree-empty" id="treeEmpty">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.3">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Tree view will appear here
+          </div>
+          <div id="treeContent" style="display:none">
+            <div class="tree-toolbar">
+              <button class="tree-toolbar-btn" onclick="treeExpandAll()">⊞ Expand all</button>
+              <button class="tree-toolbar-btn" onclick="treeCollapseAll()">⊟ Collapse all</button>
+              <span class="tree-info" id="treeInfo"></span>
+            </div>
+            <ul class="tree-root tree-node" id="treeRoot"></ul>
+          </div>
+        </div>
+
+      </div>
+      <div class="selection-bar" id="selectionBar">
+        <span>Showing selected rows only:</span>
+        <span class="sel-count" id="selCount">0</span>
+        <button class="sel-clear" onclick="clearSelection()">✕ Show all rows</button>
+      </div>
+      <div class="statusbar" id="outputStatus">
+        <span class="stat" id="xmlStat">XML Size: <strong>0 B</strong></span>
+        <span class="stat" id="validStat"></span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── HOW IT WORKS ── -->
+  <div class="how-section">
+    <h3>How to use</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Paste CSV text</h4>
+          <p>Copy from Notepad, Excel, or any text source and paste into the left panel. First row = column headers.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Choose delimiter</h4>
+          <p>Select comma, semicolon, tab, or pipe to match your data format.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Name your elements</h4>
+          <p>Set the root and row element names to match your XML schema.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <h4>Download or copy</h4>
+          <p>Click Download .xml to save the file, or Copy to paste into any editor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ SCRIPT ════════════════════════════════════════════════════════════════ -->
+<script>
+// ── Sample data ───────────────────────────────────────────────────────────────
+const SAMPLES = {
+  basic: `Name,Age,City,Country,Email
+John Smith,30,London,UK,john@example.com
+Jane Doe,25,Paris,France,jane@example.com
+Carlos Rivera,42,Madrid,Spain,carlos@example.com
+Aisha Al Mansouri,35,Abu Dhabi,UAE,aisha@example.com`,
+
+  banking: `AccountId,PartyId,Currency,Balance,Status,OpeningDate
+1013715579,2603564376,USD,50000,ACTIVE,2025-03-14
+1013715580,2603564377,GBP,25000,ACTIVE,2025-03-14
+1013715581,2603564378,EUR,10000,DORMANT,2025-03-14
+1013715582,2603564379,USD,75000,ACTIVE,2025-03-14`,
+
+  pain001: `DebitAccount,CreditAccount,Amount,Currency,Name,Reference,Description
+1013715579,1013715580,5000.00,USD,John Smith,E2EREF000001,Salary Payment March
+1013715579,1013715581,2500.00,USD,Jane Doe,E2EREF000002,Invoice INV-2025-042
+1013715580,1013715582,12000.00,GBP,Carlos Rivera,E2EREF000003,Supplier Settlement
+1013715582,1013715583,750.00,USD,Aisha Al Mansouri,E2EREF000004,Rental Payment`,
+
+  camt053: `AccountId,Currency,Balance,Status,OpeningDate,PartyId,Description
+1013715579,USD,50000,ACTIVE,2025-03-14,2603564376,Current Account
+1013715580,GBP,25000,ACTIVE,2025-03-14,2603564377,Savings Account
+1013715581,EUR,10000,DORMANT,2025-03-14,2603564378,Term Deposit
+1013715582,USD,75000,ACTIVE,2025-03-14,2603564379,Business Account`,
+
+  pacs008: `DebitAccount,CreditAccount,Amount,Currency,Name,Reference,Description
+GB0010001-1013715579,GB0010001-1013715580,25000.00,USD,Temenos Bank,FI2FI000001,Interbank Settlement
+GB0010001-1013715580,GB0010001-1013715581,15000.00,GBP,HDFC Bank,FI2FI000002,FX Correspondent
+GB0010001-1013715581,GB0010001-1013715582,8500.00,EUR,Composable Finance,FI2FI000003,SWIFT Transfer`
+};
+
+// ── Escape XML special chars ──────────────────────────────────────────────────
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+// ── Sanitise tag name (remove spaces/special chars) ───────────────────────────
+function toTagName(str) {
+  return str.trim()
+    .replace(/\s+/g, '_')
+    .replace(/[^a-zA-Z0-9_\-\.]/g, '')
+    .replace(/^([^a-zA-Z_])/, '_$1') || 'field';
+}
+
+// ── Parse CSV ─────────────────────────────────────────────────────────────────
+function parseCsv(text, delimiter) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+  if (lines.length === 0) return { headers: [], rows: [] };
+
+  const splitLine = (line) => {
+    const result = [];
+    let cur = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+        else inQuotes = !inQuotes;
+      } else if (ch === delimiter && !inQuotes) {
+        result.push(cur); cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    result.push(cur);
+    return result;
+  };
+
+  const headers = splitLine(lines[0]).map(h => h.trim());
+  const rows = lines.slice(1).map(l => {
+    const vals = splitLine(l);
+    const obj = {};
+    headers.forEach((h, i) => { obj[h] = (vals[i] || '').trim(); });
+    return obj;
+  });
+
+  return { headers, rows };
+}
+
+// ── Build XML string ──────────────────────────────────────────────────────────
+function buildXml(headers, rows, rootEl, rowEl, mode, encoding) {
+  const indent = '  ';
+  const lines = [];
+  lines.push(`<?xml version="1.0" encoding="${encoding}"?>`);
+  lines.push(`<${rootEl}>`);
+
+  rows.forEach(row => {
+    if (mode === 'attributes') {
+      const attrs = headers.map(h => `${toTagName(h)}="${escapeXml(row[h])}"`).join(' ');
+      lines.push(`${indent}<${rowEl} ${attrs}/>`);
+    } else {
+      lines.push(`${indent}<${rowEl}>`);
+      headers.forEach(h => {
+        const tag = toTagName(h);
+        lines.push(`${indent}${indent}<${tag}>${escapeXml(row[h])}</${tag}>`);
+      });
+      lines.push(`${indent}</${rowEl}>`);
+    }
+  });
+
+  lines.push(`</${rootEl}>`);
+  return lines.join('\n');
+}
+
+// ── ISO 20022 builder ─────────────────────────────────────────────────────────
+
+// Namespace map
+const ISO20022_NS = {
+  'pain.001': 'urn:iso:std:iso:20022:tech:xsd:pain.001.001.11',
+  'camt.053': 'urn:iso:std:iso:20022:tech:xsd:camt.053.001.08',
+  'camt.054': 'urn:iso:std:iso:20022:tech:xsd:camt.054.001.09',
+  'pacs.008': 'urn:iso:std:iso:20022:tech:xsd:pacs.008.001.10'
+};
+
+// Smart column mapper — normalise header → semantic key
+function mapColumns(headers) {
+  const norm = h => h.toLowerCase().replace(/[\s_\-\.]/g, '');
+  const map  = {};
+  const RULES = {
+    amount:        ['amount','amt','paymentamount','instdamt','balance','bal','fundingamount'],
+    currency:      ['currency','ccy','curr','currence'],
+    debitAccount:  ['debitaccount','debitacc','fromaccount','srcaccount','accountid','account'],
+    creditAccount: ['creditaccount','creditacc','toaccount','dstaccount','beneficiary'],
+    debtorName:    ['name','debtorname','sendername','customername','fullname','partyname'],
+    creditorName:  ['creditorname','beneficiaryname','receivername','toname'],
+    reference:     ['reference','ref','endtoendid','e2eid','txref','transactionref','paymentref'],
+    description:   ['description','desc','narrative','narr','rmtinf','remarks','purpose'],
+    date:          ['date','bookingdate','valuedate','openingdate','transactiondate','effectivedate'],
+    status:        ['status','sts','accountstatus','txstatus'],
+    partyId:       ['partyid','customerid','cstmrid','ownerid','clientid'],
+    bicDebtor:     ['bic','bicfi','swiftcode','debtorbic'],
+    bicCreditor:   ['creditorbic','beneficiarybic','tobic'],
+    iban:          ['iban']
+  };
+  headers.forEach(h => {
+    const n = norm(h);
+    for (const [key, aliases] of Object.entries(RULES)) {
+      if (aliases.includes(n) && !map[key]) { map[key] = h; break; }
+    }
+  });
+  return map;
+}
+
+function getField(row, mapping, key, fallback = '') {
+  const col = mapping[key];
+  return col ? (row[col] || fallback) : fallback;
+}
+
+function isoTs() { return '2025-03-14T00:00:00'; }
+function isoDate() { return '2025-03-14'; }
+function msgId(prefix) { return `${prefix}${Date.now().toString().slice(-10)}`; }
+function ctrlSum(rows, mapping) {
+  const total = rows.reduce((s, r) => {
+    const v = parseFloat(getField(r, mapping, 'amount', '0').replace(/,/g,''));
+    return s + (isNaN(v) ? 0 : v);
+  }, 0);
+  return total.toFixed(2);
+}
+
+function buildISO20022Xml(headers, rows, msgType, encoding) {
+  const ns  = ISO20022_NS[msgType];
+  const m   = mapColumns(headers);
+  const L   = '  ';  // 2-space indent unit
+  const x   = escapeXml;
+
+  // update info bar
+  const bar = document.getElementById('iso20022Bar');
+  bar.style.display = 'flex';
+  document.getElementById('isoNsLabel').textContent = ns;
+  const mappedCount = Object.keys(m).length;
+  document.getElementById('isoMappingInfo').textContent =
+    `${mappedCount} of ${headers.length} columns auto-mapped`;
+
+  const lines = [];
+  lines.push(`<?xml version="1.0" encoding="${encoding}"?>`);
+  lines.push(`<!-- ISO 20022 ${msgType} | Generated by Composable Banking Portal | ${new Date().toISOString()} -->`);
+
+  // ── pain.001 — Customer Credit Transfer Initiation ────────────────────────
+  if (msgType === 'pain.001') {
+    const mid = msgId('MSG');
+    const ctrl = ctrlSum(rows, m);
+    lines.push(`<Document xmlns="${ns}"`);
+    lines.push(`         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"`);
+    lines.push(`         xsi:schemaLocation="${ns} pain.001.001.11.xsd">`);
+    lines.push(`${L}<CstmrCdtTrfInitn>`);
+    lines.push(`${L}${L}<GrpHdr>`);
+    lines.push(`${L}${L}${L}<MsgId>${x(mid)}</MsgId>`);
+    lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+    lines.push(`${L}${L}${L}<NbOfTxs>${rows.length}</NbOfTxs>`);
+    lines.push(`${L}${L}${L}<CtrlSum>${ctrl}</CtrlSum>`);
+    lines.push(`${L}${L}${L}<InitgPty><Nm>Composable Banking Portal</Nm></InitgPty>`);
+    lines.push(`${L}${L}</GrpHdr>`);
+    lines.push(`${L}${L}<PmtInf>`);
+    lines.push(`${L}${L}${L}<PmtInfId>${x(msgId('PMTINF'))}</PmtInfId>`);
+    lines.push(`${L}${L}${L}<PmtMtd>TRF</PmtMtd>`);
+    lines.push(`${L}${L}${L}<NbOfTxs>${rows.length}</NbOfTxs>`);
+    lines.push(`${L}${L}${L}<CtrlSum>${ctrl}</CtrlSum>`);
+    lines.push(`${L}${L}${L}<PmtTpInf>`);
+    lines.push(`${L}${L}${L}${L}<SvcLvl><Cd>SEPA</Cd></SvcLvl>`);
+    lines.push(`${L}${L}${L}${L}<LclInstrm><Cd>CREDIT</Cd></LclInstrm>`);
+    lines.push(`${L}${L}${L}${L}<SeqTp>FRST</SeqTp>`);
+    lines.push(`${L}${L}${L}</PmtTpInf>`);
+    lines.push(`${L}${L}${L}<ReqdExctnDt><Dt>${isoDate()}</Dt></ReqdExctnDt>`);
+    const dbtrNm = getField(rows[0], m, 'debtorName', 'Initiating Party');
+    const dbtrAcc = getField(rows[0], m, 'debitAccount', 'UNKNOWN');
+    const dbtrCcy = getField(rows[0], m, 'currency', 'USD');
+    lines.push(`${L}${L}${L}<Dbtr><Nm>${x(dbtrNm)}</Nm></Dbtr>`);
+    lines.push(`${L}${L}${L}<DbtrAcct>`);
+    lines.push(`${L}${L}${L}${L}<Id><Othr><Id>${x(dbtrAcc)}</Id></Othr></Id>`);
+    lines.push(`${L}${L}${L}${L}<Ccy>${x(dbtrCcy)}</Ccy>`);
+    lines.push(`${L}${L}${L}</DbtrAcct>`);
+    lines.push(`${L}${L}${L}<DbtrAgt><FinInstnId><BICFI>TEMNOGB0</BICFI></FinInstnId></DbtrAgt>`);
+    rows.forEach((row, i) => {
+      const amt  = getField(row, m, 'amount', '0.00');
+      const ccy  = getField(row, m, 'currency', 'USD');
+      const cdtrNm  = getField(row, m, 'creditorName', getField(row, m, 'debtorName', `Creditor ${i+1}`));
+      const cdtrAcc = getField(row, m, 'creditAccount', `ACC${String(i+1).padStart(6,'0')}`);
+      const e2e  = getField(row, m, 'reference', `E2EREF${String(i+1).padStart(6,'0')}`);
+      const desc = getField(row, m, 'description', 'Credit Transfer');
+      // unmapped columns → Ustrd
+      const unmapped = headers.filter(h => !Object.values(m).includes(h));
+      lines.push(`${L}${L}${L}<CdtTrfTxInf>`);
+      lines.push(`${L}${L}${L}${L}<PmtId>`);
+      lines.push(`${L}${L}${L}${L}${L}<InstrId>INSTR${String(i+1).padStart(4,'0')}</InstrId>`);
+      lines.push(`${L}${L}${L}${L}${L}<EndToEndId>${x(e2e)}</EndToEndId>`);
+      lines.push(`${L}${L}${L}${L}</PmtId>`);
+      lines.push(`${L}${L}${L}${L}<Amt><InstdAmt Ccy="${x(ccy)}">${x(amt)}</InstdAmt></Amt>`);
+      lines.push(`${L}${L}${L}${L}<CdtrAgt><FinInstnId><BICFI>TEMNOGB0</BICFI></FinInstnId></CdtrAgt>`);
+      lines.push(`${L}${L}${L}${L}<Cdtr><Nm>${x(cdtrNm)}</Nm></Cdtr>`);
+      lines.push(`${L}${L}${L}${L}<CdtrAcct><Id><Othr><Id>${x(cdtrAcc)}</Id></Othr></Id></CdtrAcct>`);
+      lines.push(`${L}${L}${L}${L}<RmtInf><Ustrd>${x(desc)}</Ustrd></RmtInf>`);
+      if (unmapped.length) {
+        lines.push(`${L}${L}${L}${L}<AddtlInf>`);
+        unmapped.forEach(h => lines.push(`${L}${L}${L}${L}${L}<${toTagName(h)}>${x(row[h])}</${toTagName(h)}>`));
+        lines.push(`${L}${L}${L}${L}</AddtlInf>`);
+      }
+      lines.push(`${L}${L}${L}</CdtTrfTxInf>`);
+    });
+    lines.push(`${L}${L}</PmtInf>`);
+    lines.push(`${L}</CstmrCdtTrfInitn>`);
+    lines.push(`</Document>`);
+  }
+
+  // ── camt.053 — Bank to Customer Statement ─────────────────────────────────
+  else if (msgType === 'camt.053') {
+    lines.push(`<Document xmlns="${ns}">`);
+    lines.push(`${L}<BkToCstmrStmt>`);
+    lines.push(`${L}${L}<GrpHdr>`);
+    lines.push(`${L}${L}${L}<MsgId>${x(msgId('STMT'))}</MsgId>`);
+    lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+    lines.push(`${L}${L}${L}<NbOfStmts>${rows.length}</NbOfStmts>`);
+    lines.push(`${L}${L}${L}<MsgRcpt><Nm>Composable Banking Portal</Nm></MsgRcpt>`);
+    lines.push(`${L}${L}</GrpHdr>`);
+    rows.forEach((row, i) => {
+      const acctId = getField(row, m, 'debitAccount', getField(row, m, 'creditAccount', `ACC${i+1}`));
+      const ccy    = getField(row, m, 'currency', 'USD');
+      const bal    = getField(row, m, 'amount', '0.00');
+      const owner  = getField(row, m, 'debtorName', getField(row, m, 'partyId', `Party ${i+1}`));
+      const dt     = getField(row, m, 'date', isoDate());
+      const sts    = getField(row, m, 'status', 'BOOK');
+      const ref    = getField(row, m, 'reference', `REF${String(i+1).padStart(6,'0')}`);
+      const narr   = getField(row, m, 'description', 'Account Entry');
+      const unmapped = headers.filter(h => !Object.values(m).includes(h));
+      lines.push(`${L}${L}<Stmt>`);
+      lines.push(`${L}${L}${L}<Id>STMT${String(i+1).padStart(4,'0')}</Id>`);
+      lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+      lines.push(`${L}${L}${L}<Acct>`);
+      lines.push(`${L}${L}${L}${L}<Id><Othr><Id>${x(acctId)}</Id></Othr></Id>`);
+      lines.push(`${L}${L}${L}${L}<Ccy>${x(ccy)}</Ccy>`);
+      lines.push(`${L}${L}${L}${L}<Ownr><Nm>${x(owner)}</Nm></Ownr>`);
+      lines.push(`${L}${L}${L}${L}<Svcr><FinInstnId><BICFI>TEMNOGB0</BICFI></FinInstnId></Svcr>`);
+      lines.push(`${L}${L}${L}</Acct>`);
+      lines.push(`${L}${L}${L}<Bal>`);
+      lines.push(`${L}${L}${L}${L}<Tp><CdOrPrtry><Cd>CLBD</Cd></CdOrPrtry></Tp>`);
+      lines.push(`${L}${L}${L}${L}<Amt Ccy="${x(ccy)}">${x(bal)}</Amt>`);
+      lines.push(`${L}${L}${L}${L}<CdtDbtInd>CRDT</CdtDbtInd>`);
+      lines.push(`${L}${L}${L}${L}<Dt><Dt>${x(dt.slice(0,10))}</Dt></Dt>`);
+      lines.push(`${L}${L}${L}</Bal>`);
+      lines.push(`${L}${L}${L}<Ntry>`);
+      lines.push(`${L}${L}${L}${L}<Amt Ccy="${x(ccy)}">${x(bal)}</Amt>`);
+      lines.push(`${L}${L}${L}${L}<CdtDbtInd>CRDT</CdtDbtInd>`);
+      lines.push(`${L}${L}${L}${L}<Sts><Cd>${x(sts.slice(0,4).toUpperCase())}</Cd></Sts>`);
+      lines.push(`${L}${L}${L}${L}<BookgDt><Dt>${x(dt.slice(0,10))}</Dt></BookgDt>`);
+      lines.push(`${L}${L}${L}${L}<ValDt><Dt>${x(dt.slice(0,10))}</Dt></ValDt>`);
+      lines.push(`${L}${L}${L}${L}<AcctSvcrRef>${x(acctId)}</AcctSvcrRef>`);
+      lines.push(`${L}${L}${L}${L}<NtryDtls><TxDtls>`);
+      lines.push(`${L}${L}${L}${L}${L}<Refs>`);
+      lines.push(`${L}${L}${L}${L}${L}${L}<AcctSvcrRef>${x(acctId)}</AcctSvcrRef>`);
+      lines.push(`${L}${L}${L}${L}${L}${L}<EndToEndId>${x(ref)}</EndToEndId>`);
+      lines.push(`${L}${L}${L}${L}${L}</Refs>`);
+      lines.push(`${L}${L}${L}${L}${L}<AddtlTxInf>${x(narr)}</AddtlTxInf>`);
+      if (unmapped.length) {
+        lines.push(`${L}${L}${L}${L}${L}<AddtlInf>`);
+        unmapped.forEach(h => lines.push(`${L}${L}${L}${L}${L}${L}<${toTagName(h)}>${x(row[h])}</${toTagName(h)}>`));
+        lines.push(`${L}${L}${L}${L}${L}</AddtlInf>`);
+      }
+      lines.push(`${L}${L}${L}${L}</TxDtls></NtryDtls>`);
+      lines.push(`${L}${L}${L}</Ntry>`);
+      lines.push(`${L}${L}</Stmt>`);
+    });
+    lines.push(`${L}</BkToCstmrStmt>`);
+    lines.push(`</Document>`);
+  }
+
+  // ── camt.054 — Debit/Credit Notification ──────────────────────────────────
+  else if (msgType === 'camt.054') {
+    lines.push(`<Document xmlns="${ns}">`);
+    lines.push(`${L}<BkToCstmrDbtCdtNtfctn>`);
+    lines.push(`${L}${L}<GrpHdr>`);
+    lines.push(`${L}${L}${L}<MsgId>${x(msgId('NTFN'))}</MsgId>`);
+    lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+    lines.push(`${L}${L}${L}<NbOfNtfctns>${rows.length}</NbOfNtfctns>`);
+    lines.push(`${L}${L}</GrpHdr>`);
+    rows.forEach((row, i) => {
+      const acctId = getField(row, m, 'debitAccount', getField(row, m, 'creditAccount', `ACC${i+1}`));
+      const ccy    = getField(row, m, 'currency', 'USD');
+      const amt    = getField(row, m, 'amount', '0.00');
+      const dt     = getField(row, m, 'date', isoDate());
+      const ref    = getField(row, m, 'reference', `E2EREF${String(i+1).padStart(6,'0')}`);
+      const narr   = getField(row, m, 'description', 'Transaction Notification');
+      const cdInd  = parseFloat(amt) >= 0 ? 'CRDT' : 'DBIT';
+      const unmapped = headers.filter(h => !Object.values(m).includes(h));
+      lines.push(`${L}${L}<Ntfctn>`);
+      lines.push(`${L}${L}${L}<Id>NTFN${String(i+1).padStart(4,'0')}</Id>`);
+      lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+      lines.push(`${L}${L}${L}<Acct>`);
+      lines.push(`${L}${L}${L}${L}<Id><Othr><Id>${x(acctId)}</Id></Othr></Id>`);
+      lines.push(`${L}${L}${L}${L}<Ccy>${x(ccy)}</Ccy>`);
+      lines.push(`${L}${L}${L}</Acct>`);
+      lines.push(`${L}${L}${L}<Ntry>`);
+      lines.push(`${L}${L}${L}${L}<Amt Ccy="${x(ccy)}">${x(Math.abs(parseFloat(amt)||0).toFixed(2))}</Amt>`);
+      lines.push(`${L}${L}${L}${L}<CdtDbtInd>${cdInd}</CdtDbtInd>`);
+      lines.push(`${L}${L}${L}${L}<Sts><Cd>BOOK</Cd></Sts>`);
+      lines.push(`${L}${L}${L}${L}<BookgDt><Dt>${x(dt.slice(0,10))}</Dt></BookgDt>`);
+      lines.push(`${L}${L}${L}${L}<ValDt><Dt>${x(dt.slice(0,10))}</Dt></ValDt>`);
+      lines.push(`${L}${L}${L}${L}<NtryDtls><TxDtls>`);
+      lines.push(`${L}${L}${L}${L}${L}<Refs><EndToEndId>${x(ref)}</EndToEndId></Refs>`);
+      lines.push(`${L}${L}${L}${L}${L}<AddtlTxInf>${x(narr)}</AddtlTxInf>`);
+      if (unmapped.length) {
+        lines.push(`${L}${L}${L}${L}${L}<AddtlInf>`);
+        unmapped.forEach(h => lines.push(`${L}${L}${L}${L}${L}${L}<${toTagName(h)}>${x(row[h])}</${toTagName(h)}>`));
+        lines.push(`${L}${L}${L}${L}${L}</AddtlInf>`);
+      }
+      lines.push(`${L}${L}${L}${L}</TxDtls></NtryDtls>`);
+      lines.push(`${L}${L}${L}</Ntry>`);
+      lines.push(`${L}${L}</Ntfctn>`);
+    });
+    lines.push(`${L}</BkToCstmrDbtCdtNtfctn>`);
+    lines.push(`</Document>`);
+  }
+
+  // ── pacs.008 — FI to FI Customer Credit Transfer ──────────────────────────
+  else if (msgType === 'pacs.008') {
+    const ctrl = ctrlSum(rows, m);
+    lines.push(`<Document xmlns="${ns}">`);
+    lines.push(`${L}<FIToFICstmrCdtTrf>`);
+    lines.push(`${L}${L}<GrpHdr>`);
+    lines.push(`${L}${L}${L}<MsgId>${x(msgId('FI2FI'))}</MsgId>`);
+    lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+    lines.push(`${L}${L}${L}<NbOfTxs>${rows.length}</NbOfTxs>`);
+    lines.push(`${L}${L}${L}<TtlIntrBkSttlmAmt Ccy="${x(getField(rows[0],m,'currency','USD'))}">${ctrl}</TtlIntrBkSttlmAmt>`);
+    lines.push(`${L}${L}${L}<IntrBkSttlmDt>${isoDate()}</IntrBkSttlmDt>`);
+    lines.push(`${L}${L}${L}<SttlmInf><SttlmMtd>CLRG</SttlmMtd></SttlmInf>`);
+    lines.push(`${L}${L}${L}<InstgAgt><FinInstnId><BICFI>TEMNOGB0</BICFI></FinInstnId></InstgAgt>`);
+    lines.push(`${L}${L}${L}<InstdAgt><FinInstnId><BICFI>HDFCINGB</BICFI></FinInstnId></InstdAgt>`);
+    lines.push(`${L}${L}</GrpHdr>`);
+    rows.forEach((row, i) => {
+      const amt     = getField(row, m, 'amount', '0.00');
+      const ccy     = getField(row, m, 'currency', 'USD');
+      const dbtrNm  = getField(row, m, 'debtorName', `Debtor ${i+1}`);
+      const dbtrAcc = getField(row, m, 'debitAccount', `DACC${i+1}`);
+      const cdtrNm  = getField(row, m, 'creditorName', getField(row, m, 'debtorName', `Creditor ${i+1}`));
+      const cdtrAcc = getField(row, m, 'creditAccount', `CACC${i+1}`);
+      const e2e     = getField(row, m, 'reference', `E2EREF${String(i+1).padStart(6,'0')}`);
+      const desc    = getField(row, m, 'description', 'FI Credit Transfer');
+      const unmapped = headers.filter(h => !Object.values(m).includes(h));
+      lines.push(`${L}${L}<CdtTrfTxInf>`);
+      lines.push(`${L}${L}${L}<PmtId>`);
+      lines.push(`${L}${L}${L}${L}<InstrId>INSTR${String(i+1).padStart(4,'0')}</InstrId>`);
+      lines.push(`${L}${L}${L}${L}<EndToEndId>${x(e2e)}</EndToEndId>`);
+      lines.push(`${L}${L}${L}${L}<TxId>TX${String(i+1).padStart(8,'0')}</TxId>`);
+      lines.push(`${L}${L}${L}</PmtId>`);
+      lines.push(`${L}${L}${L}<IntrBkSttlmAmt Ccy="${x(ccy)}">${x(amt)}</IntrBkSttlmAmt>`);
+      lines.push(`${L}${L}${L}<IntrBkSttlmDt>${isoDate()}</IntrBkSttlmDt>`);
+      lines.push(`${L}${L}${L}<InstgAgt><FinInstnId><BICFI>TEMNOGB0</BICFI></FinInstnId></InstgAgt>`);
+      lines.push(`${L}${L}${L}<InstdAgt><FinInstnId><BICFI>HDFCINGB</BICFI></FinInstnId></InstdAgt>`);
+      lines.push(`${L}${L}${L}<Dbtr><Nm>${x(dbtrNm)}</Nm></Dbtr>`);
+      lines.push(`${L}${L}${L}<DbtrAcct><Id><Othr><Id>${x(dbtrAcc)}</Id></Othr></Id></DbtrAcct>`);
+      lines.push(`${L}${L}${L}<DbtrAgt><FinInstnId><BICFI>TEMNOGB0</BICFI></FinInstnId></DbtrAgt>`);
+      lines.push(`${L}${L}${L}<Cdtr><Nm>${x(cdtrNm)}</Nm></Cdtr>`);
+      lines.push(`${L}${L}${L}<CdtrAcct><Id><Othr><Id>${x(cdtrAcc)}</Id></Othr></Id></CdtrAcct>`);
+      lines.push(`${L}${L}${L}<CdtrAgt><FinInstnId><BICFI>HDFCINGB</BICFI></FinInstnId></CdtrAgt>`);
+      lines.push(`${L}${L}${L}<Purp><Cd>SUPP</Cd></Purp>`);
+      lines.push(`${L}${L}${L}<RmtInf><Ustrd>${x(desc)}</Ustrd></RmtInf>`);
+      if (unmapped.length) {
+        lines.push(`${L}${L}${L}<AddtlInf>`);
+        unmapped.forEach(h => lines.push(`${L}${L}${L}${L}<${toTagName(h)}>${x(row[h])}</${toTagName(h)}>`));
+        lines.push(`${L}${L}${L}</AddtlInf>`);
+      }
+      lines.push(`${L}${L}</CdtTrfTxInf>`);
+    });
+    lines.push(`${L}</FIToFICstmrCdtTrf>`);
+    lines.push(`</Document>`);
+  }
+
+  return lines.join('\n');
+}
+
+// ── Format change handler ─────────────────────────────────────────────────────
+function onFormatChange() {
+  const iso = document.getElementById('outputFormat').value === 'iso20022';
+  document.getElementById('msgTypeWrap').style.display = iso ? 'flex' : 'none';
+  document.getElementById('iso20022Bar').style.display = iso ? 'flex' : 'none';
+  // toggle standard XML controls
+  ['rootEl','rowEl'].forEach(id => {
+    document.getElementById(id).closest('.setting').style.opacity = iso ? '.4' : '1';
+    document.getElementById(id).disabled = iso;
+  });
+  document.getElementById('xmlMode').closest('.setting').style.opacity = iso ? '.4' : '1';
+  document.getElementById('xmlMode').disabled = iso;
+  document.getElementById('settingsHint').textContent = iso
+    ? 'ISO 20022 mode: columns are auto-mapped to standard fields'
+    : 'Paste CSV text on the left → XML appears on the right instantly';
+  if (!iso) document.getElementById('iso20022Bar').style.display = 'none';
+  convert();
+}
+
+// ── Syntax highlight XML ──────────────────────────────────────────────────────
+function highlightXml(xml) {
+  return xml
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') // escape for HTML
+    // re-colour after escaping
+    .replace(/(&lt;\?xml[^?]*\?&gt;)/g, '<span class="xml-decl">$1</span>')
+    .replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="xml-comment">$1</span>')
+    .replace(/(&lt;\/)([\w\-\.]+)(&gt;)/g,
+      '<span class="xml-tag">$1</span><span class="xml-tag">$2</span><span class="xml-tag">$3</span>')
+    .replace(/(&lt;)([\w\-\.]+)((?:\s+[\w\-\.]+="[^"]*")*)\s*(\/?)(&gt;)/g, (m, lt, tag, attrs, slash, gt) => {
+      const coloredAttrs = attrs.replace(/([\w\-\.]+)=("[^"]*")/g,
+        '<span class="xml-attr">$1</span>=<span class="xml-value">$2</span>');
+      return `<span class="xml-tag">${lt}${tag}</span>${coloredAttrs}<span class="xml-tag">${slash}${gt}</span>`;
+    })
+    .replace(/(&lt;)([\w\-\.]+)(&gt;)(.*?)(&lt;\/[\w\-\.]+&gt;)/g,
+      '<span class="xml-tag">$1$2$3</span><span class="xml-text">$4</span><span class="xml-tag">$5</span>');
+}
+
+// ── Format file size ──────────────────────────────────────────────────────────
+function fmtSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / 1048576).toFixed(2) + ' MB';
+}
+
+// ── Main convert ──────────────────────────────────────────────────────────────
+let lastXml = '';
+
+function convert() {
+  const text      = document.getElementById('csvInput').value;
+  const delimiter = document.getElementById('delimiter').value;
+  const rootEl    = toTagName(document.getElementById('rootEl').value || 'records');
+  const rowEl     = toTagName(document.getElementById('rowEl').value || 'record');
+  const mode      = document.getElementById('xmlMode').value;
+  const encoding  = document.getElementById('encoding').value;
+
+  const errBanner = document.getElementById('errorBanner');
+  const emptyState = document.getElementById('emptyState');
+  const xmlPre    = document.getElementById('xmlPre');
+
+  if (!text.trim()) {
+    emptyState.style.display = 'flex';
+    xmlPre.style.display = 'none';
+    lastXml = '';
+    setStats(0, 0, 0, 0);
+    errBanner.classList.remove('visible');
+    return;
+  }
+
+  try {
+    const { headers, rows } = parseCsv(text, delimiter);
+
+    if (headers.length === 0) throw new Error('No headers found. Check your delimiter setting.');
+
+    // cache for table view and selection filtering
+    parsedHeaders = headers;
+    parsedRows    = rows;
+
+    // if table tab is open, refresh it
+    if (activeInputTab === 'table') renderTable();
+
+    // update input stats
+    document.getElementById('rowCount').textContent = rows.length;
+    document.getElementById('colCount').textContent = headers.length;
+    document.getElementById('inputSize').textContent = fmtSize(new Blob([text]).size);
+    document.getElementById('dragHint').textContent =
+      rows.length ? 'Switch to ⊞ Table → drag rows to XML panel →' : '';
+
+    // when new data arrives, selection may be stale — clear it silently
+    selectedRows.clear();
+    document.getElementById('selectionBar').classList.remove('visible');
+
+    const fmt = document.getElementById('outputFormat').value;
+    const xml = fmt === 'iso20022'
+      ? buildISO20022Xml(headers, rows, document.getElementById('msgType').value, encoding)
+      : buildXml(headers, rows, rootEl, rowEl, mode, encoding);
+    if (fmt !== 'iso20022') document.getElementById('iso20022Bar').style.display = 'none';
+    lastXml = xml;
+
+    // output — raw XML
+    emptyState.style.display = 'none';
+    xmlPre.style.display = 'block';
+    xmlPre.innerHTML = highlightXml(xml);
+
+    // output — tree view
+    buildTree(headers, rows, rootEl, rowEl, mode);
+
+    const xmlSize = new Blob([xml]).size;
+    document.getElementById('xmlStat').innerHTML = `XML Size: <strong>${fmtSize(xmlSize)}</strong>`;
+    document.getElementById('validStat').innerHTML = `<span style="color:#10b981">✓ Valid XML — ${rows.length} rows converted</span>`;
+
+    errBanner.classList.remove('visible');
+    document.getElementById('downloadBtn').disabled = false;
+
+  } catch (err) {
+    errBanner.textContent = '⚠ ' + err.message;
+    errBanner.classList.add('visible');
+    document.getElementById('validStat').innerHTML = `<span style="color:#ef4444">✗ Error</span>`;
+  }
+}
+
+function setStats(rows, cols, inSize, outSize) {
+  document.getElementById('rowCount').textContent = rows;
+  document.getElementById('colCount').textContent = cols;
+  document.getElementById('inputSize').textContent = fmtSize(inSize);
+  document.getElementById('xmlStat').innerHTML = `XML Size: <strong>${fmtSize(outSize)}</strong>`;
+  document.getElementById('validStat').textContent = '';
+}
+
+// ── Copy ──────────────────────────────────────────────────────────────────────
+function copyXml() {
+  if (!lastXml) return;
+  navigator.clipboard.writeText(lastXml).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('success');
+    setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('success'); }, 2000);
+  });
+}
+
+// ── Download ──────────────────────────────────────────────────────────────────
+function downloadXml() {
+  if (!lastXml) return;
+  const rootEl = document.getElementById('rootEl').value || 'records';
+  const blob = new Blob([lastXml], { type: 'application/xml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${rootEl}.xml`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// ── Load sample ───────────────────────────────────────────────────────────────
+function loadSample(key) {
+  document.getElementById('csvInput').value = SAMPLES[key];
+  const isoMap = { pain001: 'pain.001', camt053: 'camt.053', pacs008: 'pacs.008' };
+  if (isoMap[key]) {
+    document.getElementById('outputFormat').value = 'iso20022';
+    document.getElementById('msgType').value = isoMap[key];
+    onFormatChange();
+    return; // onFormatChange calls convert()
+  }
+  document.getElementById('outputFormat').value = 'standard';
+  onFormatChange();
+  if (key === 'banking') {
+    document.getElementById('rootEl').value = 'accounts';
+    document.getElementById('rowEl').value = 'account';
+  } else {
+    document.getElementById('rootEl').value = 'records';
+    document.getElementById('rowEl').value = 'record';
+  }
+  convert();
+}
+
+// ── Clear ─────────────────────────────────────────────────────────────────────
+function clearAll() {
+  document.getElementById('csvInput').value = '';
+  lastXml = '';
+  parsedHeaders = [];
+  parsedRows    = [];
+  selectedRows.clear();
+  document.getElementById('emptyState').style.display = 'flex';
+  document.getElementById('xmlPre').style.display = 'none';
+  document.getElementById('treeEmpty').style.display = 'flex';
+  document.getElementById('treeContent').style.display = 'none';
+  document.getElementById('selectionBar').classList.remove('visible');
+  document.getElementById('dragHint').textContent = '';
+  if (activeInputTab === 'table') renderTable();
+  document.getElementById('errorBanner').classList.remove('visible');
+  setStats(0, 0, 0, 0);
+}
+
+// ── Tab toggle ────────────────────────────────────────────────────────────────
+let activeTab = 'raw';
+
+function setTab(tab) {
+  activeTab = tab;
+  document.getElementById('tabRaw').classList.toggle('active',  tab === 'raw');
+  document.getElementById('tabTree').classList.toggle('active', tab === 'tree');
+  document.getElementById('xmlOutput').classList.toggle('active',  tab === 'raw');
+  document.getElementById('treeOutput').classList.toggle('active', tab === 'tree');
+}
+
+// ── Tree view ─────────────────────────────────────────────────────────────────
+function buildTree(headers, rows, rootEl, rowEl, mode) {
+  const treeEmpty   = document.getElementById('treeEmpty');
+  const treeContent = document.getElementById('treeContent');
+  const treeRoot    = document.getElementById('treeRoot');
+  const treeInfo    = document.getElementById('treeInfo');
+
+  if (!headers.length || !rows.length) {
+    treeEmpty.style.display = 'flex';
+    treeContent.style.display = 'none';
+    return;
+  }
+
+  treeEmpty.style.display = 'none';
+  treeContent.style.display = 'block';
+  treeInfo.textContent = `${rows.length} rows · ${headers.length} fields`;
+  treeRoot.innerHTML = '';
+
+  // root node
+  const rootLi = makeNode({
+    type: 'root',
+    icon: '📄',
+    label: rootEl,
+    badge: `<span class="count-tag">${rows.length} ${rowEl}s</span>`,
+    children: rows.map((row, i) => ({
+      type: 'row',
+      icon: '▸',
+      label: rowEl,
+      badge: `<span class="row-badge">#${i + 1}</span>`,
+      children: mode === 'attributes'
+        ? headers.map(h => ({ type: 'attr',  icon: '@', label: toTagName(h), value: row[h] }))
+        : headers.map(h => ({ type: 'field', icon: '◦', label: toTagName(h), value: row[h] }))
+    }))
+  });
+
+  treeRoot.appendChild(rootLi);
+}
+
+function makeNode(node) {
+  const li = document.createElement('li');
+  const hasChildren = node.children && node.children.length > 0;
+
+  // item row
+  const item = document.createElement('div');
+  item.className = `tree-item node-${node.type}${hasChildren ? ' clickable' : ''}`;
+
+  // arrow
+  const arrow = document.createElement('span');
+  arrow.className = hasChildren ? 'tree-arrow open' : 'tree-arrow leaf';
+  arrow.textContent = hasChildren ? '▶' : '';
+  item.appendChild(arrow);
+
+  // icon
+  const icon = document.createElement('span');
+  icon.className = 'tree-icon';
+  icon.textContent = node.icon;
+  item.appendChild(icon);
+
+  // label
+  const labelWrap = document.createElement('span');
+  labelWrap.className = 'tree-label';
+  labelWrap.textContent = `<${node.label}>`;
+  item.appendChild(labelWrap);
+
+  // value (leaf)
+  if (node.value !== undefined) {
+    const val = document.createElement('span');
+    val.className = 'tree-value';
+    val.textContent = node.value || '(empty)';
+    item.appendChild(val);
+  }
+
+  // badge
+  if (node.badge) {
+    const b = document.createElement('span');
+    b.innerHTML = node.badge;
+    item.appendChild(b);
+  }
+
+  li.appendChild(item);
+
+  // children
+  if (hasChildren) {
+    const childUl = document.createElement('ul');
+    childUl.className = 'tree-node tree-children';
+    node.children.forEach(child => childUl.appendChild(makeNode(child)));
+    li.appendChild(childUl);
+
+    item.addEventListener('click', () => {
+      const open = childUl.style.display !== 'none';
+      childUl.style.display = open ? 'none' : '';
+      arrow.classList.toggle('open', !open);
+    });
+  }
+
+  return li;
+}
+
+function treeExpandAll() {
+  document.querySelectorAll('#treeRoot .tree-children').forEach(ul => {
+    ul.style.display = '';
+  });
+  document.querySelectorAll('#treeRoot .tree-arrow:not(.leaf)').forEach(a => {
+    a.classList.add('open');
+  });
+}
+
+function treeCollapseAll() {
+  // keep root open, collapse row children
+  document.querySelectorAll('#treeRoot > li > ul.tree-children > li > ul').forEach(ul => {
+    ul.style.display = 'none';
+  });
+  document.querySelectorAll('#treeRoot > li > ul.tree-children > li .tree-arrow:not(.leaf)').forEach(a => {
+    a.classList.remove('open');
+  });
+}
+
+// ── Input tab (Text / Table) ──────────────────────────────────────────────────
+let activeInputTab = 'text';
+
+function setInputTab(tab) {
+  activeInputTab = tab;
+  document.getElementById('inTabText').classList.toggle('active',  tab === 'text');
+  document.getElementById('inTabTable').classList.toggle('active', tab === 'table');
+  document.getElementById('inTabMT').classList.toggle('active',    tab === 'mt');
+
+  document.getElementById('csvInput').classList.toggle('active',      tab === 'text');
+  document.getElementById('csvTableWrap').classList.toggle('active',  tab === 'table');
+  document.getElementById('mtWrap').classList.toggle('active',        tab === 'mt');
+
+  // swap sample buttons
+  document.getElementById('csvSamples').style.display = tab === 'mt' ? 'none'   : 'inline';
+  document.getElementById('mtSamples').style.display  = tab === 'mt' ? 'inline' : 'none';
+
+  // swap panel tag label
+  document.getElementById('inputPanelTag').textContent = tab === 'mt' ? 'MT INPUT' : 'CSV INPUT';
+
+  // lock/unlock CSV settings
+  const isMT = tab === 'mt';
+  ['rootEl','rowEl','xmlMode','delimiter','outputFormat','msgType'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = isMT;
+  });
+  ['rootEl','rowEl','xmlMode','delimiter'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.closest('.setting').style.opacity = isMT ? '.35' : '1';
+  });
+  document.getElementById('msgTypeWrap').style.display = isMT ? 'none' : 'none'; // MT manages type itself
+
+  // status row labels
+  document.getElementById('statRows').style.display = isMT ? 'none' : 'inline';
+  document.getElementById('statCols').style.display = isMT ? 'none' : 'inline';
+
+  if (tab === 'table') { renderTable(); return; }
+  if (tab === 'mt')    { convertMT();  return; }
+  // restore CSV controls
+  ['rootEl','rowEl','xmlMode','delimiter','outputFormat'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.disabled = false; el.closest('.setting').style.opacity = '1'; }
+  });
+  onFormatChange();
+}
+
+// ── Table rendering ───────────────────────────────────────────────────────────
+let parsedHeaders = [];
+let parsedRows    = [];
+
+function renderTable() {
+  const thead = document.getElementById('csvTableHead');
+  const tbody = document.getElementById('csvTableBody');
+  const table = document.getElementById('csvTable');
+  const empty = document.getElementById('tableEmpty');
+
+  if (!parsedHeaders.length) {
+    table.style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+
+  empty.style.display = 'none';
+  table.style.display = 'table';
+
+  // header row
+  thead.innerHTML = '<tr>' +
+    '<th title="Drag handle"></th>' +
+    '<th>#</th>' +
+    parsedHeaders.map(h => `<th>${escapeHtml(h)}</th>`).join('') +
+    '</tr>';
+
+  // data rows
+  tbody.innerHTML = '';
+  parsedRows.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    tr.dataset.rowIndex = i;
+    if (selectedRows.has(i)) tr.classList.add('selected');
+
+    tr.draggable = true;
+    tr.addEventListener('dragstart', e => onRowDragStart(e, i));
+    tr.addEventListener('dragend',   e => tr.classList.remove('dragging'));
+
+    tr.innerHTML =
+      `<td class="drag-handle" title="Drag to XML output">⠿</td>` +
+      `<td class="row-num">${i + 1}</td>` +
+      parsedHeaders.map(h => `<td title="${escapeHtml(row[h])}">${escapeHtml(row[h])}</td>`).join('');
+
+    tbody.appendChild(tr);
+  });
+
+  // update hint
+  const hint = document.getElementById('dragHint');
+  hint.textContent = parsedRows.length
+    ? `Drag rows to XML panel to filter →`
+    : '';
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── Row drag (from table → XML output) ───────────────────────────────────────
+let draggingRowIndex = null;
+
+function onRowDragStart(e, rowIndex) {
+  draggingRowIndex = rowIndex;
+  e.dataTransfer.effectAllowed = 'copy';
+  e.dataTransfer.setData('text/plain', String(rowIndex));
+  e.currentTarget.classList.add('dragging');
+}
+
+// ── XML output drop zone ──────────────────────────────────────────────────────
+let xmlDragCounter = 0; // track enter/leave across children
+
+function onXmlDragOver(e) {
+  if (draggingRowIndex === null) return; // only react to row drags
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'copy';
+  document.getElementById('xmlDropOverlay').classList.add('active');
+}
+
+function onXmlDragLeave(e) {
+  // Only hide overlay when truly leaving the panel (not entering a child)
+  if (!e.currentTarget.contains(e.relatedTarget)) {
+    document.getElementById('xmlDropOverlay').classList.remove('active');
+  }
+}
+
+function onXmlDrop(e) {
+  e.preventDefault();
+  document.getElementById('xmlDropOverlay').classList.remove('active');
+
+  const rowIndex = parseInt(e.dataTransfer.getData('text/plain'), 10);
+  if (isNaN(rowIndex) || draggingRowIndex === null) return;
+  draggingRowIndex = null;
+
+  // Toggle: if already selected, deselect; otherwise select
+  if (selectedRows.has(rowIndex)) {
+    selectedRows.delete(rowIndex);
+  } else {
+    selectedRows.add(rowIndex);
+  }
+
+  refreshSelection();
+}
+
+// ── Selection state ───────────────────────────────────────────────────────────
+const selectedRows = new Set();
+
+function refreshSelection() {
+  const bar      = document.getElementById('selectionBar');
+  const countEl  = document.getElementById('selCount');
+  const hasSelection = selectedRows.size > 0;
+
+  bar.classList.toggle('visible', hasSelection);
+  countEl.textContent = `${selectedRows.size} of ${parsedRows.length} rows`;
+
+  // Highlight selected rows in table
+  document.querySelectorAll('#csvTableBody tr').forEach(tr => {
+    const idx = parseInt(tr.dataset.rowIndex, 10);
+    tr.classList.toggle('selected', selectedRows.has(idx));
+  });
+
+  // Re-run conversion with filtered rows
+  convertWithSelection();
+}
+
+function clearSelection() {
+  selectedRows.clear();
+  refreshSelection();
+}
+
+function convertWithSelection() {
+  if (!parsedHeaders.length) return;
+
+  const rootEl  = toTagName(document.getElementById('rootEl').value || 'records');
+  const rowEl   = toTagName(document.getElementById('rowEl').value  || 'record');
+  const mode    = document.getElementById('xmlMode').value;
+  const encoding = document.getElementById('encoding').value;
+
+  const rows = selectedRows.size > 0
+    ? parsedRows.filter((_, i) => selectedRows.has(i))
+    : parsedRows;
+
+  const fmt = document.getElementById('outputFormat').value;
+  const xml = fmt === 'iso20022'
+    ? buildISO20022Xml(parsedHeaders, rows, document.getElementById('msgType').value, encoding)
+    : buildXml(parsedHeaders, rows, rootEl, rowEl, mode, encoding);
+  lastXml = xml;
+
+  document.getElementById('emptyState').style.display = 'none';
+  const pre = document.getElementById('xmlPre');
+  pre.style.display = 'block';
+  pre.innerHTML = highlightXml(xml);
+
+  buildTree(parsedHeaders, rows, rootEl, rowEl, mode);
+
+  const xmlSize = new Blob([xml]).size;
+  document.getElementById('xmlStat').innerHTML = `XML Size: <strong>${fmtSize(xmlSize)}</strong>`;
+  document.getElementById('validStat').innerHTML =
+    `<span style="color:#10b981">✓ ${rows.length} rows</span>`;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SWIFT MT INPUT
+// ══════════════════════════════════════════════════════════════════════════════
+
+// ── MT sample messages ────────────────────────────────────────────────────────
+const MT_SAMPLES = {
+  mt103: `{1:F01TEMNOGB0AXXX0000000000}
+{2:I103HDFCINGB0XXXXN}
+{3:{108:MT103DEMO01}}
+{4:
+:20:PAYREF20250314
+:23B:CRED
+:32A:250314USD5000,00
+:50K:/1013715579
+JOHN SMITH
+ABU DHABI UAE
+:52A:TEMNOGB0
+:57A:HDFCINGB
+:59:/1013715580
+JANE DOE
+LONDON UNITED KINGDOM
+:70:SALARY PAYMENT MARCH 2025
+:71A:OUR
+:72:/INS/TEMNOGB0
+-}
+{5:{CHK:ABCDEF123456}}`,
+
+  mt202: `{1:F01TEMNOGB0AXXX0000000000}
+{2:I202HDFCINGB0XXXXN}
+{3:{108:MT202DEMO01}}
+{4:
+:20:FI2FI20250314
+:21:PAYREF20250314
+:32A:250314USD25000,00
+:52A:TEMNOGB0
+:57A:HDFCINGB
+:58A:/1013715582
+HDFC BANK LONDON
+:72:/BNF/INTERBANK SETTLEMENT
+-}
+{5:{CHK:FEDCBA987654}}`,
+
+  mt940: `{1:F01TEMNOGB0AXXX0000000000}
+{2:O9400900250314HDFCINGB0XXXX00000000002503141200N}
+{3:{108:STMT20250314}}
+{4:
+:20:STMT20250314001
+:25:1013715579/USD
+:28C:00001/001
+:60F:C250314USD45000,00
+:61:2503140314C5000,00NTRF PAYREF000001//BOOKREF001
+SALARY PAYMENT MARCH 2025
+:86:CREDIT - SALARY PAYMENT FROM TEMENOS
+:61:2503140314D1500,00NTRF DEBITREF001//BOOKREF002
+UTILITY BILL PAYMENT
+:86:DEBIT - ELECTRICITY BOARD
+:61:2503140314C8000,00NTRF PAYREF000002//BOOKREF003
+VENDOR REFUND MARCH 2025
+:86:CREDIT - VENDOR REFUND
+:62F:C250314USD56500,00
+-}
+{5:{CHK:123456ABCDEF}}`,
+
+  mt910: `{1:F01TEMNOGB0AXXX0000000000}
+{2:I910HDFCINGB0XXXXN}
+{3:{108:MT910DEMO01}}
+{4:
+:20:NOTIF20250314
+:21:PAYREF20250314
+:25:1013715580/USD
+:32A:250314USD5000,00
+:50K:/1013715579
+JOHN SMITH
+ABU DHABI UAE
+:52A:TEMNOGB0
+:70:SALARY PAYMENT CREDIT NOTIFICATION
+:72:/ACC/RECEIVED
+-}
+{5:{CHK:AABB112233}}`
+};
+
+// ── MT field name lookup ──────────────────────────────────────────────────────
+const MT_FIELD_NAMES = {
+  '20':  'Transaction Reference',  '21':  'Related Reference',
+  '23B': 'Bank Operation Code',    '23E': 'Instruction Code',
+  '25':  'Account Identification', '25P': 'Account Identification',
+  '28C': 'Statement Number',       '32A': 'Value Date/Currency/Amount',
+  '50A': 'Ordering Customer (BIC)','50K': 'Ordering Customer',
+  '52A': 'Ordering Institution',   '52D': 'Ordering Institution',
+  '53A': "Sender's Correspondent", '53B': "Sender's Correspondent",
+  '54A': 'Receiver Correspondent', '57A': 'Account With Institution',
+  '57D': 'Account With Institution','58A': 'Beneficiary Institution',
+  '59':  'Beneficiary Customer',   '59A': 'Beneficiary Customer (BIC)',
+  '60F': 'Opening Balance (Final)','60M': 'Opening Balance (Mid)',
+  '61':  'Statement Line',         '62F': 'Closing Balance (Final)',
+  '62M': 'Closing Balance (Mid)',  '70':  'Remittance Information',
+  '71A': 'Details of Charges',     '72':  'Sender to Receiver Info',
+  '77B': 'Regulatory Reporting',   '86':  'Info to Account Owner'
+};
+
+// ── MT type → ISO 20022 message type mapping ──────────────────────────────────
+const MT_TO_ISO = {
+  '103': 'pain.001', '103+': 'pain.001',
+  '202': 'pacs.008', '202COV': 'pacs.008',
+  '910': 'camt.054', '900': 'camt.054',
+  '940': 'camt.053', '950': 'camt.053', '942': 'camt.052'
+};
+
+// ── Parse MT blocks {1:...}{2:...}{4:...-}{5:...} ────────────────────────────
+function parseMTBlocks(text) {
+  const blocks = {};
+  // match {N:content} — block 4 ends with - before }
+  const re = /\{(\d):([\s\S]*?)\}(?=\s*(?:\{|\s*$))/g;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    blocks[m[1]] = m[2].trim();
+  }
+  return blocks;
+}
+
+// ── Detect MT type from Block 2 header ───────────────────────────────────────
+function detectMTType(text) {
+  // Block 2 input:  {2:I103BANKBICXXXXN}
+  // Block 2 output: {2:O103...}
+  const b2 = text.match(/\{2:[IO](\d{3}[A-Z+]*)/);
+  if (b2) return b2[1];
+  // fallback: look for MT followed by 3 digits anywhere
+  const fb = text.match(/\bMT\s*(\d{3}[A-Z+]*)/i);
+  if (fb) return fb[1].toUpperCase();
+  return null;
+}
+
+// ── Parse block 4 tag:value pairs ────────────────────────────────────────────
+function parseMTFields(text) {
+  // Extract block 4 content (between {4: and -})
+  const b4 = text.match(/\{4:([\s\S]*?)-\s*\}/);
+  const raw = b4 ? b4[1] : text;
+
+  const fields = {};
+  // Split on lines starting with :TAG: (allowing optional leading whitespace)
+  const parts = raw.split(/(?=^:[A-Z0-9]{1,5}:)/m);
+  parts.forEach(part => {
+    const m = part.match(/^:([A-Z0-9]{1,5}):([\s\S]*)/);
+    if (!m) return;
+    const tag = m[1];
+    const val = m[2].replace(/\r/g, '').replace(/\n$/, '').trim();
+    if (tag in fields) {
+      if (!Array.isArray(fields[tag])) fields[tag] = [fields[tag]];
+      fields[tag].push(val);
+    } else {
+      fields[tag] = val;
+    }
+  });
+  return fields;
+}
+
+// ── MT helper: parse :32A: / :60F: / :62F: amount fields ─────────────────────
+// Format: YYMMDDCCY9999,99  or  C/D + YYMMDDCCY9999,99
+function parseMTAmount(val) {
+  const m = val.match(/^([CD]?)(\d{6})([A-Z]{3})([\d,]+)/);
+  if (!m) return { cdInd: 'C', date: '2025-03-14', ccy: 'USD', amount: '0.00' };
+  const cdInd  = m[1] || 'C';
+  const yy = m[2].slice(0,2), mm = m[2].slice(2,4), dd = m[2].slice(4,6);
+  return {
+    cdInd,
+    date:   `20${yy}-${mm}-${dd}`,
+    ccy:    m[3],
+    amount: m[4].replace(',', '.')
+  };
+}
+
+// ── MT helper: extract account/name from multi-line party field ───────────────
+// e.g. "/1013715579\nJOHN SMITH\nABU DHABI UAE"
+function parseMTParty(val) {
+  const lines = val.split('\n').map(l => l.trim()).filter(Boolean);
+  let account = '';
+  let name    = '';
+  let address = '';
+  if (lines[0] && lines[0].startsWith('/')) {
+    account = lines[0].slice(1);
+    name    = lines.slice(1).join(', ');
+  } else {
+    name = lines.join(', ');
+  }
+  return { account, name };
+}
+
+// ── Parse :61: statement line ─────────────────────────────────────────────────
+// Format: MMDDYYMMDDCDAMOUNTTYPEREF//ACCTREF[NARRATIVE]
+function parseMT61(val) {
+  const m = val.match(/^(\d{6})(\d{4})?([CD]R?)(\d+,\d+)([A-Z]{4})\s*([^\n\/]+?)(?:\/\/([^\n]+))?\n?([\s\S]*)/);
+  if (!m) return { date: '2025-03-14', cdInd: 'C', amount: '0.00', ref: '', narr: val };
+  const yy=m[1].slice(0,2), mm2=m[1].slice(2,4), dd=m[1].slice(4,6);
+  return {
+    date:   `20${yy}-${mm2}-${dd}`,
+    cdInd:  m[3].startsWith('C') ? 'CRDT' : 'DBIT',
+    amount: m[4].replace(',', '.'),
+    txType: m[5],
+    ref:    m[6] ? m[6].trim() : '',
+    acctRef:m[7] ? m[7].trim() : '',
+    narr:   m[8] ? m[8].trim() : ''
+  };
+}
+
+// ── Render MT fields table ────────────────────────────────────────────────────
+function renderMTFields(fields) {
+  const tbody = document.getElementById('mtFieldsBody');
+  tbody.innerHTML = '';
+  Object.entries(fields).forEach(([tag, val]) => {
+    const vals = Array.isArray(val) ? val : [val];
+    vals.forEach((v, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>:${tag}:</td><td>${escapeHtml(MT_FIELD_NAMES[tag] || tag)}${vals.length>1?` [${i+1}]`:''}</td><td>${escapeHtml(v)}</td>`;
+      tbody.appendChild(tr);
+    });
+  });
+}
+
+function toggleMTFields() {
+  const wrap = document.getElementById('mtFieldsWrap');
+  const btn  = document.getElementById('mtFieldsToggle');
+  const open = wrap.classList.toggle('open');
+  btn.textContent = open ? 'Hide fields ▴' : 'Show fields ▾';
+}
+
+// ── Main MT conversion ────────────────────────────────────────────────────────
+function convertMT() {
+  const text = document.getElementById('mtInput').value.trim();
+  if (!text) {
+    document.getElementById('mtDetectedType').textContent = 'Paste an MT message above';
+    document.getElementById('mtArrow').style.display   = 'none';
+    document.getElementById('mtTargetISO').style.display = 'none';
+    document.getElementById('mtFieldsToggle').style.display = 'none';
+    resetOutput();
+    return;
+  }
+
+  const mtCode   = detectMTType(text);
+  const isoType  = mtCode ? MT_TO_ISO[mtCode] : null;
+  const fields   = parseMTFields(text);
+  const encoding = document.getElementById('encoding').value;
+
+  // update info bar
+  document.getElementById('mtDetectedType').textContent =
+    mtCode ? `MT${mtCode}` : 'Unknown MT type';
+  if (isoType) {
+    document.getElementById('mtArrow').style.display   = 'inline';
+    document.getElementById('mtTargetISO').style.display = 'inline';
+    document.getElementById('mtTargetISO').textContent = isoType;
+    document.getElementById('mtFieldsToggle').style.display = 'inline';
+  } else {
+    document.getElementById('mtArrow').style.display   = 'none';
+    document.getElementById('mtTargetISO').style.display = 'none';
+  }
+
+  // update field table
+  renderMTFields(fields);
+
+  // update status
+  document.getElementById('inputSize').textContent = fmtSize(new Blob([text]).size);
+  document.getElementById('statRows').style.display = 'none';
+  document.getElementById('statCols').style.display = 'none';
+
+  if (!isoType) {
+    showOutputError(`Unsupported MT type: MT${mtCode || '???'}. Supported: MT103, MT202, MT910, MT940, MT950.`);
+    return;
+  }
+
+  let xml = '';
+  try {
+    if (mtCode === '103' || mtCode === '103+') xml = mt103ToPain001(fields, encoding);
+    else if (mtCode === '202' || mtCode === '202COV') xml = mt202ToPacs008(fields, encoding);
+    else if (mtCode === '940' || mtCode === '950') xml = mt940ToCamt053(fields, encoding);
+    else if (mtCode === '910' || mtCode === '900') xml = mt910ToCamt054(fields, encoding);
+    else xml = mtGeneric(fields, mtCode, isoType, encoding);
+  } catch (e) {
+    showOutputError('Conversion error: ' + e.message);
+    return;
+  }
+
+  lastXml = xml;
+  document.getElementById('emptyState').style.display = 'none';
+  const pre = document.getElementById('xmlPre');
+  pre.style.display = 'block';
+  pre.innerHTML = highlightXml(xml);
+
+  // ISO info bar
+  const ns = ISO20022_NS[isoType] || isoType;
+  document.getElementById('iso20022Bar').style.display = 'flex';
+  document.getElementById('isoNsLabel').textContent = ns;
+  document.getElementById('isoMappingInfo').textContent = `MT${mtCode} → ${isoType}`;
+
+  const xmlSize = new Blob([xml]).size;
+  document.getElementById('xmlStat').innerHTML = `XML Size: <strong>${fmtSize(xmlSize)}</strong>`;
+  document.getElementById('validStat').innerHTML =
+    `<span style="color:#10b981">✓ MT${mtCode} converted to ${isoType}</span>`;
+
+  // build tree from parsed XML
+  buildTreeFromXmlString(xml);
+}
+
+function showOutputError(msg) {
+  document.getElementById('emptyState').style.display = 'none';
+  const pre = document.getElementById('xmlPre');
+  pre.style.display = 'block';
+  pre.innerHTML = `<span style="color:#fca5a5">⚠ ${escapeHtml(msg)}</span>`;
+  document.getElementById('validStat').innerHTML =
+    `<span style="color:#ef4444">✗ ${escapeHtml(msg)}</span>`;
+}
+
+function resetOutput() {
+  document.getElementById('emptyState').style.display = 'flex';
+  document.getElementById('xmlPre').style.display = 'none';
+  document.getElementById('validStat').textContent = '';
+  document.getElementById('xmlStat').innerHTML = 'XML Size: <strong>0 B</strong>';
+  lastXml = '';
+}
+
+// ── MT103 → pain.001.001.11 ───────────────────────────────────────────────────
+function mt103ToPain001(f, encoding) {
+  const ns   = ISO20022_NS['pain.001'];
+  const L    = '  ';
+  const x    = escapeXml;
+  const ref  = f['20'] || 'UNKNOWN';
+  const a32  = parseMTAmount(f['32A'] || '');
+  const dbtr = parseMTParty(f['50K'] || f['50A'] || '');
+  const cdtr = parseMTParty(f['59']  || f['59A'] || '');
+  const mid  = msgId('MSG');
+
+  const lines = [];
+  lines.push(`<?xml version="1.0" encoding="${encoding}"?>`);
+  lines.push(`<!-- ISO 20022 pain.001.001.11 | Converted from SWIFT MT103 | Ref: ${x(ref)} -->`);
+  lines.push(`<Document xmlns="${ns}"`);
+  lines.push(`         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"`);
+  lines.push(`         xsi:schemaLocation="${ns} pain.001.001.11.xsd">`);
+  lines.push(`${L}<CstmrCdtTrfInitn>`);
+  lines.push(`${L}${L}<GrpHdr>`);
+  lines.push(`${L}${L}${L}<MsgId>${x(mid)}</MsgId>`);
+  lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+  lines.push(`${L}${L}${L}<NbOfTxs>1</NbOfTxs>`);
+  lines.push(`${L}${L}${L}<CtrlSum>${x(a32.amount)}</CtrlSum>`);
+  lines.push(`${L}${L}${L}<InitgPty><Nm>${x(dbtr.name || 'Initiating Party')}</Nm></InitgPty>`);
+  lines.push(`${L}${L}</GrpHdr>`);
+  lines.push(`${L}${L}<PmtInf>`);
+  lines.push(`${L}${L}${L}<PmtInfId>${x(msgId('PMTINF'))}</PmtInfId>`);
+  lines.push(`${L}${L}${L}<PmtMtd>TRF</PmtMtd>`);
+  lines.push(`${L}${L}${L}<NbOfTxs>1</NbOfTxs>`);
+  lines.push(`${L}${L}${L}<CtrlSum>${x(a32.amount)}</CtrlSum>`);
+  lines.push(`${L}${L}${L}<PmtTpInf>`);
+  lines.push(`${L}${L}${L}${L}<SvcLvl><Cd>SEPA</Cd></SvcLvl>`);
+  lines.push(`${L}${L}${L}${L}<LclInstrm><Cd>${x(f['23B'] || 'CRED')}</Cd></LclInstrm>`);
+  lines.push(`${L}${L}${L}</PmtTpInf>`);
+  lines.push(`${L}${L}${L}<ReqdExctnDt><Dt>${x(a32.date)}</Dt></ReqdExctnDt>`);
+  lines.push(`${L}${L}${L}<Dbtr><Nm>${x(dbtr.name || 'Unknown Debtor')}</Nm></Dbtr>`);
+  lines.push(`${L}${L}${L}<DbtrAcct><Id><Othr><Id>${x(dbtr.account || 'UNKNOWN')}</Id></Othr></Id><Ccy>${x(a32.ccy)}</Ccy></DbtrAcct>`);
+  lines.push(`${L}${L}${L}<DbtrAgt><FinInstnId><BICFI>${x(f['52A'] || 'TEMNOGB0')}</BICFI></FinInstnId></DbtrAgt>`);
+  lines.push(`${L}${L}${L}<CdtTrfTxInf>`);
+  lines.push(`${L}${L}${L}${L}<PmtId>`);
+  lines.push(`${L}${L}${L}${L}${L}<InstrId>INSTR0001</InstrId>`);
+  lines.push(`${L}${L}${L}${L}${L}<EndToEndId>${x(ref)}</EndToEndId>`);
+  lines.push(`${L}${L}${L}${L}</PmtId>`);
+  lines.push(`${L}${L}${L}${L}<Amt><InstdAmt Ccy="${x(a32.ccy)}">${x(a32.amount)}</InstdAmt></Amt>`);
+  lines.push(`${L}${L}${L}${L}<ChrgBr>${x(f['71A'] === 'OUR' ? 'DEBT' : f['71A'] === 'BEN' ? 'CRED' : 'SHAR')}</ChrgBr>`);
+  lines.push(`${L}${L}${L}${L}<CdtrAgt><FinInstnId><BICFI>${x(f['57A'] || f['52A'] || 'HDFCINGB')}</BICFI></FinInstnId></CdtrAgt>`);
+  lines.push(`${L}${L}${L}${L}<Cdtr><Nm>${x(cdtr.name || 'Unknown Creditor')}</Nm></Cdtr>`);
+  lines.push(`${L}${L}${L}${L}<CdtrAcct><Id><Othr><Id>${x(cdtr.account || 'UNKNOWN')}</Id></Othr></Id></CdtrAcct>`);
+  if (f['70']) lines.push(`${L}${L}${L}${L}<RmtInf><Ustrd>${x(f['70'])}</Ustrd></RmtInf>`);
+  if (f['72']) lines.push(`${L}${L}${L}${L}<InstrForNxtAgt><Cd>PHOB</Cd><InstrInf>${x(f['72'])}</InstrInf></InstrForNxtAgt>`);
+  lines.push(`${L}${L}${L}</CdtTrfTxInf>`);
+  lines.push(`${L}${L}</PmtInf>`);
+  lines.push(`${L}</CstmrCdtTrfInitn>`);
+  lines.push(`</Document>`);
+  return lines.join('\n');
+}
+
+// ── MT202 → pacs.008.001.10 ───────────────────────────────────────────────────
+function mt202ToPacs008(f, encoding) {
+  const ns  = ISO20022_NS['pacs.008'];
+  const L   = '  ';
+  const x   = escapeXml;
+  const ref = f['20'] || 'UNKNOWN';
+  const a32 = parseMTAmount(f['32A'] || '');
+  const ben = parseMTParty(f['58A'] || f['57A'] || '');
+  const mid = msgId('FI2FI');
+
+  const lines = [];
+  lines.push(`<?xml version="1.0" encoding="${encoding}"?>`);
+  lines.push(`<!-- ISO 20022 pacs.008.001.10 | Converted from SWIFT MT202 | Ref: ${x(ref)} -->`);
+  lines.push(`<Document xmlns="${ns}">`);
+  lines.push(`${L}<FIToFICstmrCdtTrf>`);
+  lines.push(`${L}${L}<GrpHdr>`);
+  lines.push(`${L}${L}${L}<MsgId>${x(mid)}</MsgId>`);
+  lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+  lines.push(`${L}${L}${L}<NbOfTxs>1</NbOfTxs>`);
+  lines.push(`${L}${L}${L}<TtlIntrBkSttlmAmt Ccy="${x(a32.ccy)}">${x(a32.amount)}</TtlIntrBkSttlmAmt>`);
+  lines.push(`${L}${L}${L}<IntrBkSttlmDt>${x(a32.date)}</IntrBkSttlmDt>`);
+  lines.push(`${L}${L}${L}<SttlmInf><SttlmMtd>CLRG</SttlmMtd></SttlmInf>`);
+  lines.push(`${L}${L}${L}<InstgAgt><FinInstnId><BICFI>${x(f['52A'] || 'TEMNOGB0')}</BICFI></FinInstnId></InstgAgt>`);
+  lines.push(`${L}${L}${L}<InstdAgt><FinInstnId><BICFI>${x(f['57A'] || 'HDFCINGB')}</BICFI></FinInstnId></InstdAgt>`);
+  lines.push(`${L}${L}</GrpHdr>`);
+  lines.push(`${L}${L}<CdtTrfTxInf>`);
+  lines.push(`${L}${L}${L}<PmtId>`);
+  lines.push(`${L}${L}${L}${L}<InstrId>INSTR0001</InstrId>`);
+  lines.push(`${L}${L}${L}${L}<EndToEndId>${x(f['21'] || ref)}</EndToEndId>`);
+  lines.push(`${L}${L}${L}${L}<TxId>TX00000001</TxId>`);
+  lines.push(`${L}${L}${L}</PmtId>`);
+  lines.push(`${L}${L}${L}<IntrBkSttlmAmt Ccy="${x(a32.ccy)}">${x(a32.amount)}</IntrBkSttlmAmt>`);
+  lines.push(`${L}${L}${L}<IntrBkSttlmDt>${x(a32.date)}</IntrBkSttlmDt>`);
+  lines.push(`${L}${L}${L}<InstgAgt><FinInstnId><BICFI>${x(f['52A'] || 'TEMNOGB0')}</BICFI></FinInstnId></InstgAgt>`);
+  lines.push(`${L}${L}${L}<InstdAgt><FinInstnId><BICFI>${x(f['57A'] || 'HDFCINGB')}</BICFI></FinInstnId></InstdAgt>`);
+  lines.push(`${L}${L}${L}<Dbtr><Nm>${x(f['52A'] || 'Ordering Institution')}</Nm></Dbtr>`);
+  lines.push(`${L}${L}${L}<DbtrAgt><FinInstnId><BICFI>${x(f['52A'] || 'TEMNOGB0')}</BICFI></FinInstnId></DbtrAgt>`);
+  lines.push(`${L}${L}${L}<Cdtr><Nm>${x(ben.name || f['57A'] || 'Beneficiary Institution')}</Nm></Cdtr>`);
+  lines.push(`${L}${L}${L}<CdtrAcct><Id><Othr><Id>${x(ben.account || 'UNKNOWN')}</Id></Othr></Id></CdtrAcct>`);
+  lines.push(`${L}${L}${L}<CdtrAgt><FinInstnId><BICFI>${x(f['57A'] || 'HDFCINGB')}</BICFI></FinInstnId></CdtrAgt>`);
+  if (f['72']) lines.push(`${L}${L}${L}<RmtInf><Ustrd>${x(f['72'])}</Ustrd></RmtInf>`);
+  lines.push(`${L}${L}</CdtTrfTxInf>`);
+  lines.push(`${L}</FIToFICstmrCdtTrf>`);
+  lines.push(`</Document>`);
+  return lines.join('\n');
+}
+
+// ── MT940/950 → camt.053.001.08 ──────────────────────────────────────────────
+function mt940ToCamt053(f, encoding) {
+  const ns  = ISO20022_NS['camt.053'];
+  const L   = '  ';
+  const x   = escapeXml;
+  const ref = f['20'] || 'UNKNOWN';
+  const mid = msgId('STMT');
+
+  // :25: → ACCOUNTID/CURRENCY
+  const acct25  = (f['25'] || '').split('/');
+  const acctId  = acct25[0] || 'UNKNOWN';
+  const ccy25   = acct25[1] || 'USD';
+
+  const open = parseMTAmount(f['60F'] || f['60M'] || '');
+  const clos = parseMTAmount(f['62F'] || f['62M'] || '');
+
+  // :61: can be array (multiple entries)
+  const entries61 = Array.isArray(f['61']) ? f['61'] : (f['61'] ? [f['61']] : []);
+  const notes86   = Array.isArray(f['86']) ? f['86'] : (f['86'] ? [f['86']] : []);
+
+  const lines = [];
+  lines.push(`<?xml version="1.0" encoding="${encoding}"?>`);
+  lines.push(`<!-- ISO 20022 camt.053.001.08 | Converted from SWIFT MT940 | Ref: ${x(ref)} -->`);
+  lines.push(`<Document xmlns="${ns}">`);
+  lines.push(`${L}<BkToCstmrStmt>`);
+  lines.push(`${L}${L}<GrpHdr>`);
+  lines.push(`${L}${L}${L}<MsgId>${x(mid)}</MsgId>`);
+  lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+  lines.push(`${L}${L}${L}<NbOfStmts>1</NbOfStmts>`);
+  lines.push(`${L}${L}${L}<MsgRcpt><Nm>Composable Banking Portal</Nm></MsgRcpt>`);
+  lines.push(`${L}${L}</GrpHdr>`);
+  lines.push(`${L}${L}<Stmt>`);
+  lines.push(`${L}${L}${L}<Id>${x(ref)}</Id>`);
+  lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+  lines.push(`${L}${L}${L}<Acct>`);
+  lines.push(`${L}${L}${L}${L}<Id><Othr><Id>${x(acctId)}</Id></Othr></Id>`);
+  lines.push(`${L}${L}${L}${L}<Ccy>${x(ccy25 || open.ccy)}</Ccy>`);
+  lines.push(`${L}${L}${L}${L}<Svcr><FinInstnId><BICFI>TEMNOGB0</BICFI></FinInstnId></Svcr>`);
+  lines.push(`${L}${L}${L}</Acct>`);
+  // opening balance
+  lines.push(`${L}${L}${L}<Bal>`);
+  lines.push(`${L}${L}${L}${L}<Tp><CdOrPrtry><Cd>OPBD</Cd></CdOrPrtry></Tp>`);
+  lines.push(`${L}${L}${L}${L}<Amt Ccy="${x(open.ccy)}">${x(open.amount)}</Amt>`);
+  lines.push(`${L}${L}${L}${L}<CdtDbtInd>${open.cdInd === 'C' ? 'CRDT' : 'DBIT'}</CdtDbtInd>`);
+  lines.push(`${L}${L}${L}${L}<Dt><Dt>${x(open.date)}</Dt></Dt>`);
+  lines.push(`${L}${L}${L}</Bal>`);
+  // closing balance
+  lines.push(`${L}${L}${L}<Bal>`);
+  lines.push(`${L}${L}${L}${L}<Tp><CdOrPrtry><Cd>CLBD</Cd></CdOrPrtry></Tp>`);
+  lines.push(`${L}${L}${L}${L}<Amt Ccy="${x(clos.ccy || open.ccy)}">${x(clos.amount || open.amount)}</Amt>`);
+  lines.push(`${L}${L}${L}${L}<CdtDbtInd>${clos.cdInd === 'C' ? 'CRDT' : 'DBIT'}</CdtDbtInd>`);
+  lines.push(`${L}${L}${L}${L}<Dt><Dt>${x(clos.date || open.date)}</Dt></Dt>`);
+  lines.push(`${L}${L}${L}</Bal>`);
+  // entries
+  entries61.forEach((e61, i) => {
+    const en  = parseMT61(e61);
+    const n86 = notes86[i] || '';
+    lines.push(`${L}${L}${L}<Ntry>`);
+    lines.push(`${L}${L}${L}${L}<Amt Ccy="${x(ccy25 || open.ccy)}">${x(en.amount)}</Amt>`);
+    lines.push(`${L}${L}${L}${L}<CdtDbtInd>${en.cdInd}</CdtDbtInd>`);
+    lines.push(`${L}${L}${L}${L}<Sts><Cd>BOOK</Cd></Sts>`);
+    lines.push(`${L}${L}${L}${L}<BookgDt><Dt>${x(en.date)}</Dt></BookgDt>`);
+    lines.push(`${L}${L}${L}${L}<ValDt><Dt>${x(en.date)}</Dt></ValDt>`);
+    lines.push(`${L}${L}${L}${L}<AcctSvcrRef>${x(en.acctRef || en.ref)}</AcctSvcrRef>`);
+    lines.push(`${L}${L}${L}${L}<NtryDtls><TxDtls>`);
+    lines.push(`${L}${L}${L}${L}${L}<Refs>`);
+    lines.push(`${L}${L}${L}${L}${L}${L}<AcctSvcrRef>${x(en.acctRef || en.ref)}</AcctSvcrRef>`);
+    lines.push(`${L}${L}${L}${L}${L}${L}<EndToEndId>${x(en.ref)}</EndToEndId>`);
+    lines.push(`${L}${L}${L}${L}${L}</Refs>`);
+    const narr = [en.narr, n86].filter(Boolean).join(' — ');
+    lines.push(`${L}${L}${L}${L}${L}<AddtlTxInf>${x(narr)}</AddtlTxInf>`);
+    lines.push(`${L}${L}${L}${L}</TxDtls></NtryDtls>`);
+    lines.push(`${L}${L}${L}</Ntry>`);
+  });
+  lines.push(`${L}${L}</Stmt>`);
+  lines.push(`${L}</BkToCstmrStmt>`);
+  lines.push(`</Document>`);
+  return lines.join('\n');
+}
+
+// ── MT910/900 → camt.054.001.09 ──────────────────────────────────────────────
+function mt910ToCamt054(f, encoding) {
+  const ns  = ISO20022_NS['camt.054'];
+  const L   = '  ';
+  const x   = escapeXml;
+  const ref = f['20'] || 'UNKNOWN';
+  const a32 = parseMTAmount(f['32A'] || '');
+  const ord = parseMTParty(f['50K'] || f['50A'] || '');
+  const mid = msgId('NTFN');
+
+  const acct25 = (f['25'] || '').split('/');
+  const acctId = acct25[0] || 'UNKNOWN';
+  const ccy25  = acct25[1] || a32.ccy;
+
+  const lines = [];
+  lines.push(`<?xml version="1.0" encoding="${encoding}"?>`);
+  lines.push(`<!-- ISO 20022 camt.054.001.09 | Converted from SWIFT MT910 | Ref: ${x(ref)} -->`);
+  lines.push(`<Document xmlns="${ns}">`);
+  lines.push(`${L}<BkToCstmrDbtCdtNtfctn>`);
+  lines.push(`${L}${L}<GrpHdr>`);
+  lines.push(`${L}${L}${L}<MsgId>${x(mid)}</MsgId>`);
+  lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+  lines.push(`${L}${L}${L}<NbOfNtfctns>1</NbOfNtfctns>`);
+  lines.push(`${L}${L}</GrpHdr>`);
+  lines.push(`${L}${L}<Ntfctn>`);
+  lines.push(`${L}${L}${L}<Id>${x(ref)}</Id>`);
+  lines.push(`${L}${L}${L}<CreDtTm>${isoTs()}</CreDtTm>`);
+  lines.push(`${L}${L}${L}<Acct>`);
+  lines.push(`${L}${L}${L}${L}<Id><Othr><Id>${x(acctId)}</Id></Othr></Id>`);
+  lines.push(`${L}${L}${L}${L}<Ccy>${x(ccy25)}</Ccy>`);
+  lines.push(`${L}${L}${L}${L}<Svcr><FinInstnId><BICFI>TEMNOGB0</BICFI></FinInstnId></Svcr>`);
+  lines.push(`${L}${L}${L}</Acct>`);
+  lines.push(`${L}${L}${L}<Ntry>`);
+  lines.push(`${L}${L}${L}${L}<Amt Ccy="${x(a32.ccy)}">${x(a32.amount)}</Amt>`);
+  lines.push(`${L}${L}${L}${L}<CdtDbtInd>CRDT</CdtDbtInd>`);
+  lines.push(`${L}${L}${L}${L}<Sts><Cd>BOOK</Cd></Sts>`);
+  lines.push(`${L}${L}${L}${L}<BookgDt><Dt>${x(a32.date)}</Dt></BookgDt>`);
+  lines.push(`${L}${L}${L}${L}<ValDt><Dt>${x(a32.date)}</Dt></ValDt>`);
+  lines.push(`${L}${L}${L}${L}<NtryDtls><TxDtls>`);
+  lines.push(`${L}${L}${L}${L}${L}<Refs>`);
+  lines.push(`${L}${L}${L}${L}${L}${L}<EndToEndId>${x(f['21'] || ref)}</EndToEndId>`);
+  lines.push(`${L}${L}${L}${L}${L}</Refs>`);
+  if (ord.name) lines.push(`${L}${L}${L}${L}${L}<RltdPties><Dbtr><Pty><Nm>${x(ord.name)}</Nm></Pty></Dbtr></RltdPties>`);
+  if (f['70']) lines.push(`${L}${L}${L}${L}${L}<AddtlTxInf>${x(f['70'])}</AddtlTxInf>`);
+  lines.push(`${L}${L}${L}${L}</TxDtls></NtryDtls>`);
+  lines.push(`${L}${L}${L}</Ntry>`);
+  lines.push(`${L}${L}</Ntfctn>`);
+  lines.push(`${L}</BkToCstmrDbtCdtNtfctn>`);
+  lines.push(`</Document>`);
+  return lines.join('\n');
+}
+
+// ── Generic MT → wrapped ISO (fallback) ──────────────────────────────────────
+function mtGeneric(f, mtCode, isoType, encoding) {
+  const ns = ISO20022_NS[isoType] || `urn:iso:std:iso:20022:tech:xsd:${isoType}`;
+  const L  = '  ';
+  const x  = escapeXml;
+  const lines = [];
+  lines.push(`<?xml version="1.0" encoding="${encoding}"?>`);
+  lines.push(`<!-- ISO 20022 ${isoType} | Converted from SWIFT MT${mtCode} -->`);
+  lines.push(`<Document xmlns="${ns}">`);
+  lines.push(`${L}<MtConversion mtType="MT${x(mtCode)}" targetIso="${x(isoType)}">`);
+  Object.entries(f).forEach(([tag, val]) => {
+    const vals = Array.isArray(val) ? val : [val];
+    vals.forEach(v => {
+      lines.push(`${L}${L}<Field tag="${x(tag)}" name="${x(MT_FIELD_NAMES[tag]||tag)}">${x(v)}</Field>`);
+    });
+  });
+  lines.push(`${L}</MtConversion>`);
+  lines.push(`</Document>`);
+  return lines.join('\n');
+}
+
+// ── Build tree from XML string (for MT output) ────────────────────────────────
+function buildTreeFromXmlString(xmlStr) {
+  try {
+    const parser = new DOMParser();
+    const doc    = parser.parseFromString(xmlStr, 'application/xml');
+    const err    = doc.querySelector('parsererror');
+    if (err) return;
+    const treeRoot  = document.getElementById('treeRoot');
+    const treeEmpty = document.getElementById('treeEmpty');
+    const treeCont  = document.getElementById('treeContent');
+    treeRoot.innerHTML = '';
+    treeEmpty.style.display = 'none';
+    treeCont.style.display  = 'block';
+    document.getElementById('treeInfo').textContent = 'XML tree from MT conversion';
+    const li = domNodeToTree(doc.documentElement, 0);
+    treeRoot.appendChild(li);
+  } catch (_) {}
+}
+
+function domNodeToTree(node, depth) {
+  const li   = document.createElement('li');
+  const hasChildren = node.children.length > 0;
+  const item = document.createElement('div');
+  item.className = `tree-item node-${depth === 0 ? 'root' : depth === 1 ? 'row' : 'field'}${hasChildren ? ' clickable' : ''}`;
+
+  const arrow = document.createElement('span');
+  arrow.className = hasChildren ? 'tree-arrow open' : 'tree-arrow leaf';
+  arrow.textContent = hasChildren ? '▶' : '';
+  item.appendChild(arrow);
+
+  const icon  = document.createElement('span');
+  icon.className = 'tree-icon';
+  icon.textContent = depth === 0 ? '📄' : hasChildren ? '▸' : '◦';
+  item.appendChild(icon);
+
+  const lbl = document.createElement('span');
+  lbl.className = 'tree-label';
+  lbl.textContent = `<${node.localName}>`;
+  item.appendChild(lbl);
+
+  if (!hasChildren && node.textContent.trim()) {
+    const val = document.createElement('span');
+    val.className = 'tree-value';
+    val.textContent = node.textContent.trim();
+    item.appendChild(val);
+  }
+
+  li.appendChild(item);
+
+  if (hasChildren) {
+    const ul = document.createElement('ul');
+    ul.className = 'tree-node tree-children';
+    Array.from(node.children).forEach(child => ul.appendChild(domNodeToTree(child, depth + 1)));
+    li.appendChild(ul);
+    item.addEventListener('click', () => {
+      const open = ul.style.display !== 'none';
+      ul.style.display = open ? 'none' : '';
+      arrow.classList.toggle('open', !open);
+    });
+  }
+  return li;
+}
+
+// ── MT drag/drop file onto textarea ──────────────────────────────────────────
+function onMTDragOver(e) {
+  e.preventDefault();
+  document.getElementById('mtInput').style.outline = '2px dashed #7dd3fc';
+}
+function onMTDragLeave(e) {
+  document.getElementById('mtInput').style.outline = '';
+}
+function onMTDrop(e) {
+  e.preventDefault();
+  document.getElementById('mtInput').style.outline = '';
+  const file = e.dataTransfer.files[0];
+  if (file) readMTFile(file);
+}
+
+function readMTFile(file) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    document.getElementById('mtInput').value = ev.target.result;
+    showFileChip(file.name, file.size);
+    convertMT();
+  };
+  reader.readAsText(file);
+}
+
+// ── MT sample loader ──────────────────────────────────────────────────────────
+function loadMTSample(key) {
+  document.getElementById('mtInput').value = MT_SAMPLES[key] || '';
+  convertMT();
+}
+
+// ── File upload ───────────────────────────────────────────────────────────────
+function handleFileInput(input) {
+  const file = input.files[0];
+  if (!file) return;
+  // auto-detect MT files by extension or content hints
+  if (/\.(fin|mt)$/i.test(file.name)) {
+    setInputTab('mt');
+    readMTFile(file);
+  } else {
+    if (activeInputTab === 'mt') setInputTab('text');
+    readFile(file);
+  }
+  input.value = '';
+}
+
+function readFile(file) {
+  if (!file) return;
+  const allowed = ['text/plain', 'text/csv', 'application/csv'];
+  const extOk   = /\.(csv|txt)$/i.test(file.name);
+  if (!allowed.includes(file.type) && !extOk) {
+    showFileError('Only .csv and .txt files are supported.');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    document.getElementById('csvInput').value = e.target.result;
+    showFileChip(file.name, file.size);
+    // auto-detect delimiter from first line
+    autoDetectDelimiter(e.target.result);
+    convert();
+  };
+  reader.onerror = () => showFileError('Could not read the file.');
+  reader.readAsText(file);
+}
+
+function autoDetectDelimiter(text) {
+  const firstLine = text.split(/\r?\n/)[0] || '';
+  const counts = {
+    ',': (firstLine.match(/,/g) || []).length,
+    ';': (firstLine.match(/;/g) || []).length,
+    '\t': (firstLine.match(/\t/g) || []).length,
+    '|': (firstLine.match(/\|/g) || []).length
+  };
+  const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  if (best && best[1] > 0) {
+    document.getElementById('delimiter').value = best[0];
+  }
+}
+
+function showFileChip(name, size) {
+  const chip = document.getElementById('fileChip');
+  document.getElementById('fileChipName').textContent =
+    `📄 ${name} (${fmtSize(size)})`;
+  chip.classList.add('visible');
+}
+
+function clearFile() {
+  document.getElementById('fileChip').classList.remove('visible');
+  document.getElementById('fileChipName').textContent = '';
+}
+
+function showFileError(msg) {
+  const banner = document.getElementById('errorBanner');
+  banner.textContent = '⚠ ' + msg;
+  banner.classList.add('visible');
+  setTimeout(() => banner.classList.remove('visible'), 4000);
+}
+
+// ── Drag and drop ─────────────────────────────────────────────────────────────
+function onDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'copy';
+  document.getElementById('csvInput').classList.add('drag-over');
+}
+
+function onDragLeave(e) {
+  document.getElementById('csvInput').classList.remove('drag-over');
+}
+
+function onDrop(e) {
+  e.preventDefault();
+  document.getElementById('csvInput').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) readFile(file);
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+convert();
+</script>
+</body>
+</html>

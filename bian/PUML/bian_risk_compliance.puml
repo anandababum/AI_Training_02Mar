@@ -1,0 +1,132 @@
+@startuml BIAN Risk and Compliance
+
+title <b>BIAN Risk and Compliance</b>\n<size:11><color:#546E7A>v12.0 Business Area</color></size>
+
+!theme plain
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam roundcorner 8
+
+skinparam package {
+    BackgroundColor #F0F2F8
+    BorderColor #5C6BC0
+    BorderThickness 2
+    FontColor #283593
+    FontSize 13
+    FontStyle bold
+    stereotypeFontSize 0
+}
+
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #78909C
+    BorderThickness 1.5
+    HeaderBackgroundColor #E8EAF6
+    FontColor #263238
+    FontSize 11
+    AttributeFontSize 10
+    AttributeFontColor #37474F
+}
+
+skinparam arrow {
+    Color #546E7A
+    FontColor #455A64
+    FontSize 10
+    Thickness 1.5
+}
+
+' Row 1 - AML/KYC and Treasury
+together {
+  package "AML and KYC <color:#0000CC>(Temenos: FCM)</color>" as AML {
+    class "Financial Crime <color:#0000CC>(Temenos: FCM)</color>" as AML_SVC {
+      <color:#0000CC>Anti-Money Laundering</color>
+      <color:#0000CC>Know Your Customer</color>
+      <color:#0000CC>Sanctions Screening</color>
+      <color:#0000CC>Transaction Monitoring</color>
+      Fraud Resolution
+      Fraud Evaluation
+      Fraud Diagnosis
+    }
+  }
+
+  package "Treasury Management" as PORTFOLIO {
+    class "Treasury Services" as TREASURY {
+      Stock Lending and Repos
+      Corporate Treasury Analysis
+      Corporate Treasury
+      Bank Portfolio Analysis
+      Bank Portfolio Administration
+      Asset Securitization
+      Asset And Liability Management
+    }
+  }
+}
+
+' Row 2 - Risk Management
+together {
+  package "Risk Management" as RISK {
+    class "Risk Services" as RISK_SVC {
+      Credit Risk
+      Market Risk
+      Operational Risk
+      Liquidity Risk
+      Credit and Margin Management
+      Economic Capital
+      Gap Analysis
+      Counterparty Risk
+    }
+  }
+
+  package "Risk Models" as MODELS {
+    class "Risk Modeling" as RISK_MODELS {
+      Credit Risk Models
+      Market Risk Models
+      Liquidity Risk Models
+      Operational Risk Models
+      Financial Instrument Valuation Models
+      Fraud Model
+      Customer Behavior Models
+      Production Risk Models
+      Business Risk Models
+    }
+  }
+}
+
+' Row 3 - Compliance
+together {
+  package "Regulations and Compliance" as REGULATORY {
+    class "Regulatory Services" as REG {
+      Regulatory Reporting
+      Regulatory Compliance
+      Guideline Compliance
+      Compliance Reporting
+      Financial Statement Assessment
+    }
+  }
+
+  package "Business Analysis" as ANALYSIS {
+    class "Analytics Services" as ANALYTICS {
+      Market Analysis
+      Market Research
+      Contribution Analysis
+      Competitor Analysis
+      Channel Portfolio
+      Branch Portfolio
+      Segment Direction
+      Customer Portfolio
+      Product Portfolio
+    }
+  }
+}
+
+' Layout positioning
+AML -[hidden]right- PORTFOLIO
+RISK -[hidden]right- MODELS
+REGULATORY -[hidden]right- ANALYSIS
+AML -[hidden]down- RISK
+RISK -[hidden]down- REGULATORY
+PORTFOLIO -[hidden]down- MODELS
+MODELS -[hidden]down- ANALYSIS
+
+@enduml

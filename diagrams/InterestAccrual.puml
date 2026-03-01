@@ -1,0 +1,105 @@
+@startuml InterestAccrual
+!theme plain
+
+title <b>Interest Accrual & Capitalization</b>\n<size:11><color:#546E7A>End-of-Day Batch Processing — Deposits Service</color></size>
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 8
+skinparam maxmessagesize 280
+skinparam responseMessageBelowArrow true
+
+skinparam sequence {
+    ArrowColor #4A6FA5
+    LifeLineBorderColor #B0BEC5
+    LifeLineBackgroundColor #F5F7FA
+    ParticipantBorderThickness 1.5
+    GroupBorderColor #5C6BC0
+    GroupBackgroundColor #E8EAF6
+    DividerBorderColor #546E7A
+    DividerBackgroundColor #ECEFF1
+    DividerFontColor #37474F
+    DividerFontStyle bold
+}
+
+skinparam participant {
+    FontColor #263238
+    FontSize 12
+    padding 10
+}
+
+skinparam note {
+    BackgroundColor #FFF8E1
+    BorderColor #FFB300
+    FontColor #37474F
+    FontSize 11
+}
+
+actor "Scheduler\n(Batch)" as Scheduler #E3F2FD
+participant "Deposits\nService" as Deposits #E1BEE7
+queue "Inbox\nTopic" as InboxTopic #F8BBD0
+database "Event\nStore" as EventStore #FFCDD2
+queue "Event\nTopic" as EventTopic #F8BBD0
+database "Holdings\n(Query)" as Holdings #B3E5FC
+
+== Phase 1: Daily Accrual (EOD) ==
+
+Scheduler -> Deposits : Trigger Daily Accruals
+activate Deposits #E1BEE7
+
+Deposits -[#78909C]> Deposits : Calculate: Principal * (Rate / Days)
+Deposits -[#78909C]> Deposits : Update Accrued Interest Balance
+
+Deposits -[#E91E63]> InboxTopic : Publish "InterestAccrued"
+Deposits --[#43A047]> Scheduler : Accrual Batch Successful
+deactivate Deposits
+
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish "InterestAccrued"
+deactivate EventStore
+
+note over EventTopic
+  Parallel consumption:
+  • Ledger → Update Accrual GL\n  (Expense / Liability)
+  • Holdings → Update Interest View
+end note
+
+EventTopic -[#E91E63]> Holdings : Update Interest View
+activate Holdings #B3E5FC
+Holdings -[#78909C]> Holdings : Update Accrued Interest
+deactivate Holdings
+
+== Phase 2: Capitalization / Payout ==
+
+Scheduler -> Deposits : Trigger Interest Capitalization
+activate Deposits #E1BEE7
+
+Deposits -[#78909C]> Deposits : Debit Accrued Interest Liability
+Deposits -[#78909C]> Deposits : Credit Customer Account
+Deposits -[#78909C]> Deposits : Update Principal Balance
+
+Deposits -[#E91E63]> InboxTopic : Publish "InterestCapitalized"
+Deposits --[#43A047]> Scheduler : Capitalization Complete
+deactivate Deposits
+
+InboxTopic -[#E91E63]> EventStore : Consume & Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish "InterestCapitalized"
+deactivate EventStore
+
+EventTopic -[#E91E63]> Holdings : Update Available Balance
+activate Holdings #B3E5FC
+Holdings -[#78909C]> Holdings : Update Balance & Transactions
+deactivate Holdings
+
+note over Scheduler,Holdings
+  **Key Points:**
+  1. Two-phase batch: Daily accrual (EOD) followed by periodic capitalization
+  2. Accrual updates the interest liability without changing available balance
+  3. Capitalization moves accrued interest into the principal (available balance)
+  4. Events propagate GL postings and customer notifications (interest credit alert)
+end note
+
+@enduml

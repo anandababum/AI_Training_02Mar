@@ -1,0 +1,188 @@
+@startuml BIAN Business Support
+
+title <b>BIAN Business Support</b>\n<size:11><color:#546E7A>v12.0 Business Area</color></size>
+
+!theme plain
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam roundcorner 8
+
+skinparam package {
+    BackgroundColor #F0F2F8
+    BorderColor #5C6BC0
+    BorderThickness 2
+    FontColor #283593
+    FontSize 13
+    FontStyle bold
+    stereotypeFontSize 0
+}
+
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #78909C
+    BorderThickness 1.5
+    HeaderBackgroundColor #E8EAF6
+    FontColor #263238
+    FontSize 11
+    AttributeFontSize 10
+    AttributeFontColor #37474F
+}
+
+skinparam arrow {
+    Color #546E7A
+    FontColor #455A64
+    FontSize 10
+    Thickness 1.5
+}
+
+' Row 1
+together {
+  package "IT Management" as IT {
+    class "IT Services" as IT_SVC {
+      Systems Operations
+      Systems Assurance
+      Systems Administration
+      System Development
+      System Deployment
+      Production Release
+      Platform Operations
+      IT Systems Direction
+      IT Standards And Guidelines
+      Internal Network Operation
+      Development Environment
+      Systems Help Desk
+      Operational Gateway
+    }
+  }
+
+  package "Non-IT Enterprise Services" as ENTERPRISE {
+    class "Enterprise Services" as ENT_SVC {
+      Security Assurance
+      Security Advisory
+      Procurement
+      Legal Compliance
+      Internal Audit
+      Fixed Asset Register
+      Company Billing and Payments
+      Approved Supplier Directory
+      Legal Advisory
+    }
+  }
+
+  package "Buildings Equipment and Facilities" as FACILITIES {
+    class "Facilities Management" as FACIL {
+      Utilities Administration
+      Site Operations
+      Site Administration
+      Property Portfolio
+      Equipment Maintenance
+      Equipment Administration
+      Building Maintenance
+    }
+  }
+}
+
+' Row 2
+together {
+  package "Business Command and Control" as COMMAND {
+    class "Business Management" as BIZ_MGMT {
+      Business Unit Management
+      Business Unit Financial Analysis
+      Business Unit Direction
+      Business Unit Accounting
+      Business Unit Financial Operations
+      Organization Direction
+    }
+  }
+
+  package "Finance" as FINANCE {
+    class "Financial Services" as FIN_SVC {
+      Financial Statements
+      Financial Control
+      Financial Compliance
+      Enterprise Tax Administration
+      <color:#7B1FA2><i>Financial Accounting (Temenos: Unified Ledger - Planned)</i></color>
+    }
+  }
+
+  package "Human Resource Management" as HR {
+    class "HR Services" as HR_SVC {
+      Workforce Training
+      Travel and Expenses
+      Recruitment
+      Human Resources Direction
+      Employee and Contractor Contract
+      Employee Payroll And Incentives
+      Employee Evaluation
+      Employee Data Management
+      Employee Certification
+      Employee Benefits
+      Employee Assignment
+      Employee Access
+    }
+  }
+}
+
+' Row 3
+together {
+  package "Knowledge and Intellectual Property" as KNOWLEDGE {
+    class "Knowledge Services" as KNOWLEDGE_SVC {
+      Management Manual
+      Knowledge Exchange
+      Intellectual Property Portfolio
+    }
+  }
+
+  package "Corporate Relations" as CORPORATE_REL {
+    class "Corporate Services" as CORP_REL {
+      Regulatory And Legal Authority
+      Investor Relations
+      Corporate Relationship
+      Corporate Communications
+      Corporate Alliance and Stake Holder
+    }
+  }
+
+  package "Business Direction" as DIRECTION {
+    class "Strategic Direction" as STRATEGY {
+      Corporate Strategy
+      Corporate Policies
+      Continuity Planning
+      Enterprise Architecture
+      Products and Services Direction
+    }
+  }
+}
+
+' Row 4 - Single package
+package "Document Management and Archive" as DOCS {
+  class "Document Services" as DOC_SVC {
+    Document Directory
+    Correspondence
+    Archive Services
+    Document Services
+    Workflow Management
+  }
+}
+
+' Layout positioning for square arrangement
+IT -[hidden]right- ENTERPRISE
+ENTERPRISE -[hidden]right- FACILITIES
+COMMAND -[hidden]right- FINANCE
+FINANCE -[hidden]right- HR
+KNOWLEDGE -[hidden]right- CORPORATE_REL
+CORPORATE_REL -[hidden]right- DIRECTION
+
+' Vertical connections
+IT -[hidden]down- COMMAND
+ENTERPRISE -[hidden]down- FINANCE
+FACILITIES -[hidden]down- HR
+COMMAND -[hidden]down- KNOWLEDGE
+FINANCE -[hidden]down- CORPORATE_REL
+HR -[hidden]down- DIRECTION
+KNOWLEDGE -[hidden]down- DOCS
+CORPORATE_REL -[hidden]down- DOCS
+DIRECTION -[hidden]down- DOCS
+
+@enduml

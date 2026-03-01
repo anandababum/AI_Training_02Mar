@@ -1,0 +1,387 @@
+/* =========================================================
+   Basic reset & layout
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 3rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+               sans-serif;
+  line-height: 1.6;
+  color: #111827;           /* slate-900-ish */
+  background-color: #f9fafb; /* gray-50-ish */
+}
+
+/* Slightly tighter padding on small screens */
+@media (max-width: 768px) {
+  body {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* Pandoc title block (when present) */
+.title-block,
+body > header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+h1.title {
+  margin: 0 0 0.25rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+p.author,
+p.date {
+  margin: 0.1rem 0;
+  color: #6b7280; /* gray-500 */
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   Headings & text
+   ========================================================= */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  line-height: 1.25;
+  color: #111827;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+h1 {
+  font-size: 1.9rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.25rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+h4 {
+  font-size: 1.05rem;
+}
+
+h5,
+h6 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+p,
+ul,
+ol,
+dl,
+figure,
+pre,
+table,
+blockquote {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* Links */
+a {
+  color: #2563eb; /* blue-600 */
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: #1d4ed8; /* blue-700 */
+}
+
+/* Lists */
+ul,
+ol {
+  padding-left: 1.5rem;
+}
+
+ul ul,
+ul ol,
+ol ul,
+ol ol {
+  margin-bottom: 0.5rem;
+}
+
+li {
+  margin-bottom: 0.15rem;
+}
+
+/* Horizontal rule */
+hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 2rem 0;
+}
+
+/* Blockquotes */
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #d1d5db;
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+/* Definition lists (often used in API docs) */
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Inline code */
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+  font-size: 0.9em;
+  background-color: #e5e7eb; /* gray-200 */
+  padding: 0.1em 0.25em;
+  border-radius: 0.25rem;
+}
+
+/* Don’t overly style code inside pre (handled below) */
+pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* Keyboard-style input */
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+  font-size: 0.9em;
+  padding: 0.15em 0.4em;
+  border-radius: 0.25rem;
+  border: 1px solid #d1d5db;
+  background-color: #f9fafb;
+  box-shadow: 0 1px 0 #e5e7eb;
+}
+
+/* =========================================================
+   Code blocks & syntax highlighting
+   (Pandoc typically wraps in <pre><code> or <div class="sourceCode">)
+   ========================================================= */
+pre,
+pre.sourceCode {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  background-color: #0b1120; /* slate-950-ish (dark block) */
+  color: #e5e7eb;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+/* Ensure full-width usage for code blocks */
+pre,
+pre.sourceCode,
+div.sourceCode {
+  max-width: 100%;
+}
+
+/* Optional: subtle inner border */
+pre::before,
+pre.sourceCode::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid #1f2937; /* gray-800-ish */
+  pointer-events: none;
+}
+
+/* Make sure inline spans inside code are block-friendly */
+pre code,
+pre.sourceCode code {
+  display: block;
+  white-space: pre;
+}
+
+/* Pandoc syntax highlighting token classes */
+.sourceCode span.kw { color: #93c5fd; } /* Keyword (light blue) */
+.sourceCode span.dt { color: #fbbf24; } /* DataType (amber) */
+.sourceCode span.dv { color: #f97316; } /* DecVal / number (orange) */
+.sourceCode span.bn { color: #f97316; }
+.sourceCode span.fl { color: #f97316; }
+.sourceCode span.ch { color: #facc15; } /* Char */
+.sourceCode span.st { color: #4ade80; } /* String (green) */
+.sourceCode span.co { color: #9ca3af; font-style: italic; } /* Comment */
+.sourceCode span.ot { color: #a5b4fc; } /* Other */
+.sourceCode span.al { color: #f87171; font-weight: 600; } /* Alert */
+.sourceCode span.fu { color: #34d399; } /* Function */
+.sourceCode span.er { color: #fecaca; text-decoration: underline; }
+
+/* Line numbers (if requested via pandoc) */
+pre.numberSource {
+  padding-left: 3.25rem; /* room for numbers */
+}
+
+pre.numberSource code > span {
+  position: relative;
+  left: 0;
+}
+
+pre.numberSource code > span > a:first-child::before {
+  content: attr(data-line-number);
+  position: absolute;
+  left: -2.75rem;
+  width: 2.5rem;
+  text-align: right;
+  color: #6b7280;
+  padding-right: 0.5rem;
+  text-decoration: none;
+}
+
+/* =========================================================
+   Tables (for parameter lists, response fields, etc.)
+   ========================================================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+thead {
+  background-color: #e5e7eb;
+}
+
+th,
+td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d1d5db;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Zebra striping for body rows */
+tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+/* Allow long content (e.g., JSON) inside table cells to wrap nicely */
+td code,
+td pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* =========================================================
+   Table of contents (Pandoc #TOC)
+   ========================================================= */
+#TOC {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+  background-color: #f3f4f6;
+}
+
+#TOC > ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+#TOC li {
+  margin: 0.25rem 0;
+}
+
+/* =========================================================
+   Footnotes
+   ========================================================= */
+.footnotes {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.9rem;
+}
+
+.footnotes ol {
+  padding-left: 1.25rem;
+}
+
+.footnotes li {
+  margin-bottom: 0.5rem;
+}
+
+.footnote-ref {
+  font-size: 0.8em;
+}
+
+/* Backreference link */
+.footnotes a[href^="#fnref"] {
+  text-decoration: none;
+  margin-left: 0.25rem;
+  color: #9ca3af;
+}
+
+/* =========================================================
+   Misc helpers
+   ========================================================= */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make sure the whole document can use full width */
+html,
+body {
+  width: 100%;
+}
+
+/* Optional: small “pill” styling for API verbs if you
+   wrap them in <span class="http-verb">GET</span>, etc. */
+.http-verb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+/* Optional verb-specific colors */
+.http-verb.GET    { background-color: #dcfce7; color: #166534; }
+.http-verb.POST   { background-color: #dbeafe; color: #1d4ed8; }
+.http-verb.PUT    { background-color: #fef9c3; color: #854d0e; }
+.http-verb.PATCH  { background-color: #fef3c7; color: #92400e; }
+.http-verb.DELETE { background-color: #fee2e2; color: #b91c1c; }

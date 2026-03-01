@@ -1,0 +1,3398 @@
+================================================================================
+MODULAR BANKING DEMO FLOW - COMPLETE API COVERAGE
+Environment: modivju (northeurope Azure) - 202601-release
+SYSTEM_DATE (T24 business): 2025-03-14
+Date used for all APIs: 2025-03-14
+================================================================================
+
+Execution Started: 2026-02-27T11:21:39.506205
+Company ID: GB0010001
+================================================================================
+
+================================================================================
+STARTING MODULAR BANKING DEMO FLOW - COMPLETE API COVERAGE
+SYSTEM_DATE: 2025-03-14 (used for all APIs)
+================================================================================
+
+
+********************************************************************************
+* STEP 1: PARTY SERVICE - Create Party
+********************************************************************************
+
+######################################################################
+# PARTY SERVICE: Create New Party/Customer
+######################################################################
+
+============================================================
+API CALL: Create Party/Customer
+============================================================
+URL: http://modivju0551.northeurope.cloudapp.azure.com/ms-party-api/api/v5.0.0/party/parties
+Method: POST
+Payload:
+{
+  "dateOfBirth": "1985-06-15",
+  "cityOfBirth": "New York",
+  "countryOfBirth": "US",
+  "gender": "Male",
+  "maritalStatus": "Married",
+  "defaultLanguage": "English",
+  "noOfDependents": 2,
+  "partyType": "Individual",
+  "partyStatus": "Prospect",
+  "title": "Mr",
+  "firstName": "Demo80410E",
+  "middleName": "Test",
+  "lastName": "RodriguezD90F11",
+  "nickName": "Demo",
+  "nationalities": [
+    {
+      "country": "US"
+    }
+  ],
+  "citizenships": [
+    {
+      "countryOfCitizenship": "US",
+      "endDate": "2030-12-31"
+    }
+  ],
+  "residences": [
+    {
+      "type": "Residence",
+      "country": "US",
+      "status": "Owner",
+      "statutoryRequirementMet": true
+    }
+  ],
+  "partyIdentifiers": [
+    {
+      "type": "Passport",
+      "status": "New",
+      "issuingAuthority": "US State Department",
+      "identifierNumber": "PD9B6689C",
+      "issuedDate": "2020-01-15",
+      "expiryDate": "2030-01-15",
+      "issuingCountry": "US",
+      "primary": true
+    }
+  ],
+  "addresses": [
+    {
+      "communicationNature": "Physical",
+      "communicationType": "MailingAddress",
+      "addressType": "Home",
+      "primary": "true",
+      "countryCode": "US",
+      "addressFreeFormat": [
+        {
+          "addressLine": "123 Main Street, New York, NY 10001"
+        }
+      ],
+      "town": "New York",
+      "countrySubdivision": "New York",
+      "postalOrZipCode": "10001"
+    }
+  ]
+}
+
+Response Status: 200
+Response Body:
+{
+  "id": "2605821099",
+  "status": "Success",
+  "message": "Party created successfully"
+}
+
+*** SUCCESS ***
+
+>>> Party created with ID: 2605821099
+
+######################################################################
+# PARTY SERVICE: Get Party Details (2605821099)
+######################################################################
+
+============================================================
+API CALL: Get Party Details (2605821099)
+============================================================
+URL: http://modivju0551.northeurope.cloudapp.azure.com/ms-party-api/api/v5.0.0/party/parties/2605821099
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "partyId": "2605821099",
+  "dateOfBirth": "1985-06-15",
+  "cityOfBirth": "New York",
+  "countryOfBirth": "US",
+  "gender": "Male",
+  "maritalStatus": "Married",
+  "defaultLanguage": "English",
+  "noOfDependents": 2,
+  "partyType": "Individual",
+  "partyStatus": "Prospect",
+  "title": "Mr",
+  "firstName": "Demo80410E",
+  "firstNamesLanguage": [],
+  "middleName": "Test",
+  "middleNamesLanguage": [],
+  "lastName": "RodriguezD90F11",
+  "lastNamesLanguage": [],
+  "nickName": "Demo",
+  "nickNamesLanguage": [],
+  "aliasLanguage": [],
+  "entityNamesLanguage": [],
+  "nameStartDate": "2026-02-27",
+  "creationDateTime": "2026-02-27 05:51:39",
+  "nationalities": [
+    {
+      "partyId": "2605821099",
+      "country": "US"
+    }
+  ],
+  "partyLanguages": [],
+  "citizenships": [
+    {
+      "partyId": "2605821099",
+      "countryOfCitizenship": "US",
+      "endDate": "2030-12-31"
+    }
+  ],
+  "partyNames": [],
+  "partyIdentifiers": [
+    {
+      "partyId": "2605821099",
+      "type": "Passport",
+      "status": "New",
+      "issuingAuthority": "US State Department",
+      "identifierNumber": "PD9B6689C",
+      "issuedDate": "2020-01-15",
+      "expiryDate": "2030-01-15",
+      "issuingCountry": "US",
+      "primary": true,
+      "extensionData": {}
+    }
+  ],
+  "alternateIdentities": [],
+  "personPositions": [],
+  "partyLifeCycles": [],
+  "otherRiskIndicators": [],
+  "residences": [
+    {
+      "partyId": "2605821099",
+      "type": "Residence",
+      "country": "US",
+      "status": "Owner",
+      "statutoryRequirementMet": true,
+      "extensionData": {}
+    }
+  ],
+  "vulnerabilities": [],
+  "otherNames": [],
+  "addresses": [
+    {
+      "partyId": "2605821099",
+      "addressesReference": "AD26058JXRHN",
+      "communicationNature": "Physical",
+      "communicationType": "MailingAddress",
+      "addressType": "Home",
+      "primary": true,
+      "countryCode": "US",
+      "addressFreeFormat": [
+        {
+          "addressLine": "123 Main Street, New York, NY 10001",
+          "addressLinesLanguage": []
+        }
+      ],
+      "floorsLanguage": [],
+      "buildingNamesLanguage": [],
+      "streetNamesLanguage": [],
+      "town": "New York",
+      "townsLanguage": [],
+      "countrySubdivision": "New York",
+      "countrySubdivisionsLanguage": [],
+      "postalOrZipCode": "10001",
+      "districtsLanguage": [],
+      "departmentsLanguage": [],
+      "subDepartmentsLanguage": [],
+      "landmarksLanguage": [],
+      "externalReference": [],
+      "extensionData": {}
+    }
+  ],
+  "contactReferences": [],
+  "classifications": [],
+  "employments": [],
+  "observations": [],
+  "occupations": [],
+  "partyLegalStatus": [],
+  "partyAssessments": [],
+  "taxDetails": [],
+  "roles": [],
+  "extensionData": {}
+}
+
+*** SUCCESS ***
+
+
+********************************************************************************
+* STEP 2: DEPOSITS SERVICE - Create Current Account
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Create Current Account for Party 2605821099
+######################################################################
+
+============================================================
+API CALL: Create Current Account
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/accounts/currentAccounts
+Method: POST
+Payload:
+{
+  "parties": [
+    {
+      "partyId": "2605821099",
+      "partyRole": "OWNER"
+    }
+  ],
+  "accountName": "Demo80410E Rodriguez's Current Account",
+  "openingDate": "2025-03-14",
+  "productId": "CurrentAccount",
+  "currency": "USD",
+  "quotationReference": "QUOT1772171504345"
+}
+
+Response Status: 200
+Response Body:
+{
+  "accountReference": "1013717512"
+}
+
+*** SUCCESS ***
+
+>>> Current Account created: 1013717512
+
+
+********************************************************************************
+* STEP 3: DEPOSITS SERVICE - Create Savings Account
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Create Savings Account for Party 2605821099
+######################################################################
+
+============================================================
+API CALL: Create Savings Account
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/accounts/savingsAccounts
+Method: POST
+Payload:
+{
+  "parties": [
+    {
+      "partyId": "2605821099",
+      "partyRole": "OWNER"
+    }
+  ],
+  "accountName": "Demo80410E Rodriguez's Savings Account",
+  "openingDate": "2025-03-14",
+  "productId": "SavingsAccount",
+  "currency": "USD",
+  "quotationReference": "QUOT1772171511355"
+}
+
+Response Status: 200
+Response Body:
+{
+  "accountReference": "1013717528"
+}
+
+*** SUCCESS ***
+
+>>> Savings Account created: 1013717528
+
+
+********************************************************************************
+* STEP 4: DEPOSITS SERVICE - Fund Account (Credit)
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Credit Account 1013717512 with $50000
+######################################################################
+
+============================================================
+API CALL: Credit Account $50000
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/order/payments/creditAccount
+Method: POST
+Payload:
+{
+  "paymentTransactionReference": "CREDIT00D5E0",
+  "paymentValueDate": "2025-03-14",
+  "creditAccount": "1013717512",
+  "creditCurrency": "USD",
+  "paymentAmount": 50000,
+  "paymentDescription": "Initial Deposit"
+}
+
+Response Status: 201
+Response Body:
+{
+  "transactionReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026246592111600-1"
+}
+
+*** SUCCESS ***
+
+>>> Account 1013717512 credited with $50000
+
+
+********************************************************************************
+* STEP 5: DEPOSITS SERVICE - Funding API
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Fund Account 1013717512 with $15000
+######################################################################
+
+============================================================
+API CALL: Fund Account $15000
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/order/payments/funding
+Method: POST
+Payload:
+{
+  "accountId": "1013717512",
+  "paymentTransactionReference": "FUND95B63D",
+  "effectiveDate": "2025-03-14",
+  "fundingAmount": "15000",
+  "currency": "USD",
+  "narrative": "Account funding"
+}
+
+Response Status: 201
+Response Body:
+{
+  "transactionReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026362892111900-1"
+}
+
+*** SUCCESS ***
+
+>>> Account 1013717512 funded with $15000
+
+
+********************************************************************************
+* STEP 6: DEPOSITS SERVICE - Get Account Details
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Get Account Details (1013717512)
+######################################################################
+
+============================================================
+API CALL: Get Account Details (1013717512)
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/accounts/1013717512
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "accountId": "1013717512",
+  "currency": "USD",
+  "companyCode": "GB0010001",
+  "accountStatus": "AUTH",
+  "product": "CurrentAccount",
+  "startDate": "2025-03-14",
+  "parties": [
+    {
+      "partyId": "2605821099",
+      "roleId": "OWNER"
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+
+********************************************************************************
+* STEP 7: HOLDINGS SERVICE - Get Account Details
+********************************************************************************
+
+######################################################################
+# HOLDINGS SERVICE: Get Account Details (1013717512)
+######################################################################
+
+============================================================
+API CALL: Get Account Details - Holdings (1013717512)
+============================================================
+URL: http://modivju0551.northeurope.cloudapp.azure.com/ms-holdings-api/api/v1.0.0/holdings/accounts/GB0010001-1013717512/accountDetails?alternatekey=accountId&alternatename=ACCOUNT
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "baseDetails": {
+    "accountHoldingsId": "ARR26058V5197R3FPA",
+    "accountId": "GB0010001-AA250733GZW5",
+    "contractReference": "AA250733GZW5",
+    "systemReference": "deposits",
+    "companyReference": "GB0010001",
+    "linkedReference": "GB0010001-1013717512",
+    "externalFlag": false,
+    "currency": "USD",
+    "reversalIndicator": false,
+    "arrangementStatus": "AUTH",
+    "country": "GB0010001",
+    "legalEntityId": "GB0010001",
+    "accountCategory": "1001"
+  },
+  "accountDates": {
+    "creationDate": "2025-03-14",
+    "startDate": "2025-03-14"
+  },
+  "productDetails": {
+    "productLine": "ACCOUNTS",
+    "productGroup": "XPG.CurrentAccounts",
+    "product": "CurrentAccount",
+    "productDescription": "CurrentAccount",
+    "externalProduct": false
+  },
+  "services": [],
+  "roles": [
+    {
+      "partyId": "2605821099",
+      "partyRole": {
+        "roleId": "OWNER"
+      }
+    }
+  ],
+  "postingRestricts": [],
+  "accountArrangement": {
+    "extensionData": {}
+  },
+  "alternateReferences": [
+    {
+      "alternateType": "T24.IBAN",
+      "alternateId": "GB0010001-GB88DEMO6016131013717512"
+    },
+    {
+      "alternateType": "ACCOUNT",
+      "alternateId": "GB0010001-1013717512"
+    }
+  ],
+  "extensionData": {
+    "ShortTitle": "Demo80410E Rodriguez's Current Account"
+  }
+}
+
+*** SUCCESS ***
+
+
+********************************************************************************
+* STEP 8: DEPOSITS SERVICE - Get Account Balances
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Get Account Balances (1013717512)
+######################################################################
+
+============================================================
+API CALL: Get Account Balances (1013717512)
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/accounts/1013717512/balances
+Method: GET
+
+Response Status: 200
+Response Body:
+{}
+
+*** SUCCESS ***
+
+
+********************************************************************************
+* STEP 9: DEPOSITS SERVICE - Get Account Statement
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Get Account Statement (1013717512)
+######################################################################
+
+============================================================
+API CALL: Get Account Statement (1013717512)
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/accounts/1013717512/statement
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "transactions": [
+    {
+      "bookingDate": "2025-03-14",
+      "valueDate": "2025-03-14",
+      "transactionAmount": 15000,
+      "reference": "FUND95B63D",
+      "narrative": "Account funding"
+    },
+    {
+      "bookingDate": "2025-03-14",
+      "valueDate": "2025-03-14",
+      "transactionAmount": 50000,
+      "reference": "CREDIT00D5E0",
+      "narrative": "Initial Deposit"
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+
+********************************************************************************
+* STEP 10: DEPOSITS SERVICE - Create Second Current Account
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Create Current Account for Party 2605821099
+######################################################################
+
+============================================================
+API CALL: Create Current Account
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/accounts/currentAccounts
+Method: POST
+Payload:
+{
+  "parties": [
+    {
+      "partyId": "2605821099",
+      "partyRole": "OWNER"
+    }
+  ],
+  "accountName": "Demo80410E Rodriguez's Second Account",
+  "openingDate": "2025-03-14",
+  "productId": "CurrentAccount",
+  "currency": "USD",
+  "quotationReference": "QUOT1772171527538"
+}
+
+Response Status: 200
+Response Body:
+{
+  "accountReference": "1013717539"
+}
+
+*** SUCCESS ***
+
+>>> Current Account created: 1013717539
+
+
+********************************************************************************
+* STEP 11: DEPOSITS SERVICE - Payment Operations
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Credit Account 1013717512 with $5000
+######################################################################
+
+============================================================
+API CALL: Credit Account $5000
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/order/payments/creditAccount
+Method: POST
+Payload:
+{
+  "paymentTransactionReference": "CREDIT5E836A",
+  "paymentValueDate": "2025-03-14",
+  "creditAccount": "1013717512",
+  "creditCurrency": "USD",
+  "paymentAmount": 5000,
+  "paymentDescription": "Salary Deposit"
+}
+
+Response Status: 201
+Response Body:
+{
+  "transactionReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026973552113200-1"
+}
+
+*** SUCCESS ***
+
+>>> Account 1013717512 credited with $5000
+
+######################################################################
+# DEPOSITS SERVICE: Debit Account 1013717512 with $500
+######################################################################
+
+============================================================
+API CALL: Debit Account $500
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/order/payments/debitAccount
+Method: POST
+Payload:
+{
+  "paymentTransactionReference": "DEBIT977ED1",
+  "paymentValueDate": "2025-03-14",
+  "debitAccount": "1013717512",
+  "debitCurrency": "USD",
+  "paymentAmount": 500,
+  "paymentDescription": "ATM Withdrawal"
+}
+
+Response Status: 201
+Response Body:
+{
+  "transactionReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026853392113400-1"
+}
+
+*** SUCCESS ***
+
+>>> Account 1013717512 debited with $500
+
+######################################################################
+# DEPOSITS SERVICE: Credit Account 1013717512 with $1000
+######################################################################
+
+============================================================
+API CALL: Credit Account $1000
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/order/payments/creditAccount
+Method: POST
+Payload:
+{
+  "paymentTransactionReference": "CREDIT8BCE08",
+  "paymentValueDate": "2025-03-14",
+  "creditAccount": "1013717512",
+  "creditCurrency": "USD",
+  "paymentAmount": 1000,
+  "paymentDescription": "Bonus Payment"
+}
+
+Response Status: 201
+Response Body:
+{
+  "transactionReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026202892113600-1"
+}
+
+*** SUCCESS ***
+
+>>> Account 1013717512 credited with $1000
+
+
+********************************************************************************
+* STEP 12: DEPOSITS SERVICE - Internal Transfer
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Internal Transfer $2000 from 1013717512 to 1013717539
+######################################################################
+
+============================================================
+API CALL: Internal Transfer $2000
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/order/payments/internalTransfer
+Method: POST
+Payload:
+{
+  "paymentTransactionReference": "TXND4B343",
+  "paymentValueDate": "2025-03-14",
+  "debitAccount": "1013717512",
+  "creditAccount": "1013717539",
+  "debitCurrency": "USD",
+  "paymentAmount": 2000,
+  "paymentDescription": "Savings Transfer"
+}
+
+Response Status: 201
+Response Body:
+{
+  "transactionReference": [
+    "BOOK.ENTRIES.API.1.6.0-02-27-2026791602113900-1",
+    "BOOK.ENTRIES.API.1.6.0-02-27-2026791602113901-2"
+  ]
+}
+
+*** SUCCESS ***
+
+>>> Transferred $2000 from 1013717512 to 1013717539
+
+
+********************************************************************************
+* STEP 13: DEPOSITS SERVICE - Reserve Funds
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Reserve $500 in Account 1013717512
+######################################################################
+
+============================================================
+API CALL: Reserve Funds $500
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/order/payments/reserveFunds
+Method: POST
+Payload:
+{
+  "paymentValueDate": "2025-03-14",
+  "debitAccount": "1013717512",
+  "debitCurrency": "USD",
+  "paymentAmount": 500,
+  "paymentDescription": "Reserved for pending transaction",
+  "narrative": "Fund reservation for demo",
+  "paymentReservationReference": "RESA448CE"
+}
+
+Response Status: 201
+Response Body:
+{
+  "paymentReservationReference": "RESA448CE*CSM"
+}
+
+*** SUCCESS ***
+
+>>> Reserved $500 in account 1013717512
+
+
+********************************************************************************
+* STEP 14: DEPOSITS SERVICE - Fund Block Operations
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Create Fund Block $5000 on Account 1013717512
+######################################################################
+
+============================================================
+API CALL: Create Fund Block $5000
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/fundBlocks
+Method: POST
+Payload:
+{
+  "accountId": "1013717512",
+  "blockedAmount": 5000,
+  "blockRemarks": "Blocked for security",
+  "startDate": "2025-03-14",
+  "endDate": "2025-04-14",
+  "blockingReference": "BLOCKBF086C"
+}
+
+Response Status: 200
+Response Body:
+{
+  "blockedReference": "ACLK2507374100",
+  "accountId": "1013717512"
+}
+
+*** SUCCESS ***
+
+>>> Fund block created: BLOCKBF086C
+
+######################################################################
+# DEPOSITS SERVICE: Get Blocked Funds for Account 1013717512
+######################################################################
+
+============================================================
+API CALL: Get Blocked Funds
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/accounts/1013717512/blockedFunds
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "account": "1013717512",
+  "currency": "USD",
+  "productCode": "AC",
+  "companyCode": "GB0010001"
+}
+
+*** SUCCESS ***
+
+######################################################################
+# DEPOSITS SERVICE: Update Fund Block BLOCKBF086C to $7500
+######################################################################
+
+============================================================
+API CALL: Update Fund Block to $7500
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/fundBlocks/BLOCKBF086C
+Method: PUT
+Payload:
+{
+  "accountId": "1013717512",
+  "blockedAmount": 7500,
+  "endDate": "2025-05-14",
+  "blockRemarks": "Increased block amount"
+}
+
+Response Status: 200
+Response Body:
+{
+  "blockedReference": "ACLK2507374100",
+  "accountId": "1013717512"
+}
+
+*** SUCCESS ***
+
+>>> Fund block BLOCKBF086C updated to $7500
+
+######################################################################
+# DEPOSITS SERVICE: Get Blocked Funds for Account 1013717512
+######################################################################
+
+============================================================
+API CALL: Get Blocked Funds
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/accounts/1013717512/blockedFunds
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "account": "1013717512",
+  "currency": "USD",
+  "productCode": "AC",
+  "companyCode": "GB0010001"
+}
+
+*** SUCCESS ***
+
+
+********************************************************************************
+* STEP 15: DEPOSITS SERVICE - Overdraft Operations
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Create Overdraft Limit $8000 for Account 1013717512
+######################################################################
+
+============================================================
+API CALL: Create Overdraft Limit $8000
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/accounts/overdraftLimits
+Method: POST
+Payload:
+{
+  "accountId": "1013717512",
+  "overdraftLimitAmount": 8000,
+  "overdraftAvailable": true,
+  "effectiveDate": "2025-03-14",
+  "narrative": "Overdraft limit setup"
+}
+
+Response Status: 200
+Response Body:
+{
+  "activityReference": "AAACT250735CTQHD3W"
+}
+
+*** SUCCESS ***
+
+>>> Overdraft limit $8000 created for account 1013717512
+
+######################################################################
+# DEPOSITS SERVICE: Change Overdraft Limit to $12000
+######################################################################
+
+============================================================
+API CALL: Change Overdraft Limit to $12000
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/accounts/1013717512/overdraftLimits
+Method: PUT
+Payload:
+{
+  "accountId": "1013717512",
+  "overdraftLimitAmount": 12000,
+  "overdraftAvailable": true,
+  "effectiveDate": "2025-03-14",
+  "narrative": "Overdraft limit updated"
+}
+
+Response Status: 200
+Response Body:
+{
+  "activityReference": "AAACT250735CTQHDR7"
+}
+
+*** SUCCESS ***
+
+>>> Overdraft limit changed to $12000
+
+######################################################################
+# DEPOSITS SERVICE: Delete Overdraft Limit for Account 1013717512
+######################################################################
+
+============================================================
+API CALL: Delete Overdraft Limit
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/accounts/1013717512/overdraftLimits
+Method: DELETE
+Payload:
+{
+  "accountId": "1013717512"
+}
+
+Response Status: 200
+Response Body:
+{
+  "activityReference": "AAACT250735CTQHF54"
+}
+
+*** SUCCESS ***
+
+>>> Overdraft limit deleted for account 1013717512
+
+
+********************************************************************************
+* STEP 16: DEPOSITS SERVICE - Term Deposit Operations
+********************************************************************************
+
+######################################################################
+# DEPOSITS SERVICE: Create Term Deposit for Party 2605821099
+######################################################################
+
+============================================================
+API CALL: Create Term Deposit
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/deposits/termDeposits
+Method: POST
+Payload:
+{
+  "parties": [
+    {
+      "partyId": "2605821099",
+      "partyRole": "OWNER"
+    }
+  ],
+  "accountName": "Term Deposit 1D2741",
+  "productId": "ShortTermAutoRolloverDeposit",
+  "openingDate": "2025-03-14",
+  "currency": "USD",
+  "quotationReference": "QUOT1772171571187",
+  "depositAmount": "15000",
+  "depositTerm": "1Y",
+  "interestPayoutOption": "Settle at Scheduled Frequency",
+  "interestPayoutFrequency": "Monthly",
+  "fundingAccount": "1013717512",
+  "payoutAccount": "1013717512"
+}
+
+Response Status: 200
+Response Body:
+{
+  "accountId": "1013717547"
+}
+
+*** SUCCESS ***
+
+>>> Term Deposit created: 1013717547
+
+######################################################################
+# DEPOSITS SERVICE: Get Term Deposit Details (1013717547)
+######################################################################
+
+============================================================
+API CALL: Get TD Details (1013717547)
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/deposits/1013717547
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "accountId": "1013717547",
+  "currency": "USD",
+  "companyCode": "GB0010001",
+  "status": "CURRENT",
+  "contractDate": "2025-03-14",
+  "startDate": "2025-03-14",
+  "parties": [
+    {
+      "partyId": "2605821099",
+      "partyRole": "OWNER"
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+######################################################################
+# HOLDINGS SERVICE: Get Term Deposit Details (1013717547)
+######################################################################
+
+============================================================
+API CALL: Get TD Details - Holdings (1013717547)
+============================================================
+URL: http://modivju0551.northeurope.cloudapp.azure.com/ms-holdings-api/api/v1.0.0/holdings/accounts/GB0010001-1013717547/accountDetails?alternatekey=accountId&alternatename=ACCOUNT
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "baseDetails": {
+    "accountHoldingsId": "ARR26058P12E2TI3CY",
+    "accountId": "GB0010001-AA250731N0J6",
+    "contractReference": "AA250731N0J6",
+    "systemReference": "deposits",
+    "companyReference": "GB0010001",
+    "linkedReference": "GB0010001-1013717547",
+    "externalFlag": false,
+    "currency": "USD",
+    "reversalIndicator": false,
+    "arrangementStatus": "CURRENT",
+    "country": "GB0010001",
+    "legalEntityId": "GB0010001",
+    "accountCategory": "6608"
+  },
+  "accountDates": {
+    "creationDate": "2025-03-14",
+    "startDate": "2025-03-14"
+  },
+  "productDetails": {
+    "productLine": "DEPOSITS",
+    "productGroup": "XPG.TermDeposits",
+    "product": "ShortTermAutoRolloverDeposit",
+    "productDescription": "ShortTermAutoRolloverDeposit",
+    "externalProduct": false
+  },
+  "services": [],
+  "roles": [
+    {
+      "partyId": "2605821099",
+      "partyRole": {
+        "roleId": "OWNER"
+      }
+    }
+  ],
+  "postingRestricts": [],
+  "depositArrangement": {
+    "renewalDate": "2026-03-14",
+    "extensionData": {}
+  },
+  "alternateReferences": [
+    {
+      "alternateType": "ACCOUNT",
+      "alternateId": "GB0010001-1013717547"
+    }
+  ],
+  "extensionData": {
+    "ShortTitle": "null"
+  }
+}
+
+*** SUCCESS ***
+
+============================================================
+API CALL: Get TD Balance (1013717547)
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/deposits/1013717547/balances
+Method: GET
+
+Response Status: 200
+Response Body:
+{}
+
+*** SUCCESS ***
+
+============================================================
+API CALL: Get TD Statement (1013717547)
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/deposits/1013717547/statement
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "transactions": [
+    {
+      "bookingDate": "2025-03-14",
+      "valueDate": "2025-03-14",
+      "transactionAmount": 15000,
+      "reference": "AAACT250735CTQHFWT",
+      "narrative": "Account Parameter"
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+============================================================
+API CALL: Get TD Blocked Funds (1013717547)
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/deposits/1013717547/blockedFunds
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "account": "1013717547",
+  "currency": "USD",
+  "productCode": "AC",
+  "companyCode": "GB0010001"
+}
+
+*** SUCCESS ***
+
+============================================================
+API CALL: Get TD Transactions (1013717547)
+============================================================
+URL: http://modivju0551.northeurope.cloudapp.azure.com/ms-holdings-api/api/v1.0.0/holdings/accounts/GB0010001-1013717547/transactions
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "items": [
+    {
+      "id": "212431480621177.000001",
+      "accountId": "GB0010001-1013717547",
+      "valueDate": "2025-03-14",
+      "bookingDate": "2025-03-14",
+      "processingDate": "2025-03-14",
+      "customerId": "2605821099",
+      "categorisactionId": 860,
+      "amountInAccountCurrency": 15000,
+      "transactionAmount": 15000,
+      "currency": "USD",
+      "externalReference": "AA250731N0J6",
+      "customerReference": "1013717547",
+      "transactionReference": "AAACT250735CTQHFWT",
+      "narrative": "Account Parameter",
+      "externalIndicator": false,
+      "processingTime": "Fri Mar 14 00:00:00 GMT 2025"
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+######################################################################
+# DEPOSITS SERVICE: Get Party Deposits for 2605821099
+######################################################################
+
+============================================================
+API CALL: Get Party Deposits (2605821099)
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/parties/2605821099/deposits
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "deposits": [
+    {
+      "accountId": "1013717547",
+      "currency": "USD",
+      "depositStatus": "CURRENT",
+      "contractDate": "2025-03-14",
+      "startDate": "2025-03-14",
+      "productId": "ShortTermAutoRolloverDeposit",
+      "productType": "XPG.TermDeposits",
+      "companyCode": "GB0010001",
+      "parties": [
+        {
+          "partyId": "2605821099",
+          "partyRole": "OWNER"
+        }
+      ]
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+######################################################################
+# DEPOSITS SERVICE: Get TD Party Relation for 2605821099
+######################################################################
+
+============================================================
+API CALL: Get TD Party Relation (2605821099)
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/parties/2605821099/deposits/relation
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "deposits": [
+    {
+      "accountId": "1013717547",
+      "startDate": "2025-03-14"
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+######################################################################
+# DEPOSITS SERVICE: Unblock Restriction on TD 1013717547
+######################################################################
+
+============================================================
+API CALL: Unblock TD Restriction (1013717547)
+============================================================
+URL: http://deposits-modivju.northeurope.cloudapp.azure.com/irf-deposits-container/api/v1.0.0/holdings/deposits/1013717547/restrictions
+Method: DELETE
+Payload:
+{
+  "accountId": "1013717547",
+  "unblockRestrictions": [
+    {
+      "restrictionCode": "1",
+      "unblockingCode": "CUSTOMER.REQUEST",
+      "unblockingReason": "Customer requested restriction removal",
+      "endDate": "2025-04-30"
+    }
+  ]
+}
+
+Response Status: 200
+Response Body:
+{
+  "activityReference": "AAACT250735CTQHHRS"
+}
+
+*** SUCCESS ***
+
+
+********************************************************************************
+* STEP 17: TRANSACT/LENDING - Create Consumer Loan
+********************************************************************************
+Settlement: deposits|GB0010001|1013717512
+
+######################################################################
+# TRANSACT/LENDING: Create Consumer Loan
+# Party: 2605821099, Amount: $5000, Term: 1Y
+# Disbursement Account: 1013717512
+######################################################################
+
+============================================================
+API CALL: Create Consumer Loan
+============================================================
+URL: http://transact-modivju.northeurope.cloudapp.azure.com/irf-provider-container/api/v6.5.0/holdings/loans/consumerLoans
+Method: POST
+Payload:
+{
+  "header": {
+    "override": {
+      "overrideDetails": [
+        {
+          "code": "O-12005",
+          "id": "DM.CONFIRM.DOC",
+          "type": "Warning",
+          "responseCode": "RECEIVED"
+        },
+        {
+          "code": "O-11236",
+          "id": "AA.SET.CUS.DIFF.FROM.ARR.CUS",
+          "type": "Override",
+          "responseCode": "YES"
+        },
+        {
+          "code": "O-13755",
+          "id": "AA.CHG.ZERO.FOR.CURR.ACT",
+          "type": "Override",
+          "responseCode": "YES"
+        },
+        {
+          "code": "O-10942",
+          "id": "ACCT.UNAUTH.OD",
+          "type": "Override",
+          "responseCode": "YES"
+        }
+      ]
+    }
+  },
+  "body": {
+    "partyIds": [
+      {
+        "partyId": "2605821099",
+        "partyRole": "OWNER"
+      }
+    ],
+    "productId": "CONSUMER.LOAN",
+    "currency": "USD",
+    "commitment": [
+      {
+        "amount": "5000",
+        "term": "1Y"
+      }
+    ],
+    "settlement": [
+      {
+        "payout": [
+          {
+            "payoutSettlement": "YES",
+            "property": [
+              {
+                "payoutAccount": "deposits|GB0010001|1013717512"
+              }
+            ]
+          }
+        ],
+        "assocSettlement": [
+          {
+            "payinSettlement": "YES",
+            "reference": [
+              {
+                "payinAccount": "deposits|GB0010001|1013717512"
+              }
+            ]
+          },
+          {
+            "payinSettlement": "YES",
+            "reference": [
+              {
+                "payinAccount": "deposits|GB0010001|1013717512"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "penaltyint": [
+      {
+        "interest": [
+          {
+            "fixedRate": "2"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+Response Status: 500
+Response Body:
+{
+  "header": {
+    "audit": {
+      "T24_time": 1772171604322,
+      "requestParse_time": 85
+    },
+    "status": "failed"
+  },
+  "error": {
+    "type": "SYSTEM",
+    "errorDetails": [
+      {
+        "code": "TGVCP-001",
+        "message": "Unable to connect to Host System"
+      }
+    ]
+  }
+}
+
+*** FAILED ***
+
+
+********************************************************************************
+* STEP 18: TRANSACT/LENDING - Create Personal Loan
+********************************************************************************
+Settlement: deposits|GB0010001|1013717512
+
+######################################################################
+# TRANSACT/LENDING: Create Personal Loan
+# Party: 2605821099, Amount: $3000, Term: 1Y
+# Disbursement Account: 1013717512
+######################################################################
+
+============================================================
+API CALL: Create Personal Loan
+============================================================
+URL: http://transact-modivju.northeurope.cloudapp.azure.com/irf-provider-container/api/v6.5.0/holdings/loans/personalLoans
+Method: POST
+Payload:
+{
+  "header": {
+    "override": {
+      "overrideDetails": [
+        {
+          "code": "O-12005",
+          "id": "DM.CONFIRM.DOC",
+          "type": "Warning",
+          "responseCode": "RECEIVED"
+        },
+        {
+          "code": "O-11236",
+          "id": "AA.SET.CUS.DIFF.FROM.ARR.CUS",
+          "type": "Override",
+          "responseCode": "YES"
+        },
+        {
+          "code": "O-13755",
+          "id": "AA.CHG.ZERO.FOR.CURR.ACT",
+          "type": "Override",
+          "responseCode": "YES"
+        },
+        {
+          "code": "O-10942",
+          "id": "ACCT.UNAUTH.OD",
+          "type": "Override",
+          "responseCode": "YES"
+        }
+      ]
+    }
+  },
+  "body": {
+    "partyIds": [
+      {
+        "partyId": "2605821099",
+        "partyRole": "OWNER"
+      }
+    ],
+    "productId": "PERSONAL.LOAN",
+    "currency": "USD",
+    "commitment": [
+      {
+        "amount": "3000",
+        "term": "1Y"
+      }
+    ],
+    "schedule": [
+      {
+        "payment": [
+          {},
+          {
+            "paymentFrequency": "e0Y e1M e0W e0D e0F"
+          }
+        ]
+      }
+    ],
+    "settlement": [
+      {
+        "payout": [
+          {
+            "payoutSettlement": "YES",
+            "property": [
+              {
+                "payoutAccount": "deposits|GB0010001|1013717512"
+              }
+            ]
+          }
+        ],
+        "assocSettlement": [
+          {
+            "payinSettlement": "YES",
+            "reference": [
+              {
+                "payinAccount": "deposits|GB0010001|1013717512"
+              }
+            ]
+          },
+          {
+            "payinSettlement": "YES",
+            "reference": [
+              {
+                "payinAccount": "deposits|GB0010001|1013717512"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "penaltyint": [
+      {
+        "interest": [
+          {
+            "fixedRate": "2"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+Response Status: 200
+Response Body:
+{
+  "header": {
+    "transactionStatus": "Live",
+    "audit": {
+      "T24_time": 76417,
+      "responseParse_time": 24,
+      "requestParse_time": 32
+    },
+    "aaaId": "AAACT251052CMQ2VXN",
+    "id": "AA25105KC4Y2",
+    "status": "success"
+  },
+  "body": {
+    "arrangementActivity": {
+      "arrangementId": "AA25105KC4Y2",
+      "activityId": "LENDING-NEW-ARRANGEMENT",
+      "partyIds": [
+        {
+          "partyRole": "OWNER",
+          "partyId": "2605821099"
+        }
+      ],
+      "productId": "PERSONAL.LOAN",
+      "currency": "USD",
+      "arrangementEffectiveDate": "20250415"
+    },
+    "activities": {
+      "disbursementRecordCreated": {
+        "activity": "LENDING-ISSUEBILL-SCHEDULE*DISBURSEMENT.%",
+        "transactionStatus": "Live",
+        "id": "AAACT251052CMQ313Y"
+      },
+      "scheduledDisbursement": {
+        "activity": "LENDING-MAKEDUE.DISBURSE-SCHEDULE",
+        "transactionStatus": "Live",
+        "id": "AAACT251052CMQ313Z"
+      },
+      "newArrangement": {
+        "activity": "LENDING-NEW-ARRANGEMENT",
+        "transactionStatus": "Live",
+        "id": "AAACT251052CMQ2VXN"
+      },
+      "settleViaInstructions": {
+        "activity": "LENDING-SETTLE-SETTLEMENT",
+        "transactionStatus": "Live",
+        "id": "AAACT251052CMQ31N2"
+      },
+      "updateCashflow": {
+        "activity": "LENDING-UPDATE.CASHFLOW-REPORTING",
+        "transactionStatus": "Live",
+        "id": "AAACT251052CMQ31R9"
+      }
+    },
+    "properties": {
+      "insurance": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-INSURANCE-20250415.1",
+          "status": "success"
+        }
+      },
+      "principalint": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-PRINCIPALINT-20250415.1",
+          "status": "success"
+        },
+        "body": {
+          "interest": [
+            {
+              "margins": [
+                {
+                  "marginRate": "0.25",
+                  "marginOperand": "ADD",
+                  "marginType": "SINGLE"
+                }
+              ],
+              "effectiveRate": "2.5335",
+              "periodicMethod": "INTERPOLATE",
+              "periodicRate": "2.2835",
+              "periodicPeriod": "1Y",
+              "rateTierType": "SINGLE",
+              "periodicIndex": "90"
+            }
+          ],
+          "accrualRule": "FIRST",
+          "dayBasis": "E"
+        }
+      },
+      "penaltyint": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-PENALTYINT-20250415.1",
+          "status": "success"
+        }
+      },
+      "arrangementRules": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-ARRANGEMENT.RULES-20250415.1",
+          "status": "success"
+        },
+        "body": {
+          "rules": [
+            {
+              "ruleName": "Early Payoff with Charge",
+              "periodicValue": "0"
+            }
+          ]
+        }
+      },
+      "restructure": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-RESTRUCTURE-20250415.1",
+          "status": "success"
+        }
+      },
+      "settlement": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-SETTLEMENT-20250415.1",
+          "status": "success"
+        },
+        "body": {
+          "payout": [
+            {
+              "payoutSettlementActivity": "LENDING-APPLYPAYMENT-PO.WITHDRAWAL",
+              "property": [
+                {
+                  "payoutProperty": "ACCOUNT",
+                  "payoutActivity": "ACCOUNTS-CREDIT-ARRANGEMENT",
+                  "payoutAccount": "deposits|GB0010001|1013717512"
+                }
+              ],
+              "payoutSettlement": "YES"
+            }
+          ],
+          "assocSettlement": [
+            {
+              "reference": [
+                {
+                  "payinActivity": "ACCOUNTS-DEBIT-ARRANGEMENT",
+                  "payinAccount": "deposits|GB0010001|1013717512"
+                }
+              ],
+              "payinSettlement": "YES",
+              "payinSettlementActivity": "LENDING-APPLYPAYMENT-PR.REPAYMENT",
+              "payinRule": "PARTIAL"
+            },
+            {
+              "reference": [
+                {
+                  "payinAccount": "deposits|GB0010001|1013717512"
+                }
+              ],
+              "payinSettlement": "YES",
+              "payinSettlementActivity": "LENDING-APPLYPAYMENT-PR.REPAYMENT.ABB"
+            }
+          ],
+          "paymentType": "CHARGE"
+        }
+      },
+      "payofffee": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-PAYOFFFEE-20250415.1",
+          "status": "success"
+        },
+        "body": {
+          "flatCharge": "100.00"
+        }
+      },
+      "activityCharges": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-ACTIVITY.CHARGES-20250415.1",
+          "status": "success"
+        },
+        "body": {
+          "activities": [
+            {
+              "charges": [
+                {
+                  "applicationMethod": "DUE"
+                }
+              ]
+            },
+            {
+              "charges": [
+                {
+                  "applicationMethod": "CAPITALISE"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "limit": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-LIMIT-20250415.1",
+          "status": "success"
+        }
+      },
+      "statement": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-STATEMENT-20250415.1",
+          "status": "success"
+        }
+      },
+      "rewardsPoints": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-REWARDS.POINTS-20250415.1",
+          "status": "success"
+        }
+      },
+      "agentCommission": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-AGENT.COMMISSION-20250415.1",
+          "status": "success"
+        }
+      },
+      "closure": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-CLOSURE-20250415",
+          "status": "success"
+        }
+      },
+      "reporting": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-REPORTING-20250415",
+          "status": "success"
+        }
+      },
+      "officers": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-OFFICERS-20250415.1",
+          "status": "success"
+        },
+        "body": {
+          "primaryOfficer": "28",
+          "officrers": [
+            {
+              "role": "APPROVAL",
+              "otherOfficerId": "29"
+            }
+          ]
+        }
+      },
+      "ageingfee": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-AGEINGFEE-20250415.1",
+          "status": "success"
+        },
+        "body": {}
+      },
+      "commitment": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-COMMITMENT-20250415.1",
+          "status": "success"
+        },
+        "body": {
+          "amount": "3000.00",
+          "updateLimit": "NO",
+          "maturityDate": "20260415",
+          "term": "1Y",
+          "revolving": "NO"
+        }
+      },
+      "payoff": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-PAYOFF-20250415.1",
+          "status": "success"
+        },
+        "body": {
+          "percentage": "0.05",
+          "action": "WRITE.OFF",
+          "expiryDays": "3",
+          "settleDues": "YES"
+        }
+      },
+      "messaging": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-MESSAGING-20250415.1",
+          "status": "success"
+        }
+      },
+      "alerts": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-ALERTS-20250415.1",
+          "status": "success"
+        }
+      },
+      "schedule": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-SCHEDULE-20250415.1",
+          "status": "success"
+        },
+        "body": {
+          "billsCombined": "YES",
+          "payment": [
+            {
+              "billType": "DISBURSEMENT",
+              "payments": [
+                {
+                  "percentage": "100",
+                  "startDate": "R_START"
+                }
+              ],
+              "property": [
+                {
+                  "propertyId": "ACCOUNT"
+                }
+              ],
+              "paymentMethod": "PAY",
+              "paymentType": "DISBURSEMENT.%"
+            },
+            {
+              "billType": "INSTALLMENT",
+              "payments": [
+                {
+                  "calcAmount": "253.45"
+                }
+              ],
+              "property": [
+                {
+                  "dueFrequency": "e0Y e1M e0W e0D e0F",
+                  "propertyId": "ACCOUNT"
+                },
+                {
+                  "dueFrequency": "e0Y e1M e0W e0D e0F",
+                  "propertyId": "PRINCIPALINT"
+                }
+              ],
+              "paymentMethod": "DUE",
+              "paymentFrequency": "e0Y e1M e0W e0D e0F",
+              "paymentType": "CONSTANT"
+            }
+          ]
+        }
+      },
+      "account1": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-ACCOUNT-20250415.2",
+          "status": "success"
+        },
+        "body": {
+          "accountId": "161357",
+          "alternateIds": [
+            {
+              "alternateIdType": "LEGACY"
+            },
+            {
+              "alternateIdType": "T24.IBAN"
+            },
+            {
+              "alternateIdType": "PREV.IBAN"
+            },
+            {
+              "alternateIdType": "HOLDER.REF"
+            },
+            {
+              "alternateIdType": "CONN.REF"
+            },
+            {
+              "alternateIdType": "CBU"
+            },
+            {
+              "alternateIdType": "RIB"
+            },
+            {
+              "alternateIdType": "ISIN"
+            },
+            {
+              "alternateIdType": "CUSIP"
+            },
+            {
+              "alternateIdType": "BBAN"
+            }
+          ],
+          "accountType": "Personal Loan",
+          "anniversary": "0417"
+        }
+      },
+      "constraint": {
+        "header": {
+          "transactionStatus": "Live",
+          "id": "AA25105KC4Y2-CONSTRAINT-20250415.1",
+          "status": "success"
+        }
+      },
+      "account": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-ACCOUNT-20250415.1",
+          "status": "success"
+        },
+        "body": {
+          "accountId": "161357",
+          "alternateIds": [
+            {
+              "alternateIdType": "LEGACY"
+            },
+            {
+              "alternateIdType": "T24.IBAN"
+            },
+            {
+              "alternateIdType": "PREV.IBAN"
+            },
+            {
+              "alternateIdType": "HOLDER.REF"
+            },
+            {
+              "alternateIdType": "CONN.REF"
+            },
+            {
+              "alternateIdType": "CBU"
+            },
+            {
+              "alternateIdType": "RIB"
+            },
+            {
+              "alternateIdType": "ISIN"
+            },
+            {
+              "alternateIdType": "CUSIP"
+            },
+            {
+              "alternateIdType": "BBAN"
+            }
+          ],
+          "accountType": "Personal Loan",
+          "anniversary": "0417"
+        }
+      },
+      "customer": {
+        "header": {
+          "transactionStatus": "Live",
+          "audit": {
+            "versionNumber": "1"
+          },
+          "id": "AA25105KC4Y2-CUSTOMER-20250415.1",
+          "status": "success"
+        },
+        "body": {
+          "customers": [
+            {
+              "taxLiabilityPercentage": "100",
+              "limitAllocactionPercentage": "100",
+              "GLAllocactionPercentage": "100",
+              "customerRole": "OWNER",
+              "customer": "2605821099"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+
+*** SUCCESS ***
+
+>>> Personal Loan created: AA25105KC4Y2
+
+
+********************************************************************************
+* STEP 19: HOLDINGS SERVICE - Query Transactions
+********************************************************************************
+
+######################################################################
+# HOLDINGS SERVICE: Query Transactions for Account 1013717512
+######################################################################
+
+============================================================
+API CALL: Query Account Transactions
+============================================================
+URL: http://modivju0551.northeurope.cloudapp.azure.com/ms-holdings-api/api/v1.0.0/holdings/accounts/GB0010001-1013717512/transactions
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "items": [
+    {
+      "id": "212431480621175.040001",
+      "accountId": "GB0010001-1013717512",
+      "valueDate": "2025-03-14",
+      "bookingDate": "2025-03-14",
+      "processingDate": "2025-03-14",
+      "customerId": "2605821099",
+      "categorisactionId": 861,
+      "amountInAccountCurrency": -15000,
+      "transactionAmount": -15000,
+      "currency": "USD",
+      "externalReference": "AA250733GZW5",
+      "customerReference": "1013717512",
+      "transactionReference": "AAACT250735CTQHFWQ",
+      "narrative": "Account Parameter",
+      "externalIndicator": false,
+      "processingTime": "Fri Mar 14 00:00:00 GMT 2025"
+    },
+    {
+      "id": "212432028921136.020001",
+      "accountId": "GB0010001-1013717512",
+      "valueDate": "2025-03-14",
+      "bookingDate": "2025-03-14",
+      "processingDate": "2025-03-14",
+      "customerId": "2605821099",
+      "categorisactionId": 258,
+      "amountInAccountCurrency": 1000,
+      "transactionAmount": 1000,
+      "currency": "USD",
+      "externalReference": "BOOK202892113600",
+      "customerReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026202892113600-1",
+      "transactionReference": "CREDIT8BCE08",
+      "narrative": "Bonus Payment",
+      "externalIndicator": false,
+      "processingTime": "Fri Mar 14 00:00:00 GMT 2025"
+    },
+    {
+      "id": "212432465921116.020001",
+      "accountId": "GB0010001-1013717512",
+      "valueDate": "2025-03-14",
+      "bookingDate": "2025-03-14",
+      "processingDate": "2025-03-14",
+      "customerId": "2605821099",
+      "categorisactionId": 258,
+      "amountInAccountCurrency": 50000,
+      "transactionAmount": 50000,
+      "currency": "USD",
+      "externalReference": "BOOK246592111600",
+      "customerReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026246592111600-1",
+      "transactionReference": "CREDIT00D5E0",
+      "narrative": "Initial Deposit",
+      "externalIndicator": false,
+      "processingTime": "Fri Mar 14 00:00:00 GMT 2025"
+    },
+    {
+      "id": "212433628921119.020001",
+      "accountId": "GB0010001-1013717512",
+      "valueDate": "2025-03-14",
+      "bookingDate": "2025-03-14",
+      "processingDate": "2025-03-14",
+      "customerId": "2605821099",
+      "categorisactionId": 258,
+      "amountInAccountCurrency": 15000,
+      "transactionAmount": 15000,
+      "currency": "USD",
+      "externalReference": "BOOK362892111900",
+      "customerReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026362892111900-1",
+      "transactionReference": "FUND95B63D",
+      "narrative": "Account funding",
+      "externalIndicator": false,
+      "processingTime": "Fri Mar 14 00:00:00 GMT 2025"
+    },
+    {
+      "id": "212436710021316.020001",
+      "accountId": "GB0010001-1013717512",
+      "valueDate": "2025-04-15",
+      "bookingDate": "2025-03-14",
+      "processingDate": "2025-03-14",
+      "customerId": "2605821099",
+      "categorisactionId": 258,
+      "amountInAccountCurrency": 3000,
+      "transactionAmount": 3000,
+      "currency": "USD",
+      "externalReference": "BOOK671002131600",
+      "customerReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026671002131600-1",
+      "transactionReference": "AAACT251052CMQ31N2",
+      "narrative": "CREDIT",
+      "externalIndicator": false,
+      "processingTime": "Fri Mar 14 00:00:00 GMT 2025"
+    },
+    {
+      "id": "212437916021139.040001",
+      "accountId": "GB0010001-1013717512",
+      "valueDate": "2025-03-14",
+      "bookingDate": "2025-03-14",
+      "processingDate": "2025-03-14",
+      "customerId": "2605821099",
+      "categorisactionId": 213,
+      "amountInAccountCurrency": -2000,
+      "transactionAmount": -2000,
+      "currency": "USD",
+      "externalReference": "BOOK791602113901",
+      "customerReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026791602113900-1",
+      "transactionReference": "TXND4B343",
+      "narrative": "Savings Transfer",
+      "externalIndicator": false,
+      "processingTime": "Fri Mar 14 00:00:00 GMT 2025"
+    },
+    {
+      "id": "212438533921134.020001",
+      "accountId": "GB0010001-1013717512",
+      "valueDate": "2025-03-14",
+      "bookingDate": "2025-03-14",
+      "processingDate": "2025-03-14",
+      "customerId": "2605821099",
+      "categorisactionId": 213,
+      "amountInAccountCurrency": -500,
+      "transactionAmount": -500,
+      "currency": "USD",
+      "externalReference": "BOOK853392113400",
+      "customerReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026853392113400-1",
+      "transactionReference": "DEBIT977ED1",
+      "narrative": "ATM Withdrawal",
+      "externalIndicator": false,
+      "processingTime": "Fri Mar 14 00:00:00 GMT 2025"
+    },
+    {
+      "id": "212439735521132.020001",
+      "accountId": "GB0010001-1013717512",
+      "valueDate": "2025-03-14",
+      "bookingDate": "2025-03-14",
+      "processingDate": "2025-03-14",
+      "customerId": "2605821099",
+      "categorisactionId": 258,
+      "amountInAccountCurrency": 5000,
+      "transactionAmount": 5000,
+      "currency": "USD",
+      "externalReference": "BOOK973552113200",
+      "customerReference": "BOOK.ENTRIES.API.1.6.0-02-27-2026973552113200-1",
+      "transactionReference": "CREDIT5E836A",
+      "narrative": "Salary Deposit",
+      "externalIndicator": false,
+      "processingTime": "Fri Mar 14 00:00:00 GMT 2025"
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+>>> Retrieved 8 transactions
+
+
+********************************************************************************
+* STEP 20: HOLDINGS SERVICE - Query Party Arrangements
+********************************************************************************
+
+######################################################################
+# HOLDINGS SERVICE: Query Party Arrangements for 2605821099
+######################################################################
+
+============================================================
+API CALL: Query Party Arrangements
+============================================================
+URL: http://modivju0551.northeurope.cloudapp.azure.com/ms-holdings-api/api/v1.0.0/holdings/parties/2605821099/arrangements
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "arrangements": [
+    {
+      "arrangementId": "ARR26058P12E2TI3CY",
+      "extArrangementId": "GB0010001-AA250731N0J6",
+      "productGroup": "XPG.TermDeposits",
+      "productLine": "DEPOSITS",
+      "externalProduct": false,
+      "product": "ShortTermAutoRolloverDeposit",
+      "systemReference": "deposits",
+      "legalEntityId": "GB0010001",
+      "companyReference": "GB0010001",
+      "arrangementStatus": "CURRENT",
+      "currency": "USD",
+      "contractReference": "AA250731N0J6",
+      "productDescription": "ShortTermAutoRolloverDeposit",
+      "roles": [
+        {
+          "partyId": "2605821099",
+          "partyRole": "OWNER",
+          "alternateReferences": []
+        }
+      ],
+      "extensionData": {
+        "ShortTitle": "Term Deposit 1D2741"
+      },
+      "alternateReferences": [
+        {
+          "alternateType": "ACCOUNT",
+          "alternateId": "GB0010001-1013717547"
+        }
+      ]
+    },
+    {
+      "arrangementId": "ARR26058QV1FA6MGQK",
+      "extArrangementId": "GB0010001-AA25073TDB2T",
+      "productGroup": "XPG.SavingsAccounts",
+      "productLine": "ACCOUNTS",
+      "externalProduct": false,
+      "product": "SavingsAccount",
+      "systemReference": "deposits",
+      "legalEntityId": "GB0010001",
+      "companyReference": "GB0010001",
+      "arrangementStatus": "AUTH",
+      "currency": "USD",
+      "contractReference": "AA25073TDB2T",
+      "productDescription": "Savings Account",
+      "roles": [
+        {
+          "partyId": "2605821099",
+          "partyRole": "OWNER",
+          "alternateReferences": []
+        }
+      ],
+      "extensionData": {
+        "ShortTitle": "Demo80410E Rodriguez's Savings Account"
+      },
+      "alternateReferences": [
+        {
+          "alternateType": "T24.IBAN",
+          "alternateId": "GB0010001-GB44DEMO6016131013717528"
+        },
+        {
+          "alternateType": "ACCOUNT",
+          "alternateId": "GB0010001-1013717528"
+        }
+      ]
+    },
+    {
+      "arrangementId": "ARR26058PZSAE8N2XY",
+      "extArrangementId": "GB0010001-AA25073YFCY2",
+      "productGroup": "XPG.CurrentAccounts",
+      "productLine": "ACCOUNTS",
+      "externalProduct": false,
+      "product": "CurrentAccount",
+      "systemReference": "deposits",
+      "legalEntityId": "GB0010001",
+      "companyReference": "GB0010001",
+      "arrangementStatus": "AUTH",
+      "currency": "USD",
+      "contractReference": "AA25073YFCY2",
+      "productDescription": "CurrentAccount",
+      "roles": [
+        {
+          "partyId": "2605821099",
+          "partyRole": "OWNER",
+          "alternateReferences": []
+        }
+      ],
+      "extensionData": {
+        "ShortTitle": "Demo80410E Rodriguez's Second Account"
+      },
+      "alternateReferences": [
+        {
+          "alternateType": "T24.IBAN",
+          "alternateId": "GB0010001-GB38DEMO6016131013717539"
+        },
+        {
+          "alternateType": "ACCOUNT",
+          "alternateId": "GB0010001-1013717539"
+        }
+      ]
+    },
+    {
+      "arrangementId": "ARR26058V5197R3FPA",
+      "extArrangementId": "GB0010001-AA250733GZW5",
+      "productGroup": "XPG.CurrentAccounts",
+      "productLine": "ACCOUNTS",
+      "externalProduct": false,
+      "product": "CurrentAccount",
+      "systemReference": "deposits",
+      "legalEntityId": "GB0010001",
+      "companyReference": "GB0010001",
+      "arrangementStatus": "AUTH",
+      "currency": "USD",
+      "contractReference": "AA250733GZW5",
+      "productDescription": "CurrentAccount",
+      "roles": [
+        {
+          "partyId": "2605821099",
+          "partyRole": "OWNER",
+          "alternateReferences": []
+        }
+      ],
+      "extensionData": {
+        "ShortTitle": "null"
+      },
+      "alternateReferences": [
+        {
+          "alternateType": "T24.IBAN",
+          "alternateId": "GB0010001-GB88DEMO6016131013717512"
+        },
+        {
+          "alternateType": "ACCOUNT",
+          "alternateId": "GB0010001-1013717512"
+        }
+      ]
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+>>> Retrieved 4 arrangements
+    - Current/Savings Accounts: 3
+    - Term Deposits: 1
+    - Loans: 0
+    - ARR26058P12E2TI3CY: XPG.TermDeposits [CURRENT]
+    - ARR26058QV1FA6MGQK: XPG.SavingsAccounts [AUTH]
+    - ARR26058PZSAE8N2XY: XPG.CurrentAccounts [AUTH]
+    - ARR26058V5197R3FPA: XPG.CurrentAccounts [AUTH]
+
+
+********************************************************************************
+* STEP 21: TRANSACT/LENDING - Query Customer Arrangements
+********************************************************************************
+
+######################################################################
+# TRANSACT/LENDING: Get Customer Arrangements (2605821099)
+######################################################################
+
+============================================================
+API CALL: Get Customer Arrangements (2605821099)
+============================================================
+URL: http://transact-modivju.northeurope.cloudapp.azure.com/irf-provider-container/api/v7.0.0/holdings/customers/2605821099/arrangements
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "header": {
+    "audit": {
+      "T24_time": 2692,
+      "responseParse_time": 1,
+      "requestParse_time": 0
+    },
+    "page_start": 1,
+    "page_token": "202504151280521324.01,99",
+    "total_size": 1,
+    "page_size": 99,
+    "status": "success"
+  },
+  "body": [
+    {
+      "customerId": "2605821099",
+      "productLines": [
+        {
+          "productLine": "Lending",
+          "productGroupIds": [
+            {
+              "arrangementId": "AA25105KC4Y2",
+              "productGroupId": "Personal Loans",
+              "customerRole": "OWNER"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+
+********************************************************************************
+* STEP 22: PRODUCT DESIGNER - List All Products
+********************************************************************************
+
+######################################################################
+# PRODUCT DESIGNER: List All Products
+######################################################################
+
+============================================================
+API CALL: List All Products (EPD)
+============================================================
+URL: http://modivju0551.northeurope.cloudapp.azure.com/ms-enterprise-product-design-api/api/v1.0.0/products
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "productList": [
+    {
+      "productId": "GeorgeSavingsProduct",
+      "productName": "GeorgeSavingsProduct",
+      "productCode": "4567",
+      "productFamily": "false",
+      "productDescription": "Account for George only",
+      "productLineId": "Accounts",
+      "productLineName": "Accounts",
+      "productTypeId": "XPG.SavingsAccounts",
+      "productTypeName": "Savings Accounts",
+      "productGroupId": "XPG.SavingsAccounts",
+      "productGroupName": "Savings Accounts",
+      "productDates": {},
+      "status": "In Progress",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260219",
+      "lastEditedOn": "20260226",
+      "version": "1",
+      "externalProduct": "false"
+    },
+    {
+      "productId": "RetirementPlanDeposit",
+      "productName": "RetirementPlanDeposit",
+      "productCode": "4223",
+      "productFamily": "false",
+      "productDescription": "RetirementPlanDeposit",
+      "productLineId": "Deposits",
+      "productLineName": "Deposits",
+      "productTypeId": "XPG.TermDeposits",
+      "productTypeName": "Term Deposits",
+      "productGroupId": "XPG.TermDeposits",
+      "productGroupName": "Term Deposits",
+      "productDates": {
+        "availableDate": "20240901",
+        "effectiveDate": "20240901"
+      },
+      "publishedProductDates": {
+        "availableDate": "20240901",
+        "effectiveDate": "20240901"
+      },
+      "status": "Published",
+      "productAvailabilityStatus": "Available",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260203",
+      "lastEditedOn": "20260203",
+      "version": "1",
+      "externalProduct": "false"
+    },
+    {
+      "productId": "CurrentAccount",
+      "productName": "CurrentAccount",
+      "productCode": "0011",
+      "productFamily": "false",
+      "productDescription": "Current Account",
+      "productLineId": "Accounts",
+      "productLineName": "Accounts",
+      "productTypeId": "XPG.CurrentAccounts",
+      "productTypeName": "Current Accounts",
+      "productGroupId": "XPG.CurrentAccounts",
+      "productGroupName": "Current Accounts",
+      "productDates": {
+        "availableDate": "20241001",
+        "effectiveDate": "20241001"
+      },
+      "publishedProductDates": {
+        "availableDate": "20241001",
+        "effectiveDate": "20241001"
+      },
+      "status": "Published",
+      "productAvailabilityStatus": "Available",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260225",
+      "lastEditedOn": "20260225",
+      "version": "1",
+      "externalProduct": "false"
+    },
+    {
+      "productId": "SAJTERMDEPOSITS",
+      "productName": "SAJ TERM DEPOSITS",
+      "productCode": "0989",
+      "productFamily": "false",
+      "productDescription": "SAJEESH TERM DEPOSITS",
+      "productLineId": "Deposits",
+      "productLineName": "Deposits",
+      "productTypeId": "XPG.TermDeposits",
+      "productTypeName": "Term Deposits",
+      "productGroupId": "XPG.TermDeposits",
+      "productGroupName": "Term Deposits",
+      "productDates": {
+        "availableDate": "20260224",
+        "effectiveDate": "20260224"
+      },
+      "publishedProductDates": {
+        "availableDate": "20260224",
+        "effectiveDate": "20260224"
+      },
+      "status": "Published",
+      "productAvailabilityStatus": "Available",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260224",
+      "lastEditedOn": "20260224",
+      "version": "1",
+      "externalProduct": "false"
+    },
+    {
+      "productId": "LongTermHighEarningDeposit",
+      "productName": "LongTermHighEarningDeposit",
+      "productCode": "4323",
+      "productFamily": "false",
+      "productDescription": "LongTermHighEarningDeposit",
+      "productLineId": "Deposits",
+      "productLineName": "Deposits",
+      "productTypeId": "XPG.TermDeposits",
+      "productTypeName": "Term Deposits",
+      "productGroupId": "XPG.TermDeposits",
+      "productGroupName": "Term Deposits",
+      "productDates": {
+        "availableDate": "20240901",
+        "effectiveDate": "20240901"
+      },
+      "publishedProductDates": {
+        "availableDate": "20240901",
+        "effectiveDate": "20240901"
+      },
+      "status": "Published",
+      "productAvailabilityStatus": "Available",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260225",
+      "lastEditedOn": "20260226",
+      "version": "2",
+      "externalProduct": "false"
+    },
+    {
+      "productId": "SAJ2TERM",
+      "productName": "SAJ2 TERM",
+      "productCode": "1236",
+      "productFamily": "false",
+      "productDescription": "SAJ2",
+      "productLineId": "Deposits",
+      "productLineName": "Deposits",
+      "productTypeId": "XPG.TermDeposits",
+      "productTypeName": "Term Deposits",
+      "productGroupId": "XPG.TermDeposits",
+      "productGroupName": "Term Deposits",
+      "productDates": {
+        "availableDate": "20260224",
+        "effectiveDate": "20260224"
+      },
+      "publishedProductDates": {
+        "availableDate": "20260224",
+        "effectiveDate": "20260224"
+      },
+      "status": "Published",
+      "productAvailabilityStatus": "Available",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260224",
+      "lastEditedOn": "20260224",
+      "version": "1",
+      "externalProduct": "false"
+    },
+    {
+      "productId": "48MONTHPRODUCT",
+      "productName": "48MONTHPRODUCT",
+      "productCode": "4848",
+      "productFamily": "false",
+      "productDescription": "48 MONTHS PRODUCT SAJ",
+      "productLineId": "Deposits",
+      "productLineName": "Deposits",
+      "productTypeId": "XPG.TermDeposits",
+      "productTypeName": "Term Deposits",
+      "productGroupId": "XPG.TermDeposits",
+      "productGroupName": "Term Deposits",
+      "productDates": {
+        "availableDate": "20260203",
+        "effectiveDate": "20260203"
+      },
+      "publishedProductDates": {
+        "availableDate": "20260203",
+        "effectiveDate": "20260203"
+      },
+      "status": "Published",
+      "productAvailabilityStatus": "Available",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260203",
+      "lastEditedOn": "20260203",
+      "version": "1",
+      "externalProduct": "false"
+    },
+    {
+      "productId": "FlexibleTermDeposit",
+      "productName": "Flexible Term Deposit",
+      "productCode": "9875",
+      "productFamily": "false",
+      "productDescription": "Flexible Term Deposit",
+      "productLineId": "Deposits",
+      "productLineName": "Deposits",
+      "productTypeId": "XPG.TermDeposits",
+      "productTypeName": "Term Deposits",
+      "productGroupId": "XPG.TermDeposits",
+      "productGroupName": "Term Deposits",
+      "productDates": {
+        "availableDate": "20241001",
+        "effectiveDate": "20241001"
+      },
+      "publishedProductDates": {
+        "availableDate": "20241001",
+        "effectiveDate": "20241001"
+      },
+      "status": "Published",
+      "productAvailabilityStatus": "Available",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260203",
+      "lastEditedOn": "20260225",
+      "version": "1",
+      "externalProduct": "false"
+    },
+    {
+      "productId": "SavingsAccount",
+      "productName": "Savings Account",
+      "productCode": "7654",
+      "productFamily": "false",
+      "productDescription": "Savings Account.",
+      "productLineId": "Accounts",
+      "productLineName": "Accounts",
+      "productTypeId": "XPG.SavingsAccounts",
+      "productTypeName": "Savings Accounts",
+      "productGroupId": "XPG.SavingsAccounts",
+      "productGroupName": "Savings Accounts",
+      "productDates": {
+        "availableDate": "20241001",
+        "effectiveDate": "20241001"
+      },
+      "publishedProductDates": {
+        "availableDate": "20241001",
+        "effectiveDate": "20241001"
+      },
+      "status": "Published",
+      "productAvailabilityStatus": "Available",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260203",
+      "lastEditedOn": "20260209",
+      "version": "1",
+      "externalProduct": "false"
+    },
+    {
+      "productId": "SavAct",
+      "productName": "Sav Act",
+      "productCode": "0508",
+      "productFamily": "false",
+      "productDescription": "Sav Act",
+      "productLineId": "Accounts",
+      "productLineName": "Accounts",
+      "productTypeId": "XPG.SavingsAccounts",
+      "productTypeName": "Savings Accounts",
+      "productGroupId": "XPG.SavingsAccounts",
+      "productGroupName": "Savings Accounts",
+      "productDates": {
+        "availableDate": "20250417",
+        "effectiveDate": "20250417"
+      },
+      "publishedProductDates": {
+        "availableDate": "20250417",
+        "effectiveDate": "20250417"
+      },
+      "status": "Published",
+      "productAvailabilityStatus": "Available",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260217",
+      "lastEditedOn": "20260217",
+      "version": "1",
+      "externalProduct": "false"
+    },
+    {
+      "productId": "SAJ1",
+      "productName": "SAJ1",
+      "productCode": "7877",
+      "productFamily": "false",
+      "productDescription": "SAJ1 TERM DEPOSIT",
+      "productLineId": "Deposits",
+      "productLineName": "Deposits",
+      "productTypeId": "XPG.TermDeposits",
+      "productTypeName": "Term Deposits",
+      "productGroupId": "XPG.TermDeposits",
+      "productGroupName": "Term Deposits",
+      "productDates": {
+        "effectiveDate": "20250314"
+      },
+      "publishedProductDates": {
+        "availableDate": "20260224",
+        "effectiveDate": "20260224"
+      },
+      "status": "Approved",
+      "productAvailabilityStatus": "Available",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260224",
+      "lastEditedOn": "20260226",
+      "version": "2",
+      "externalProduct": "false"
+    },
+    {
+      "productId": "ShortTermAutoRolloverDeposit",
+      "productName": "ShortTermAutoRolloverDeposit",
+      "productFamily": "false",
+      "productDescription": "ShortTermAutoRolloverDeposit",
+      "productLineId": "Deposits",
+      "productLineName": "Deposits",
+      "productTypeId": "XPG.TermDeposits",
+      "productTypeName": "Term Deposits",
+      "productGroupId": "XPG.TermDeposits",
+      "productGroupName": "Term Deposits",
+      "productDates": {
+        "effectiveDate": "20240901"
+      },
+      "publishedProductDates": {
+        "availableDate": "20240901",
+        "effectiveDate": "20240901"
+      },
+      "status": "Submitted for Publish",
+      "productAvailabilityStatus": "Available",
+      "productTypeServiceEndPoint": "deposits",
+      "createdOn": "20260203",
+      "lastEditedOn": "20260226",
+      "version": "2",
+      "externalProduct": "false"
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+
+********************************************************************************
+* STEP 23: PRODUCT DESIGNER - List Product Types
+********************************************************************************
+
+######################################################################
+# PRODUCT DESIGNER: List Product Types
+######################################################################
+
+============================================================
+API CALL: List Product Types (EPD)
+============================================================
+URL: http://modivju0551.northeurope.cloudapp.azure.com/ms-enterprise-product-design-api/api/v1.0.0/products/productTypes
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "productTypes": [
+    {
+      "productTypeId": "XPG.BusTermDeposits",
+      "productTypeName": "Business Term Deposits",
+      "typeDescription": "Business Term Deposits",
+      "classification": "UNCLASSIFIED",
+      "externalProducts": "false",
+      "openProducts": "false",
+      "type": "product",
+      "designer": "product",
+      "status": "Available"
+    },
+    {
+      "productTypeId": "XPG.SavingsAccounts",
+      "productTypeName": "Savings Accounts",
+      "typeDescription": "Savings Accounts",
+      "productLineId": "Accounts",
+      "productLineName": "Accounts",
+      "productGroupId": "XPG.SavingsAccounts",
+      "productGroupName": "Savings Accounts",
+      "classification": "CLASSIFIED",
+      "externalProducts": "false",
+      "openProducts": "false",
+      "type": "product",
+      "designer": "product",
+      "status": "Available"
+    },
+    {
+      "productTypeId": "XPG.CurrentAccounts",
+      "productTypeName": "Current Accounts",
+      "typeDescription": "Current Accounts",
+      "productLineId": "Accounts",
+      "productLineName": "Accounts",
+      "productGroupId": "XPG.CurrentAccounts",
+      "productGroupName": "Current Accounts",
+      "classification": "CLASSIFIED",
+      "externalProducts": "false",
+      "openProducts": "false",
+      "type": "product",
+      "designer": "product",
+      "status": "Available"
+    },
+    {
+      "productTypeId": "XPG.TermDeposits",
+      "productTypeName": "Term Deposits",
+      "typeDescription": "Term Deposits",
+      "productLineId": "Deposits",
+      "productLineName": "Deposits",
+      "productGroupId": "XPG.TermDeposits",
+      "productGroupName": "Term Deposits",
+      "classification": "CLASSIFIED",
+      "externalProducts": "false",
+      "openProducts": "false",
+      "type": "product",
+      "designer": "product",
+      "status": "Available"
+    }
+  ]
+}
+
+*** SUCCESS ***
+
+
+********************************************************************************
+* STEP 24: PRODUCT DESIGNER - Get Product (ShortTermAutoRolloverDeposit)
+********************************************************************************
+
+######################################################################
+# PRODUCT DESIGNER: Get Product (ShortTermAutoRolloverDeposit)
+######################################################################
+
+============================================================
+API CALL: Get Product Details (ShortTermAutoRolloverDeposit)
+============================================================
+URL: http://modivju0551.northeurope.cloudapp.azure.com/ms-enterprise-product-design-api/api/v1.0.0/references/products/ShortTermAutoRolloverDeposit
+Method: GET
+
+Response Status: 200
+Response Body:
+{
+  "product": {
+    "productId": "ShortTermAutoRolloverDeposit",
+    "productName": "ShortTermAutoRolloverDeposit",
+    "productDescription": "ShortTermAutoRolloverDeposit",
+    "productTypeId": "XPG.TermDeposits",
+    "productGroupId": "XPG.TermDeposits",
+    "productGroupName": "Term Deposits",
+    "productLineId": "Deposits",
+    "productLineName": "Deposits",
+    "externalProduct": "false",
+    "availableCurrency": [
+      {
+        "currencyCode": "USD",
+        "currencyName": "US Dollar",
+        "include": "true"
+      }
+    ],
+    "productFamily": "false",
+    "effectiveDate": "20240901",
+    "publishedProductDates": {
+      "availableDate": "20240901"
+    },
+    "version": "2",
+    "systemReference": [
+      {
+        "serviceId": "deposits",
+        "propertyList": [
+          {
+            "property": "F.DepositAmount",
+            "contextualConditionList": [
+              {
+                "conditionList": [
+                  {
+                    "conditionName": "adhoc",
+                    "currencies": [
+                      {
+                        "currencyCode": "USD",
+                        "attributes": [
+                          {
+                            "attribute": "depositsAmount",
+                            "fields": [
+                              {
+                                "field": [
+                                  {
+                                    "name": "amountNegotiable",
+                                    "value": "true"
+                                  }
+                                ],
+                                "attribute": [
+                                  {
+                                    "attribute": "amountMinMaxMultiples",
+                                    "fields": [
+                                      {
+                                        "field": [
+                                          {
+                                            "name": "minimumAmount",
+                                            "value": "2437.00"
+                                          },
+                                          {
+                                            "name": "maximumAmount",
+                                            "value": "50000.00"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "status": "SUBMITTED_FOR_PUBLISH"
+      }
+    ],
+    "status": "Submitted for Publish",
+    "productAvailabilityStatus": "Available",
+    "productTypeServiceEndPoint": "deposits"
+  },
+  "productType": {
+    "productTypeId": "XPG.TermDeposits",
+    "productTypeName": "Term Deposits",
+    "typeDescription": "Term Deposits",
+    "productLineId": "Deposits",
+    "productGroupId": "XPG.TermDeposits",
+    "classification": "CLASSIFIED",
+    "externalProducts": "false",
+    "openProducts": "false",
+    "type": "product",
+    "designer": "product",
+    "status": "Available",
+    "conditionsVaryBy": "Term",
+    "serviceId": "deposits",
+    "availableCurrency": [
+      {
+        "currencyCode": "USD",
+        "currencyName": "US Dollar"
+      }
+    ],
+    "featureList": [
+      {
+        "feature": "F.DepositTerm",
+        "mandatory": "true"
+      },
+      {
+        "feature": "F.DepositAmount",
+        "mandatory": "true"
+      },
+      {
+        "feature": "F.DepositsRollover",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.Restrictions",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.Statement",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.PartyEligibility",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.ActivityCharges",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.PeriodicCharges",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.CashBack",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.PeriodicCashBack",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.PricingRules",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.ProductPricingBenefits",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.ProductQualification",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.RewardPoints",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.ScheduledCharges",
+        "mandatory": "false"
+      },
+      {
+        "feature": "F.InterestRates",
+        "mandatory": "false"
+      }
+    ],
+    "featureComposition": [
+      {
+        "serviceId": "deposits",
+        "serviceType": "",
+        "serviceFeatureList": [
+          {
+            "feature": "F.DepositTerm",
+            "mandatory": "true",
+            "locked": "false",
+            "ordinal": "0"
+          },
+          {
+            "feature": "F.DepositAmount",
+            "mandatory": "true",
+            "locked": "false",
+            "ordinal": "1"
+          },
+          {
+            "feature": "F.DepositsRollover",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "2"
+          },
+          {
+            "feature": "F.Restrictions",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "3"
+          },
+          {
+            "feature": "F.Statement",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "4"
+          },
+          {
+            "feature": "F.PartyEligibility",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "5"
+          },
+          {
+            "feature": "F.ActivityCharges",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "6"
+          },
+          {
+            "feature": "F.PeriodicCharges",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "7"
+          },
+          {
+            "feature": "F.CashBack",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "8"
+          },
+          {
+            "feature": "F.PeriodicCashBack",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "9"
+          },
+          {
+            "feature": "F.PricingRules",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "11"
+          },
+          {
+            "feature": "F.ProductPricingBenefits",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "12"
+          },
+          {
+            "feature": "F.ProductQualification",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "13"
+          },
+          {
+            "feature": "F.RewardPoints",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "14"
+          },
+          {
+            "feature": "F.ScheduledCharges",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "15"
+          },
+          {
+            "feature": "F.InterestRates",
+            "mandatory": "false",
+            "locked": "false",
+            "ordinal": "16"
+          }
+        ]
+      }
+    ],
+    "productAttributes": [
+      {
+        "attribute": "productDates",
+        "description": "Product Dates",
+        "attributeType": "productDates",
+        "repeatable": "false",
+        "fields": [
+          {
+            "field": [
+              {
+                "name": "AVAILABLE.DATE",
+                "label": "Available Date",
+                "description": "Date the product becomes available for sale",
+                "maximumLength": 11,
+                "dataType": "DATE",
+                "displayOnly": "false",
+                "defaultValue": "",
+                "mandatory": "true"
+              },
+              {
+                "name": "WITHDRAWAL.DATE",
+                "label": "Withdrawal Date",
+                "description": "Date on which a product is removed from the marketing catalogue",
+                "maximumLength": 11,
+                "dataType": "DATE",
+                "displayOnly": "false",
+                "defaultValue": "",
+                "mandatory": "false"
+              },
+              {
+                "name": "EXPIRY.DATE",
+                "label": "Expiry Date",
+                "description": "Date on which no new arrangements for the product can be created",
+                "maximumLength": 11,
+                "dataType": "DATE",
+                "displayOnly": "false",
+                "defaultValue": "",
+                "mandatory": "false"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "features": [
+    {
+      "featureId": "F.DepositAmount",
+      "featureName": "Amount",
+      "featureClassId": "FC.CommitmentAmount",
+      "phasesSupported": "false",
+      "currencySpecific": "true",
+      "serviceId": "deposits",
+      "termVariationSupported": "true",
+      "createdOn": "20260226",
+      "lastEditedOn": "20260226",
+      "currencyOption": {
+        "currencyOptionList": [
+          {
+            "name": "Product",
+            "description": "Product Currency"
+          },
+          {
+            "name": "Feature",
+            "description": "Feature Currency"
+          }
+        ]
+      },
+      "currencies": [
+        {
+          "currencyName": "",
+          "currencyCode": "",
+          "inputable": "",
+          "attributes": [
+            {
+              "attribute": "depositsAmount",
+              "description": "Amount",
+              "attributeType": "amount",
+              "repeatable": "false",
+              "attributeRule": "",
+              "multipleExclusive": "false",
+              "productData": "false",
+              "hide": "false",
+              "inputable": "",
+              "multiTypes": "false",
+              "variationSupported": "false",
+              "fields": [
+                {
+                  "variation": "",
+                  "field": [
+                    {
+                      "name": "defaultAmount",
+                      "label": "Default Amount",
+                      "description": "",
+                      "maximumLength": 20,
+                      "dataType": "AMOUNT",
+                      "displayOnly": "false",
+                      "defaultValue": "",
+                      "mandatory": "false",
+                      "multiple": "false",
+                      "fieldRule": "",
+                      "fieldEnableRule": "",
+                      "hidden": "false",
+                      "hide": "false",
+                      "inputable": "",
+                      "tooltip": "",
+                      "exclusiveGroup": ""
+                    },
+                    {
+                      "name": "amountNegotiable",
+                      "label": "Negotiable",
+                      "description": "",
+                      "maximumLength": 10,
+                      "dataType": "BOOLEAN",
+                      "displayOnly": "false",
+                      "defaultValue": "true",
+                      "mandatory": "false",
+                      "multiple": "false",
+                      "fieldRule": "",
+                      "fieldEnableRule": "",
+                      "hidden": "true",
+                      "hide": "false",
+                      "inputable": "",
+                      "tooltip": "",
+                      "exclusiveGroup": ""
+                    }
+                  ],
+                  "attribute": [
+                    {
+                      "attribute": "amountMinMaxMultiples",
+                      "description": "Amount Range and Multiples",
+                      "attributeType": "amountMinMaxMultiples",
+                      "repeatable": "false",
+                      "attributeRule": "amountNegotiable == 'true'",
+                      "multipleExclusive": "false",
+                      "productData": "false",
+                      "hide": "false",
+                      "inputable": "",
+                      "multiTypes": "false",
+                      "variationSupported": "false",
+                      "fields": [
+                        {
+                          "variation": "",
+                          "field": [
+                            {
+                              "name": "minimumAmount",
+                              "label": "Minimum Amount",
+                              "description": "",
+                              "maximumLength": 20,
+                              "dataType": "AMOUNT",
+                              "displayOnly": "false",
+                              "defaultValue": "",
+                              "mandatory": "false",
+                              "multiple": "false",
+                              "fieldRule": "",
+                              "fieldEnableRule": "",
+                              "hidden": "false",
+                              "hide": "false",
+                              "inputable": "",
+                              "tooltip": "",
+                              "exclusiveGroup": ""
+                            },
+                            {
+                              "name": "maximumAmount",
+                              "label": "Maximum Amount",
+                              "description": "",
+                              "maximumLength": 20,
+                              "dataType": "AMOUNT",
+                              "displayOnly": "false",
+                              "defaultValue": "",
+                              "mandatory": "false",
+                              "multiple": "false",
+                              "fieldRule": "",
+                              "fieldEnableRule": "",
+                              "hidden": "false",
+                              "hide": "false",
+                              "inputable": "",
+                              "tooltip": "",
+                              "exclusiveGroup": ""
+                            },
+                            {
+                              "name": "amountMultiples",
+                              "label": "Amount Multiples",
+                              "description": "",
+                              "maximumLength": 5,
+                              "dataType": "NUMERIC",
+                              "displayOnly": "false",
+                              "defaultValue": "",
+                              "mandatory": "false",
+                              "multiple": "false",
+                              "fieldRule": "",
+                              "fieldEnableRule": "",
+                              "hidden": "false",
+                              "hide": "false",
+                              "inputable": "",
+                              "tooltip": "",
+                              "exclusiveGroup": ""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "productGroups": {
+    "productLineId": "Deposits",
+    "productLineName": "Deposits",
+    "lineDescription": "Deposits",
+    "productGroupId": "XPG.TermDeposits",
+    "productGroupName": "Term Deposits",
+    "groupDescription": "Term Deposits"
+  }
+}
+
+*** SUCCESS ***
+
+>>> Successfully retrieved product: ShortTermAutoRolloverDeposit
+
+
+================================================================================
+DEMO FLOW COMPLETED - ALL WORKING APIS EXERCISED
+================================================================================
+Execution Finished: 2026-02-27T11:25:29.395707
+
+--- CREATED ENTITIES SUMMARY ---
+Party ID: 2605821099
+Party Name: Demo80410E Rodriguez
+
+Current Account: 1013717512
+  Holdings Ref: GB0010001-1013717512
+  Settlement Key: deposits|GB0010001|1013717512
+Savings Account: 1013717528
+Second Account: 1013717539
+Term Deposit: 1013717547
+Personal Loan: AA25105KC4Y2
+
+--- SERVICES TESTED ---
+Party Service: Create Party, Get Party Details, Get Party Arrangements
+Deposits Service: Current Account, Savings Account, Credit, Debit, Transfer,
+  Reserve Funds, Funding, Fund Blocks (CRUD), Overdrafts (CRUD),
+  Account Balances, Account Statement, Term Deposits (lifecycle + query)
+Holdings Service: Account Details, Transactions, Party Arrangements
+Transact/Lending: Consumer Loan, Personal Loan, Loan Details, Schedules, Customer Arrangements
+Product Designer (EPD): List Products, List Product Types, Get Product By ID
+
+--- KNOWN NON-WORKING APIs on modivju (SKIPPED) ---
+- delete-fund-block: DELETE /holdings/fundBlocks/{ref} (schema error)
+- get-overdraft-status: GET /holdings/accounts/{id}/overdraftStatus
+- get-interest-accruals: GET /holdings/accounts/{id}/interestAccruals
+- change-branch: PUT /holdings/accounts/{id}/branch
+- change-channel: PUT /holdings/accounts/{id}/channel
+- change-dormancy: PUT /holdings/accounts/{id}/dormancyStatus
+- post-restriction: PUT /holdings/accounts/{id}/restrictions
+- change-statement-frequency: PUT /holdings/accounts/{id}/statementFrequencies
+- account-opening-sim: POST /holdings/accounts/simulation
+- account-migration: POST /holdings/accounts/migrations
+- TD management (rollover, changeTerm, earlyWithdrawal, etc.): 404/405
+
+Detailed logs saved to: demooutput.txt
+================================================================================

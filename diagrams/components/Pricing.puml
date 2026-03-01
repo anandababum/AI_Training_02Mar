@@ -1,0 +1,60 @@
+@startuml Pricing
+!theme plain
+
+title Pricing
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam roundcorner 8
+
+skinparam package {
+    BackgroundColor #F0F2F8
+    BorderColor #5C6BC0
+    BorderThickness 2
+    FontColor #283593
+    FontSize 14
+    FontStyle bold
+    stereotypeFontSize 0
+}
+
+skinparam rectangle {
+    BorderThickness 1.5
+    FontSize 11
+    FontColor #263238
+}
+
+skinparam database {
+    BackgroundColor #FFF3E0
+    BorderColor #E65100
+    FontColor #37474F
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #546E7A
+    FontColor #455A64
+    FontSize 10
+    Thickness 1.5
+}
+
+top to bottom direction
+
+package "Pricing" {
+    rectangle "**Pricing Engine Service**\nManages and processes\npricing for all products" as PES #C8E6C9
+    rectangle "**Pricing Engine Batch**\nBatch pricing\nprocessing" as PEB #E8F5E9
+    rectangle "**Pricing Engine API**\nREST API / JSON\nPricing configuration" as PEA #BBDEFB
+    database "Pricing DB\n(SQL)" as PDB
+
+    PEA --> PES : Calls
+    PEA --> PEB : Triggers
+    PES --> PDB : Reads/Writes
+}
+
+PubSubBroker -[#E91E63]-> PES : <color:#E91E63>Product Config Events</color>
+PES -[#43A047,dashed]-> Party : <color:#43A047>Reads via MDAL</color>
+PES -[#43A047,dashed]-> Holdings : <color:#43A047>Reads via MDAL</color>
+PES -[#E91E63]-> EventStore : <color:#E91E63>Publishes Events</color>
+Workbench -[#5C6BC0,dashed]-> PES : Configures
+Workbench -[#5C6BC0,dashed]-> PEA : Configures
+
+@enduml

@@ -1,0 +1,2072 @@
+account:
+  dataType: string
+  description: Identifies the specific account in which funds are blocked, typically
+    the account number.
+  example: '1013724489'
+accountBalance:
+  dataType: number
+  description: Represents the real-time available balance of the account, showing
+    accessible funds.
+  example: 1000.0
+accountIBAN:
+  dataType: string
+  description: Defines the IBAN code of the beneficiary's account.
+  example: GB83DEMO6016131013724489
+  linkedField:
+  - IBAN.BEN
+accountId:
+  contexts:
+    simulateEarlyWithdrawals:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_Arrangement
+  dataType: string
+  description: Unique identifier of the account. For example - 123456.
+  example: '123456'
+  linkedField:
+  - AA.ARRANGEMENT.ACTIVITY_Arrangement
+  - BEN.ACCT.NO
+accountName:
+  dataType: string
+  description: Defines the name of the account. For example, "MySavingsAccount" or
+    "MyCurrentAccount".
+  example: MySavingsAccount" or "MyCurrentAccount
+accountOwner:
+  dataType: string
+  description: Contains the name of the customer associated with the term deposit
+    account.
+  example: accountOwner
+accountReference:
+  dataType: string
+  description: Contains the unique alternate account identifier linked to referenceType,
+    e.g., IBAN or legacy system.
+  example: QUOT246813
+accountReferences:
+  dataType: array
+  description: Contains the array of alternate references for the account. This is
+    an optional array to be used only when alternate identification has to be updated
+    at the time of account opening.
+  items:
+  - accountReference
+  - referenceType
+accountType:
+  dataType: string
+  description: Defines the type of the beneficiary's account as identified by their
+    bank (e.g., Current, Savings, CLABE, Mobile).
+  example: accountType
+  linkedField:
+  - BACC.PRP.SCH.NAME
+accounts:
+  dataType: array
+  description: Contains all of the accounts related to the specified party.
+  items:
+  - accountBalance
+  - accountId
+  - accountName
+  - status
+  - branch
+  - channel
+  - companyCode
+  - contractDate
+  - currency
+  - dormancyStatus
+  - dormancyStatusDate
+  - lineOfBusiness
+  - parties
+  - partyId
+  - partyRole
+  - productId
+  - productType
+  - startDate
+  - subAccounts
+  - subAccount
+  - subAccountBalance
+  - subAccountCurrency
+  - subAccountProduct
+accrualAmount:
+  dataType: number
+  description: Defines the interest amount accrued for that specific day or period.
+  example: 1000.0
+accrualDate:
+  dataType: string
+  description: Defines the date for which interest was accrued. The format of the
+    date is yyyy-mm-dd.
+accrualDays:
+  dataType: integer
+  description: Defines the number of days for which the interest was accrued.
+  example: 30
+accrualEndDate:
+  dataType: string
+  description: Defines the date on which the interest accrual period ends. The format
+    of the date is yyyy-mm-dd.
+accrualStartDate:
+  dataType: string
+  description: Defines the date on which the interest accrual period starts. The format
+    of the date is yyyy-mm-dd.
+accruals:
+  dataType: array
+  description: Contains a detailed breakdown of daily or periodic accruals.
+  items:
+  - accrualAmount
+  - accrualDate
+  - accrualDays
+  - balance
+  - interestRate
+accruedInterest:
+  contexts:
+    getLoanBalances:
+      description: Reflects the total interest accrued on the loan to date.
+  dataType: string
+  description: Reflects the total interest accrued on the deposit to date.
+  example: accruedInterest
+acquirer:
+  dataType: string
+  description: Identifies the acquiring institution or acquirer code linked to the
+    transaction.
+  example: acquirer
+activities:
+  dataType: array
+  description: Provides the list of activity records or entries associated with the
+    account.
+  items:
+  - activityAmount
+  - activityDate
+  - activityReference
+activityAmount:
+  dataType: number
+  description: Captures the monetary value involved in a specific account activity.
+  example: 1000.0
+activityDate:
+  dataType: string
+  description: Captures the banking or booking date of an activity. The format of
+    the date is yyyy-mm-dd.
+activityReference:
+  contexts:
+    reversePostedActivity:
+      description: Contains the unique reference id of the activity that will be reversed.
+  dataType: string
+  description: Contains the unique reference id generated for the activity that was
+    performed.
+  example: AAACT25105T3FKC472
+  linkedField:
+  - AA.ARRANGEMENT.ACTIVITY_Id
+adjustCustMarginFreq:
+  dataType: string
+  description: Frequency at which the customer margin component of the interest adjustment
+    is reset, reviewed or recalculated.
+  example: Quarterly
+adjustCustMarginGrid:
+  dataType: string
+  description: Identifier of the customer margin grid used to determine margin adjustments
+    at arrangement level.
+adjustCustMarginOper:
+  dataType: string
+  description: Operation applied to combine the customer margin with the base rate,
+    such as adding or subtracting.
+  example: ADD
+adjustCustMarginType:
+  dataType: string
+  description: Defines whether there are single or multiple customer margins to be
+    considered while arriving at the negotiated interest rate.
+  example: SINGLE
+adjustCustomRate:
+  dataType: boolean
+  description: Indicates whether a custom interest rate is used instead of a standard
+    rate for this adjustment.
+adjustExpirydate:
+  dataType: string
+  description: Date on which the pricing adjustment expires and is no longer applied.
+adjustFixedRate:
+  dataType: string
+  description: Negotiated fixed rate applied.
+  example: '3.75'
+adjustFloatingIndex:
+  dataType: string
+  description: Reference index used to determine the floating rate component of the
+    adjustment.
+  example: SOFR
+adjustFloatingNotice:
+  dataType: string
+  description: Floating notice defined at the time of negotiation.
+  example: 2 days
+adjustFloatingRate:
+  dataType: string
+  description: Floating rate based on the index or override floating rate defined
+    at the time of negotiation.
+adjustInitialResetDate:
+  dataType: string
+  description: Initial date on which the floating or periodic rate is first reset.
+adjustLinkedRate:
+  dataType: boolean
+  description: Indicates whether the pricing adjustment is tied to a linked rate product
+    or index.
+adjustPeriodicIndex:
+  dataType: string
+  description: Denotes the periodic index for adjustments defined at the time of negotiation.
+  example: SOFR
+adjustPeriodicMethod:
+  dataType: string
+  description: Method used to derive the periodic rate from an index.
+  example: CLOSEST
+adjustPeriodicPeriod:
+  dataType: string
+  description: Period over which the periodic rate adjustment applies.
+  example: 6 months
+adjustPeriodicPeriodType:
+  dataType: string
+  description: Specifies the period context for periodic rate adjustments (e.g., at
+    maturity, renewal or reset period).
+  example: RESET.PERIOD
+adjustPeriodicRate:
+  dataType: string
+  description: Interest rate applied during the specified periodic period of the adjustment.
+  example: '1.50'
+adjustPeriodicReset:
+  dataType: string
+  description: Frequency or schedule at which the periodic rate resets.
+  example: Monthly
+adjustPricingClassName:
+  dataType: string
+  description: Class name or category under which this pricing adjustment is grouped.
+  example: INTEREST
+adjustPricingName:
+  dataType: string
+  description: Indicates the interest, charge and periodic charges attribute name
+    which has to be adjusted with manual pricing.
+  example: SpecialRate2026
+adjustRateGrid:
+  dataType: string
+  description: Identifier of the rate grid used to look up standard rates.
+  example: RATE_GRID_01
+adjustRateType:
+  dataType: string
+  description: Defines the type of interest rate being adjusted.
+  example: FIXED
+adjustSpreadOper:
+  dataType: string
+  description: Operation applied to the spread relative to the base rate, such as
+    Add, Multiply or Sub.
+  example: ADD
+adjustSpreadRate:
+  dataType: string
+  description: Spread, in percentage points, applied to the base rate as part of the
+    adjustment.
+  example: '0.50'
+adjustSpreadType:
+  dataType: string
+  description: Categorizes the type of spread being adjusted, such as pricing spread,
+    product spread, risk-free rate spread or customer margin.
+  example: Pricing Spread
+adjustTierAmount:
+  dataType: number
+  description: Monetary amount defining the upper threshold of a deposit balance tier
+    for which the adjustment applies.
+  example: 100000.0
+adjustTierMaxRate:
+  dataType: string
+  description: Indicates the maximum rate that can be applied for the respective tier
+    at the time of negotiation at an arrangement level.
+  example: '5.50'
+adjustTierMinRate:
+  dataType: string
+  description: Lower limit of the interest rate applicable to a specific tier within
+    the pricing adjustment.
+  example: '1.00'
+adjustTierNegativeRate:
+  dataType: string
+  description: Negative interest rate that can be applied at each tier.
+  example: FLOOR.MARGIN
+adjustTierPercent:
+  dataType: string
+  description: Interest rate percentage assigned to the tier in the pricing adjustment.
+  example: '2.50'
+adjustType:
+  dataType: string
+  description: Specifies how the pricing adjustment is applied.
+  example: ADJUST.RATE
+adjustUsagePercent:
+  dataType: string
+  description: The percent defined will be applied on the reference rate or reference
+    rate + margin based on Usage Percent basis configuration at the time of negotiation
+    at an arrangement level.
+  example: '75'
+adjustValue:
+  dataType: number
+  description: Numeric value representing the adjustment amount or percentage to be
+    applied, depending on the adjustment type.
+  example: 0.5
+adjustedFee:
+  dataType: string
+  description: Defines the pricing adjustment, if any, applied to the respective fee
+    type.
+  example: adjustedFee
+adjustedHolidayAmount:
+  contexts:
+    getPaymentSchedule:
+      description: Defines the installment amount associated with the holiday date.
+  dataType: string
+  example: '1250.00'
+adjustmentReason:
+  dataType: string
+  description: Explanation for granting the pricing adjustment.
+  example: Valued Customer
+amortisationTerm:
+  contexts:
+    createMortgages:
+      description: Contains the term for which the loan repayment must be amortised.
+        This is used to calculate the actual payment amount.
+  dataType: string
+  example: 1Y
+amortizationTerm:
+  dataType: string
+  description: Length of the amortization period for a mortgage.
+amount:
+  contexts:
+    updateCommitmentSchedule:
+      description: Monetary amount associated with the commitment update.
+  dataType: number
+  example: 250000.0
+amountBlocked:
+  dataType: number
+  description: Denotes the portion of funds that are reserved, blocked, or placed
+    on hold within the account, rendering them unavailable for customer use.
+  example: 1000.0
+applicationId:
+  dataType: string
+  description: Contains the application id of the service.
+  example: '189993'
+autoRollover:
+  dataType: string
+  description: Defines whether the rollover type is automatic (Yes) or manual (No).
+  example: autoRollover
+availabilityStatus:
+  dataType: string
+  description: Indicates availability of the respective service. Defaults to 'AVAILABLE'
+    if omitted.
+  example: CURRENT
+availableBalance:
+  dataType: number
+  description: Defines the usable balance in the account after considering cleared
+    balance, pending debits, blocked funds, and limits.
+  example: 1000.0
+balance:
+  contexts:
+    getPaymentSchedule:
+      description: Contains the outstanding balance after the installment has been
+        paid.
+  dataType: number
+  description: Defines the balance considered for interest calculation on the respective
+    accrual date.
+  example: 1000.0
+balanceAmount:
+  dataType: number
+  description: Specifies the amount associated with the respective balance type.
+  example: 1000.0
+balanceName:
+  dataType: string
+  description: Name or type of balance to which the repayment applies, such as principal
+    or interest.
+  example: PRINCIPAL
+balanceType:
+  dataType: string
+  description: Indicates the type of balance displayed.
+  example: balanceType
+  reference: AC.BALANCE.TYPE
+balances:
+  contexts:
+    loanRepayment:
+      description: Contains details of the balances being repaid for the loan.
+  dataType: array
+  description: List of balance details being migrated for the account.
+  items:
+  - balanceAmount
+  - balanceType
+  - property
+beneficiaryCustomerId:
+  contexts:
+    createBeneficiary:
+      linkedField:
+      - BEN.CUSTOMER
+    updateBeneficiary:
+      linkedField:
+      - BEN.CUSTOMER
+  dataType: string
+  description: Customer ID of the beneficiary. Mutually exclusive with beneficiaryCustomerName.
+  example: '189993'
+beneficiaryCustomerName:
+  dataType: string
+  description: Defines the customer name of the beneficiary.
+  example: Name
+  linkedField:
+  - BEN.CUSTOMER.NAME
+beneficiaryId:
+  dataType: string
+  description: Unique identifier of the beneficiary. For example - BEN2507609209.
+  example: BEN2507609209
+beneficiaryName:
+  dataType: string
+  description: Full name of the beneficiary.
+  example: John Smith
+benefitAmount:
+  dataType: string
+  description: Defines the adjustment performed to the respective fee type, for the
+    specified benefit type.
+  example: benefitAmount
+benefitDetails:
+  dataType: array
+  description: Contains the benefit details such as program, type, and amount.
+  items:
+  - benefitAmount
+  - benefitProgram
+  - benefitType
+benefitProgram:
+  dataType: string
+  description: Defines the benefit program name that was applied to the respective
+    fee type in order to adjust the original fee amount.
+  example: benefitProgram
+benefitType:
+  dataType: string
+  description: Defines the benefit type applied to the fee.
+  example: benefitType
+billType:
+  dataType: string
+  description: Defines the type of bill associated with the loan that the status will
+    be changed for, e.g. PAYMENT or INSTALLMENT.
+  example: PAYMENT
+blockFundsKey:
+  dataType: string
+  description: Provides the unique identifier assigned to a blocked fund entry.
+  example: blockFundsKey
+blockRemarks:
+  dataType: string
+  description: Short description explaining why the funds are blocked.
+  example: blockRemarks
+blockedAmount:
+  dataType: number
+  description: Defines the amount of funds locked or blocked in the account.
+  example: 1000.0
+  linkedField:
+  - AC.LOCKED.EVENTS_LockedAmount
+blockedFunds:
+  dataType: array
+  description: List of blocked fund entries for the account.
+  items:
+  - amountBlocked
+  - blockFundsKey
+  - blockRemarks
+  - blockingReference
+  - endDate
+  - startDate
+blockingCode:
+  dataType: string
+  description: Predefined code used to apply a posting restriction linked to restrictionCode.
+  example: ABC123
+  reference: EB.LOOKUP BLOCK.REASON.CODES
+blockingReason:
+  dataType: string
+  description: Free text explaining why a posting restriction was applied.
+  example: blockingReason
+blockingReference:
+  dataType: string
+  description: Contains the unique reference id generated for the blocked funds activity
+    that was performed.
+  example: QUOT246813
+  linkedField:
+  - AC.LOCKED.EVENTS_ReserveAltKey
+bookingDate:
+  dataType: string
+  description: Captures the official booking date of the transaction in the bank's
+    records.
+branch:
+  contexts:
+    createConsumerLoans:
+      description: Defines the branch to which the loan belongs.
+    createLOC:
+      description: Defines the branch to which the loan belongs.
+    createMortgages:
+      description: Defines the branch to which the loan belongs.
+    getCustomerLoanInfo:
+      description: Defines the branch to which the loan belongs.
+  dataType: string
+  description: Defines the branch to which the account belongs.
+  example: '01123'
+  reference: ST.BRANCH
+changeProduct:
+  dataType: string
+  description: Defines whether to change the product.
+  example: changeProduct
+channel:
+  dataType: string
+  description: Captures the origination or servicing channel through which the account
+    or transaction was initiated, such as BRANCH or ONLINE.
+  example: channel
+  reference: EB.CHANNEL
+closingBalance:
+  dataType: string
+  description: Reflects the closing balance of the account at the end date of the
+    statement period.
+  example: closingBalance
+code:
+  dataType: string
+  description: Identifier of the business/system error message encountered during
+    the request.
+  example: ABC123
+codeId:
+  dataType: string
+  description: Contains the id of the reference code.
+  example: '189993'
+codeName:
+  dataType: string
+  description: Contains the name of the reference code.
+  example: ABC123
+commitment:
+  dataType: array
+  description: Commitment details for each commitment associated with a loan, including
+    start and end dates with the total amount.
+commitmentAmount:
+  dataType: string
+  description: Term length for the loan, using D,W,M,Y to indicate days, weeks, months
+    and years.
+  example: 15Y
+commitments:
+  dataType: array
+  description: List of commitment entries associated with the arrangement, each detailing
+    committed amounts and effective periods.
+  items:
+  - commitmentAmount
+  - commitment
+companyCode:
+  dataType: string
+  description: Defines the company/entity to which the account is maintained.
+  example: GB0010001
+companyId:
+  contexts:
+    accountTakeoverAccounts:
+      description: The system supports multiple companies/entities within it. This
+        tag defines the company code to which the new account will be created.
+    createAccountSim:
+      description: The system supports multiple companies/entities within it. This
+        tag defines the company code to which the new account will be created.
+    createCurrentAccounts:
+      description: The system supports multiple companies/entities within it. This
+        tag defines the company code to which the new account will be created.
+    createSavingsAccounts:
+      description: The system supports multiple companies/entities within it. This
+        tag defines the company code to which the new account will be created.
+    getReference:
+      description: Defines the company/entity to which the account is maintained.
+    getScheduleForDeposit:
+      description: Defines the company/entity to which the account is maintained.
+    simulateAccountsExecution:
+      description: The system supports multiple companies/entities within it. This
+        tag defines the company code to which the new account will be created.
+  dataType: string
+  description: The system supports multiple companies/entities within it. This tag
+    defines the company code to which the new account will be created.
+  example: '189993'
+contractDate:
+  dataType: string
+  description: Defines the date on which the account was created. The format of the
+    date is yyyy-mm-dd.
+credentials:
+  contexts:
+    getReference:
+      description: Username and password to authenticate the API request in the system.
+  dataType: string
+  description: Username and password to authenticate the API request in the system.
+  example: credentials
+creditAccount:
+  contexts:
+    createCreditAccount:
+      linkedField:
+      - AC.ENTRY.PARAM_Account
+    createDisbursement:
+      description: Defines the account to which funds will be credited for the transaction.
+    createInternalTransfer:
+      linkedField:
+      - AC.ENTRY.PARAM_Account
+  dataType: string
+  description: Defines the account for which funds will be credited for the transaction.
+  example: creditAccount
+creditActivity:
+  dataType: string
+  description: Defines the activity code used to credit the settlement account for
+    the appropriate bill amount.
+  example: creditActivity
+creditCurrency:
+  contexts:
+    createCreditAccount:
+      linkedField:
+      - AC.ENTRY.PARAM_Currency
+  dataType: string
+  description: Contains the 3-digit ISO currency code that indicates the currency
+    in which the funds are credited. For example - USD.
+  example: USD
+creditLimit:
+  contexts:
+    getCommitmentSchedule:
+      description: Credit limit given to the customer when the line of credit was
+        created.
+    updateCommitmentSchedule:
+      description: New credit limit for the line of credit account.
+  dataType: string
+  description: Contains the credit limit given to the customer when the line of credit
+    is created.
+  example: '25000'
+currency:
+  contexts:
+    createConsumerLoans:
+      description: Contains the 3-digit ISO currency code that indicates the currency
+        of the loan. For example - USD.
+    createLOC:
+      description: Contains the 3-digit ISO currency code that indicates the currency
+        of the loan. For example - USD.
+    createMortgages:
+      description: Contains the 3-digit ISO currency code that indicates the currency
+        of the loan. For example - USD.
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_Currency
+    getCustomerLoanInfo:
+      description: Contains the 3-digit ISO currency code that indicates the currency
+        of the loan. For example - USD.
+    getLoanBalances:
+      description: Contains the 3-digit ISO currency code that indicates the currency
+        of the loan. For example - USD.
+    getPaymentSchedule:
+      description: Contains the 3-digit ISO currency code that indicates the currency
+        of the loan. For example - USD.
+    loanRepayment:
+      description: Contains the 3-digit ISO currency code that indicates the currency
+        of the loan. For example - USD.
+    simulateEarlyWithdrawals:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_Currency
+  dataType: string
+  description: Contains the 3-digit ISO currency code that indicates the currency
+    of the account. For example - USD.
+  example: USD
+  linkedField:
+  - AA.ARRANGEMENT.ACTIVITY_Currency
+  - PAYMENT.CCY
+  reference: CURRENCY.PARAM
+currentBalance:
+  contexts:
+    getCustomerLoanInfo:
+      description: Contains the current outstanding balance of the loan.
+  dataType: string
+  example: '15000'
+customerName:
+  dataType: string
+  description: Full name of the customer associated with the loan or credit product.
+  example: Jane Doe
+dateOpened:
+  dataType: string
+  description: The date when the account was opened.
+dayBasisParts:
+  dataType: string
+  description: Day-count convention used for interest calculation.
+dayInclusionType:
+  dataType: string
+  description: Indicates whether both first and last day are included in the interest
+    calculation.
+  example: dayInclusionType
+debitAccount:
+  contexts:
+    createReserveFunds:
+      description: Defines the account in which funds will be reserved for the transaction.
+  dataType: string
+  description: Defines the account from which funds will be debited for the transaction.
+  example: debitAccount
+  linkedField:
+  - AC.ENTRY.PARAM_Account
+debitActivity:
+  dataType: string
+  description: Defines the activity code used to debit the settlement account for
+    the appropriate bill amount.
+  example: debitActivity
+debitCurrency:
+  dataType: string
+  description: Contains the 3-digit ISO currency code that indicates the currency
+    in which the funds are debited. For example - USD.
+  example: USD
+  linkedField:
+  - AC.ENTRY.PARAM_Currency
+defaultBeneficiaryId:
+  contexts:
+    settlementInstructions:
+      linkedField:
+      - AA.PRD.DES.SETTLEMENT_DefaultBeneficiary
+  dataType: string
+  description: Specifies the beneficiary to be debited or credited by default, when
+    no detailed instructions exist, for the billed amount.
+  example: '189993'
+defaultFrequency:
+  dataType: string
+  description: Specifies the default frequency used for payments or interest accrual
+    when unspecified in the loan agreement.
+  example: Monthly
+defaultSettlementAccountId:
+  contexts:
+    settlementInstructions:
+      linkedField:
+      - AA.PRD.DES.SETTLEMENT_DefaultSettlementAccount
+  dataType: string
+  description: Specifies the account number to be debited or credited by default,
+    when no detailed instructions exist, for the billed amount.
+  example: '1013724489'
+depositAmount:
+  contexts:
+    createTermDeposits:
+      linkedField:
+      - AA.PRD.DES.TERM.AMOUNT_Amount
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.PRD.DES.TERM.AMOUNT_Amount
+  dataType: number
+  description: Principal amount for which the deposit account is opened.
+  example: 1000.0
+depositBalance:
+  dataType: string
+  description: Reflects the principal amount currently held in the deposit arrangement.
+  example: depositBalance
+depositTerm:
+  contexts:
+    createTermDeposits:
+      linkedField:
+      - AA.ARRANGEMENT.ACTIVITY_Term
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_Term
+  dataType: string
+  description: Duration of the deposit in D/W/M/Y format to indicate days, weeks,
+    months and years. For example, 7D, 2W, or 1M.
+  example: 7D, 2W, or 1M
+deposits:
+  dataType: array
+  description: Contains all of the deposits related to the specified party.
+  items:
+  - accountBalance
+  - accountId
+  - accountName
+  - branch
+  - channel
+  - companyCode
+  - contractDate
+  - currency
+  - status
+  - dormancyStatus
+  - dormancyStatusDate
+  - lineOfBusiness
+  - maturityDate
+  - parties
+  - partyId
+  - partyRole
+  - productId
+  - productType
+  - startDate
+  - subAccounts
+  - subAccount
+  - subAccountBalance
+  - subAccountCurrency
+  - subAccountProduct
+deviceId:
+  contexts:
+    getReference:
+      description: Identifies the device type.
+  dataType: string
+  description: Identifies the device type.
+  example: '189993'
+disablePagination:
+  contexts:
+    getBeneficiary:
+      description: Defines the availability of the pagination attributes in the header.
+        If it is set to true, the system will fetch all the data without pagination.
+    getReference:
+      description: Defines the availability of the pagination attributes in the header.
+        If it is set to true, the system will fetch all the data without pagination.
+  dataType: boolean
+  description: Defines the availability of the pagination attributes in the header.
+    If it is set to true, the system will fetch all the data without pagination.
+  example: false
+disbursementAccount:
+  dataType: string
+  description: Defines the account id to which the loan amount will be disbursed at
+    the time of loan creation.
+  example: '15000'
+dormancyStatus:
+  dataType: string
+  description: Specifies the operative status of the account (e.g., active, inactive,
+    dormant, unclaimed).
+  example: CURRENT
+  reference: AA.DORMANCY.STATUS
+dormancyStatusDate:
+  dataType: string
+  description: Records the date when the account's dormancy status became effective
+    or was last updated. The format of the date is yyyy-mm-dd.
+effectiveDate:
+  contexts:
+    simulateEarlyWithdrawals:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_EffectiveDate
+  dataType: string
+  description: Defines the date on which the change goes into effect. Defaults to
+    the current banking date if omitted. The format of the date is yyyy-mm-dd.
+  linkedField:
+  - AA.ARRANGEMENT.ACTIVITY_EffectiveDate
+effectiveRate:
+  dataType: string
+  description: Defines the effective rate of the term deposit account.
+  example: effectiveRate
+enablePayinSettlement:
+  dataType: boolean
+  description: Defines if the settlement instructions that are configured for receiving
+    amounts are active (true) or not (false).
+enablePayoutSettlement:
+  dataType: boolean
+  description: Defines if the settlement instructions that are configured for paying
+    out amounts are active (true) or not (false).
+endDate:
+  dataType: string
+  description: Defines the date on which the transaction, payment, or change ends.
+    The format of the date is yyyy-mm-dd.
+error:
+  dataType: array
+  description: The business, arrangement, or system error messages raised.
+  items:
+  - code
+  - message
+  - property
+expireOnTermChanges:
+  dataType: boolean
+  description: Indicates whether the adjustment to be expired or retained during reset
+    activities. Set the value to true if adjustment need to be expired or set the
+    value to false if adjustment need to be retained
+feeAmount:
+  contexts:
+    earlyPayoffSimulation:
+      description: Fee charged associated with the specific fee that must be paid
+        in the early payoff simulation
+    simulateEarlyWithdrawals:
+      description: Fee charged to the customer for executing an early withdrawal simulation.
+  dataType: number
+  example: 25.0
+feeDetails:
+  dataType: array
+  description: Contains the fee details such as name, type, and calculated fee values.
+  items:
+  - adjustedFee
+  - feeName
+  - feeType
+  - finalFee
+  - originalFee
+feeName:
+  dataType: string
+  description: Defines the name of the applied fee.
+  example: Name
+feeType:
+  dataType: string
+  description: Defines if the fee is payable to the customer (CREDIT such as cash
+    back or bonus) or payable by the customer (DEBIT).
+  example: feeType
+fees:
+  contexts:
+    earlyPayoffSimulation:
+      description: All of the fees incurred when committing an early payoff simulation
+        activity.
+  dataType: array
+  description: The fees associated for this activity and account
+finalFee:
+  dataType: string
+  description: Defines the final fee amount, for the respective fee type, after the
+    fee adjustment.
+  example: finalFee
+frequency:
+  dataType: string
+  description: Specifies how often events in the commitment schedule take place, such
+    as monthly or quarterly.
+  example: Monthly
+fundBlockId:
+  dataType: string
+  description: Contains the unique reference id generated for the blocked funds activity
+    that was performed.
+  example: '189993'
+fundingAccount:
+  contexts:
+    createTermDeposits:
+      linkedField:
+      - AA.PRD.DES.SETTLEMENT_PayinAccount
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.PRD.DES.SETTLEMENT_PayinAccount
+  dataType: string
+  description: Defines the account from which funds are debited to create the deposit.
+  example: fundingAccount
+fundingAmount:
+  dataType: number
+  description: Contains the amount that must be credited to the account.
+  example: 1000.0
+holidayDate:
+  dataType: string
+  description: Defines the date of the installment that was defined as a holiday.
+    The format of the date is yyyy-mm-dd.
+holidayPeriod:
+  dataType: array
+  description: Contains the holiday period details, including the respective dates
+    and amounts of the holiday.
+  items:
+  - holidayDate
+  - newAmount
+  - originalInstallmentAmount
+holidaySchedules:
+  contexts:
+    getPaymentSchedule:
+      description: List of holiday dates and their adjusted amounts.
+  dataType: array
+  items:
+  - adjustedHolidayAmount
+  - holidayDate
+identificationCode:
+  dataType: string
+  description: Defines the id of the identification document used to verify the beneficiary.
+  example: ABC123
+identificationType:
+  dataType: string
+  description: Defines the type of identification document used to verify the beneficiary
+    (e.g Ta Number, SSN, etc).
+  example: identificationType
+identifications:
+  dataType: array
+  description: Defines the identification documents that verify the beneficiary.
+  items:
+  - identificationCode
+  - identificationType
+  linkedField:
+  - BENEFICIARY.OT
+installmentAmount:
+  contexts:
+    getPaymentSchedule:
+      description: Contains the total amount due for the installment.
+  dataType: string
+  example: '1000'
+installmentIndex:
+  dataType: number
+  description: Numerical index representing the order of installments in a payment
+    schedule.
+installmentNumber:
+  contexts:
+    getPaymentSchedule:
+      description: Defines the sequential number of the respective installment.
+  dataType: integer
+  example: 3
+interest:
+  contexts:
+    getPaymentSchedule:
+      description: Contains the interest amount for the respective installment.
+  dataType: array
+  description: Contains the interest details, such as frequency and type of an account.
+  items:
+  - interestRate
+  - interestRateDate
+  - interestType
+  - tierThreshold
+  - tierThresholdType
+  - tierType
+interestAdjustment:
+  dataType: array
+  description: Identifiers representing interest adjustments enforced on the account.
+interestAmount:
+  contexts:
+    earlyPayoffSimulation:
+      description: Total accrued interest that must be paid in the early payoff simulation.
+    simulateEarlyWithdrawals:
+      description: Amount of interest that would be paid out in the early withdrawal
+        simulation.
+  dataType: number
+  example: 150.0
+interestDayBasis:
+  dataType: string
+  description: Defines the basis for the interest rate (e.g., Actual/360).
+  example: interestDayBasis
+interestFrequency:
+  dataType: string
+  description: Defines how often interest accrues or is payable on the loan.
+  example: Monthly
+interestPayoutFrequency:
+  contexts:
+    createTermDeposits:
+      linkedField:
+      - AA.PRD.DES.PAYMENT.SCHEDULE_PaymentFreq
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.PRD.DES.PAYMENT.SCHEDULE_PaymentFreq
+  dataType: string
+  description: Defines the frequency at which the interest payments will be made.
+  example: interestPayoutFrequency
+interestPayoutOption:
+  contexts:
+    createTermDeposits:
+      linkedField:
+      - AA.PRD.DES.PAYMENT.SCHEDULE_StartDate
+      - AA.PRD.DES.PAYMENT.SCHEDULE_PaymentMethod
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.PRD.DES.PAYMENT.SCHEDULE_StartDate
+      - AA.PRD.DES.PAYMENT.SCHEDULE_PaymentMethod
+  dataType: string
+  description: Defines how the interest must be paid to the customer.
+  example: interestPayoutOption
+interestRate:
+  dataType: number
+  description: Defines the applied interest rate for the respective accrual date.
+  example: 4.0
+interestRateDate:
+  dataType: string
+  description: Defines the date at which the interest rate becomes effective.
+interestType:
+  dataType: string
+  description: Defines the type of interest that is applicable to the account.
+  example: interestType
+interests:
+  dataType: array
+  description: Contains a list of interest accrual details for different interest
+    types.
+  items:
+  - accrualEndDate
+  - accrualStartDate
+  - accruals
+  - accrualAmount
+  - accrualDate
+  - accrualDays
+  - balance
+  - interestRate
+  - interestDayBasis
+  - interestType
+  - totalAccrualAmount
+ledgerBalance:
+  dataType: number
+  description: Defines the actual account balance, including uncleared credits.
+  example: 1000.0
+lineOfBusiness:
+  dataType: string
+  description: Specifies the banking line of business (e.g., RETAIL, CORPORATE) under
+    which the account is managed.
+  example: lineOfBusiness
+loanAmount:
+  dataType: string
+  description: Contains the amount for which the loan is created.
+  example: '250000'
+loanCode:
+  dataType: string
+  description: Unique identifier of the loan. For example - 12345.
+  example: '1235673'
+loanOutstanding:
+  contexts:
+    getLoanBalances:
+      description: Defines the amount that is to be repaid by the customer. This is
+        the sum of the principal outstanding, interest accrued, and overdue amount
+        (if any) in the loan arrangement.
+  dataType: string
+  example: '102003.25'
+loanTerm:
+  dataType: string
+  description: Duration of the loan in D/W/M/Y format to indicate days, weeks, months
+    and years. For example, 7D, 2W, or 1M.
+  example: 15Y
+maturityDate:
+  contexts:
+    getCustomerLoanInfo:
+      description: Defines the maturity date of the loan. The format of the date is
+        yyyy-mm-dd.
+  dataType: string
+  description: Defines the maturity date of the account. It is applicable to term
+    deposit and lending products. The format of the date is yyyy-mm-dd.
+maximumPayinAmount:
+  dataType: number
+  description: Defines the maximum bill amount that can be debited to this settlement
+    account. Settlement is processed top-down; totals are not validated against the
+    bill amount.
+  example: 1000.0
+maximumPayoutAmount:
+  dataType: number
+  description: Defines the maximum bill amount that can be credited to this settlement
+    account. Settlement is processed top-down; totals are not validated against the
+    bill amount.
+  example: 1000.0
+merchant:
+  dataType: string
+  description: Defines the merchant code provided in the transaction, enabling transaction
+    source identification.
+  example: merchant
+merchantCategoryCode:
+  dataType: string
+  description: Defines the merchant category code (MCC) used to classify the merchant
+    for the transaction.
+  example: ABC123
+message:
+  dataType: string
+  description: Contains the actual error message that was received during the request.
+  example: message
+narrative:
+  contexts:
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_Narrative
+    simulateEarlyWithdrawals:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_Narrative
+  dataType: string
+  description: Contains an explanation of the changes that were made.
+  example: narrative
+  linkedField:
+  - AA.ARRANGEMENT.ACTIVITY_Narrative
+newAmount:
+  dataType: number
+  description: Defines the new (reduced) installment amount. If not defined, it is
+    assumed that the new installment will be zero (no amount to be paid).
+  example: 1250
+newBranch:
+  dataType: string
+  description: Defines the new branch to which the account will be moved.
+  example: '01123'
+newChannel:
+  dataType: string
+  description: Defines the new origination or servicing channel to which the account
+    will be moved, such as BRANCH or ONLINE.
+  example: newChannel
+newFrequency:
+  contexts:
+    changeStatementFrequencies:
+      linkedField:
+      - AA.PRD.DES.STATEMENT_StmtFqu1
+    updateDepositStatementFrequencies:
+      linkedField:
+      - AA.PRD.DES.STATEMENT_StmtFqu1
+  dataType: string
+  description: Defines the new statement frequency for the account.
+  example: newFrequency
+newInstallmentAmount:
+  dataType: string
+  description: Defines the amount that is payable for the installment.
+newLineOfBusiness:
+  dataType: number
+  description: Specifies the new banking line of business (e.g., RETAIL, CORPORATE)
+    to which the account will be moved.
+  example: 100.0
+  reference: ST.LINE.OF.BUSINESS
+newProductId:
+  dataType: string
+  description: Contains the name of the new product to which the account will be moved
+    (e.g., RegularCurrentAccount).
+  example: RESCL
+nextPaymentAmount:
+  contexts:
+    getCustomerLoanInfo:
+      description: Contains the installment amount that is due on the next payment
+        date of the loan.
+  dataType: string
+  example: '1200'
+nextPaymentDate:
+  contexts:
+    getCustomerLoanInfo:
+      description: Defines the next payment date of the loan based on the loan repayment
+        schedule. The format of the date is yyyy-mm-dd.
+  dataType: string
+nickName:
+  dataType: string
+  description: Defines the nickname of the beneficiary. This name is unique across
+    the system.
+  example: MyNickname
+  linkedField:
+  - NICKNAME
+numberOfInstallments:
+  dataType: number
+  description: Defines the number of installments for which the new installment amount
+    will be applicable.
+  example: 5
+openingBalance:
+  dataType: string
+  description: Reflects the balance of the account prior to the start date of the
+    statement period.
+  example: openingBalance
+openingDate:
+  contexts:
+    createConsumerLoans:
+      description: Defines the date of the loan creation. The format of the date is
+        yyyy-mm-dd.
+    createLOC:
+      description: Defines the date of the loan creation. The format of the date is
+        yyyy-mm-dd.
+    createMortgages:
+      description: Defines the date of the loan creation. The format of the date is
+        yyyy-mm-dd.
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_EffectiveDate
+    getCustomerLoanInfo:
+      description: Defines the date on which the loan account is opened for the customer.
+        The format of the date is yyyy-mm-dd.
+    getPaymentSchedule:
+      description: Defines the date on which the loan account is opened for the customer.
+        The format of the date is yyyy-mm-dd.
+  dataType: string
+  description: Defines the date of the account opening. The format of the date is
+    yyyy-mm-dd.
+  linkedField:
+  - AA.ARRANGEMENT.ACTIVITY_EffectiveDate
+originalContractDate:
+  dataType: string
+  description: Defines the date on which the account was originally created. The format
+    of the date is yyyy-mm-dd.
+originalFee:
+  dataType: string
+  description: Defines the original fee, calculated for the respective fee type.
+  example: originalFee
+originalInstallmentAmount:
+  dataType: string
+  description: Defines the original amount of the installment.
+  example: '1000'
+outstandingAmount:
+  dataType: string
+  description: The total outstanding amount of the loan that needs to be paid off
+    for the early payoff.
+  example: '257183.32'
+overdraftAvailable:
+  dataType: boolean
+  description: Indicates whether the overdraft limit is available for use.
+  linkedField:
+  - AA.PRD.DES.LIMIT_UseSecondaryLimit
+overdraftLimit:
+  dataType: string
+  description: Defines the overdraft limit of the account.
+  example: overdraftLimit
+overdraftLimitAmount:
+  dataType: number
+  description: Maximum amount allowed for overdraft usage.
+  example: 1000.0
+  linkedField:
+  - AA.PRD.DES.LIMIT_SecondaryLimitAmt
+overdraftStatus:
+  dataType: string
+  description: Defines the new overdraft ageing status that will be applied.
+  example: CURRENT
+overdueAmount:
+  contexts:
+    earlyPayoffSimulation:
+      description: The overdue amount that must be paid for the early payoff simulation.
+    getLoanBalances:
+      description: Contains the total amount of overdue payments (includes principal,
+        interest, fees, and charges).
+  dataType: string
+  example: '1233.00'
+overdueBalance:
+  contexts:
+    getCustomerLoanInfo:
+      description: Contains the total balance of the overdue payments (including principal,
+        interest, fees, and charges).
+  dataType: string
+  example: '1200'
+overdueStatus:
+  dataType: string
+  description: Defines the ageing status that the loan will be moved to as a result
+    of a bill being overdue.
+  example: GRC
+ownerCustomerId:
+  dataType: string
+  description: Defines the account id of the owner of the beneficiary.
+  example: '189993'
+  linkedField:
+  - OWNING.CUSTOMER
+page_size:
+  contexts:
+    getBeneficiary:
+      description: The total number of records per page.
+  dataType: integer
+  description: The total number of records per page.
+  example: 1000
+page_start:
+  contexts:
+    getBeneficiary:
+      description: The record from which the response should be displayed.
+  dataType: integer
+  description: The record from which the response should be displayed.
+  example: 1
+page_token:
+  contexts:
+    getBeneficiary:
+      description: Unique id expected to be returned as part of the response from
+        the system.
+  dataType: string
+  description: Unique id expected to be returned as part of the response from the
+    system.
+  example: page_token
+parties:
+  contexts:
+    createConsumerLoans:
+      description: Defines the parties of the loan and their respective roles.
+    createLOC:
+      description: Defines the parties of the loan and their respective roles.
+    createMortgages:
+      description: Defines the parties of the loan and their respective roles.
+    getCustomerLoanInfo:
+      description: Defines the parties of the loan and their respective roles.
+  dataType: array
+  description: Defines the parties of the account and their respective roles.
+  items:
+  - partyId
+  - partyRole
+  - taxationPercent
+partyId:
+  contexts:
+    createConsumerLoans:
+      description: Defines the party involved in the loan.
+    createLOC:
+      description: Defines the party involved in the loan.
+    createMortgages:
+      description: Defines the party involved in the loan.
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_Customer
+    getAccountDetails:
+      description: Customer identifier associated with the account.
+    getCustomerAccountDetails:
+      description: Contains the unique customer identifier used in the account opening
+        process.
+    getCustomerLoanInfo:
+      description: Defines the party involved in the loan.
+    getPartyAccountDetails:
+      description: Unique identifier of the customer. Can represent multiple parties
+        for joint accounts. For example - 189993.
+    getPartyDepositDetails:
+      description: Unique customer identifier used during account opening. Can represent
+        multiple parties for joint accounts.
+  dataType: string
+  description: The party identification number associated with the account.
+  example: '189993'
+  linkedField:
+  - AA.ARRANGEMENT.ACTIVITY_Customer
+partyRole:
+  contexts:
+    createConsumerLoans:
+      description: Defines the role of the party in the loan.
+    createLOC:
+      description: Defines the role of the party in the loan.
+    createMortgages:
+      description: Defines the role of the party in the loan.
+    getCustomerLoanInfo:
+      description: Defines the role of the party in the loan.
+  dataType: string
+  description: Defines the role of the party in the account.
+  example: partyRole
+  reference: AA.PARTY.ROLE
+payOffAmount:
+  dataType: number
+  description: Total amount that must be paid to close the account, including principal
+    and any outstanding interest or fees.
+  example: 10500.0
+payinAccountId:
+  dataType: string
+  description: Specifies the account number to be debited for the billed amount.
+  example: '1013724489'
+payinActivity:
+  dataType: string
+  description: Defines the activity code used to settle the amount for the respective
+    payment type(s).
+  example: payinActivity
+payinBeneficiaryId:
+  dataType: string
+  description: Specifies the beneficiary to be debited for the billed amount.
+  example: '189993'
+payinInstructions:
+  dataType: array
+  description: Contains an array of identifiers representing pay in settlement instructions
+    enforced on the account.
+  items:
+  - debitActivity
+  - enablePayinSettlement
+  - maximumPayinAmount
+  - payinAccountId
+  - payinActivity
+  - payinBeneficiaryId
+  - payinPaymentType
+  - payinPercentage
+  - payinPoProduct
+  - payinSettlementType
+payinPaymentType:
+  dataType: string
+  description: Defines the payment type to which the settlement configuration applies
+    (e.g., for current/savings accounts - Interest, Charge, or Payoff; for deposits
+    - Funding or Charge).
+  example: payinPaymentType
+  reference: AA.PAYMENT.TYPE
+payinPercentage:
+  dataType: number
+  description: Defines the percentage of the bill amount debited to this settlement
+    account. Total percentages for a payment type must not exceed 100%. The last entry
+    should be left blank to represent the remainder. Settlement is processed top-down.
+  example: 4.0
+payinPoProduct:
+  dataType: string
+  description: Defines the payment order product that will be used to perform the
+    payment.
+  example: payinPoProduct
+payinSettlementType:
+  dataType: string
+  description: Defines how the settlement will be handled in case of insufficient
+    funds (e.g., Full, Partial, or None).
+  example: payinSettlementType
+paymentAmount:
+  contexts:
+    createReserveFunds:
+      description: Defines the amount to be reserved for the transaction.
+  dataType: number
+  description: Defines the amount to be transferred for the transaction.
+  example: 1000.0
+  linkedField:
+  - AC.ENTRY.PARAM_Amount
+paymentChanges:
+  contexts:
+    changePaymentSchedule:
+      description: Contains the array of payment changes to be made to the loan.
+  dataType: array
+  description: Contains the array of payment changes to be made to the account.
+  items:
+  - effectiveDate
+  - narrative
+  - paymentFrequency
+  - paymentType
+  - property
+  - startDate
+paymentDate:
+  contexts:
+    getPaymentSchedule:
+      description: Defines the date of the scheduled payment. The format of the date
+        is yyyy-mm-dd.
+  dataType: string
+paymentDescription:
+  dataType: string
+  description: Contains a description of the purpose or reason for the transaction.
+  example: paymentDescription
+  linkedField:
+  - AC.ENTRY.PARAM_Narrative
+paymentFrequency:
+  dataType: string
+  description: Indicates the recurrence interval at which payments are generated.
+  example: paymentFrequency
+paymentHoliday:
+  contexts:
+    getPaymentSchedule:
+      description: Defines whether a payment holiday has been set.
+    setPaymentHoliday:
+      description: Contains the payment holiday details returned by the system.
+    setPaymentHolidaySimulation:
+      description: Contains the payment holiday details returned by the system.
+  dataType: array
+  items:
+  - holidayPeriod
+  - holidayDate
+  - newAmount
+  - originalInstallmentAmount
+paymentMethod:
+  dataType: string
+  description: Describes the payment mechanism used to fulfil scheduled payments,
+    such as direct debit or internal transfer.
+  example: Capitalise
+paymentReservationReference:
+  dataType: string
+  description: Unique reference key for reserved funds in a transaction.
+  example: QUOT246813
+  linkedField:
+  - AC.ENTRY.PARAM_ReservationKey
+paymentSchedule:
+  dataType: array
+  description: Contains the payment schedule details for an account, such as frequency
+    and type.
+  items:
+  - paymentFrequency
+  - paymentType
+  - property
+  - startDate
+paymentSchedules:
+  contexts:
+    getPaymentSchedule:
+      description: List of all scheduled payments for the loan.
+  dataType: array
+  items:
+  - balance
+  - installmentAmount
+  - installmentNumber
+  - interest
+  - paymentDate
+  - paymentType
+  - principal
+paymentTransactionReference:
+  dataType: string
+  description: Unique reference for transactions in deposit/account operations.
+  example: QUOT246813
+  linkedField:
+  - AC.ENTRY.PARAM_TransReference
+paymentType:
+  contexts:
+    setPaymentHoliday:
+      description: Indicates the type of payment (e.g., interest, principal), for
+        which the payment holiday will be applied.
+    setPaymentHolidaySimulation:
+      description: Indicates the type of payment (e.g., interest, principal), for
+        which the payment holiday will be applied.
+  dataType: string
+  description: Indicates the type of payment defined in the payment schedule (e.g.,
+    interest, principal).
+  example: paymentType
+  reference: AA.PAYMENT.TYPE
+paymentValueDate:
+  dataType: string
+  description: Defines the date when the transfer is executed (current, past, or future).
+    The format of the date is yyyy-mm-dd.
+  linkedField:
+  - AC.ENTRY.PARAM_ValueDate
+payoffDate:
+  dataType: string
+  description: Scheduled date for paying off and closing the account.
+payoutAccount:
+  contexts:
+    createTermDeposits:
+      linkedField:
+      - AA.PRD.DES.SETTLEMENT_PayoutAccount
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.PRD.DES.SETTLEMENT_PayoutAccount
+  dataType: string
+  description: Defines the account designated to receive the deposit proceeds, including
+    principal and interest.
+  example: payoutAccount
+payoutAccountId:
+  dataType: string
+  description: Specifies the account number to be credited with the billed amount.
+  example: '1013724489'
+payoutActivity:
+  dataType: string
+  description: Defines the activity code used to settle the amount for the respective
+    payment type(s).
+  example: payoutActivity
+payoutBeneficiaryId:
+  dataType: string
+  description: Specifies the beneficiary to be credited with the billed amount.
+  example: '189993'
+payoutInstructions:
+  dataType: array
+  description: Contains an array of identifiers representing pay out settlement instructions
+    enforced on the account.
+  items:
+  - creditActivity
+  - enablePayoutSettlement
+  - maximumPayoutAmount
+  - payoutAccountId
+  - payoutActivity
+  - payoutBeneficiaryId
+  - payoutPercentage
+  - payoutPoProduct
+  - payoutProperty
+  - payoutPropertyClass
+payoutPercentage:
+  dataType: number
+  description: Defines the percentage of the bill amount credited to this settlement
+    account. Total percentages for a payment type must not exceed 100%. The last entry
+    should be left blank to represent the remainder. Settlement is processed top-down.
+  example: 4.0
+payoutPoProduct:
+  dataType: string
+  description: Defines the payment order product that will be used to perform the
+    payment.
+  example: payoutPoProduct
+payoutProperty:
+  dataType: string
+  description: Defines the property which will be used to credit the respective settlement
+    Account.
+  example: payoutProperty
+payoutPropertyClass:
+  dataType: string
+  description: Defines the property class which will be used to credit the respective
+    settlement Account.
+  example: payoutPropertyClass
+pricingAdjustment:
+  dataType: array
+  description: Array of pricing adjustment objects defining the details of simple
+    or advanced adjustments to be applied to the account.
+principal:
+  contexts:
+    getPaymentSchedule:
+      description: Contains the principal amount for the respective installment.
+  dataType: string
+  example: '1000'
+principalAmount:
+  contexts:
+    simulateEarlyWithdrawals:
+      description: Amount of the principal deposit returned to the customer in the
+        early withdrawal simulation.
+  dataType: number
+  example: 10000.0
+principalFrequency:
+  dataType: string
+  description: Indicates how often principal payments are made on the loan or line
+    of credit.
+  example: Quarterly
+principalOutstanding:
+  contexts:
+    getLoanBalances:
+      description: Gives the current outstanding amount of the principal balance for
+        the loan.
+  dataType: string
+  example: '10000'
+product:
+  dataType: string
+  description: Defines the product code to which the account belongs.
+  example: product
+productCode:
+  contexts:
+    getCustomerLoanInfo:
+      description: Contains the code of the product associated with the loan.
+    getPaymentSchedule:
+      description: Contains the code of the product associated with the loan.
+  dataType: string
+  description: Contains the code of the product associated with the account (e.g.,
+    RegularCurrentAccount).
+  example: CurrentAccount
+productId:
+  contexts:
+    createConsumerLoans:
+      description: Contains the name of the product associated with the loan (e.g.,
+        RESCL).
+    createLOC:
+      description: Contains the name of the product associated with the loan (e.g.,
+        RESCL).
+    createMortgages:
+      description: Contains the name of the product associated with the loan (e.g.,
+        RESCL).
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_Product
+    getLoanBalances:
+      description: Contains the name of the product associated with the loan (e.g.,
+        RESCL).
+  dataType: string
+  description: Contains the name of the product associated with the account (e.g.,
+    RegularCurrentAccount).
+  example: RESCL
+  linkedField:
+  - AA.ARRANGEMENT.ACTIVITY_Product
+productType:
+  dataType: string
+  description: Contains the broader product group under which the account's product
+    is categorized.
+  example: productType
+properties:
+  dataType: array
+  description: Contains the properties associated with the payment type.
+  items:
+  - property
+property:
+  dataType: string
+  description: Defines the property associated with the respective payment or balance
+    type.
+  example: property
+  reference: AA.PROPERTY
+propertyAmount:
+  dataType: number
+  description: Indicates the payment amount that corresponds to the property name.
+  example: 1000.0
+propertyName:
+  dataType: string
+  description: Indicates the name of the property associated with the term deposit
+    account.
+  example: Name
+quotationReference:
+  contexts:
+    createConsumerLoans:
+      description: Reference from the origination or simulation system used to create
+        the loan.
+    createLOC:
+      description: Reference from the origination or simulation system used to create
+        the loan.
+    createMortgages:
+      description: Reference from the origination or simulation system used to create
+        the loan.
+    createTermDepositsSimulation:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_ContextName
+      - AA.SIMULATION.CAPTURE_ContextValue
+  dataType: string
+  description: Reference from the origination or simulation system used to open the
+    account.
+  example: QUOT246813
+  linkedField:
+  - AA.ARRANGEMENT.ACTIVITY_ContextName
+  - AA.ARRANGEMENT.ACTIVITY_ContextValue
+recalculationMethod:
+  dataType: string
+  description: Defines how the system will recalculate the payment schedule.
+  example: DEFER
+reference:
+  dataType: string
+  description: Provides the transaction reference identifier for reconciliation and
+    tracking.
+  example: QUOT246813
+referenceCodes:
+  dataType: array
+  description: Contains the reference codes and descriptions.
+  items:
+  - codeId
+  - codeName
+referenceType:
+  dataType: string
+  description: Defines the type of alternate reference used for the account, such
+    as IBAN, LEGACY, or system-specific identifiers.
+  example: IBAN
+relationCode:
+  dataType: string
+  description: Contains the code that defines the relation the customer has with the
+    account owner.
+  example: ABC123
+relationName:
+  dataType: string
+  description: Contains the name that defines the relation the customer has with the
+    account owner.
+  example: Name
+remainingAmount:
+  contexts:
+    getCustomerLoanInfo:
+      description: Defines the amount that is to be repaid by the customer. This is
+        the sum of the principal outstanding, interest accrued, and overdue amount
+        (if any) in the loan arrangement.
+  dataType: string
+  example: '12000'
+repaymentAccount:
+  dataType: string
+  description: Defines the account id from which funds will be debited for the repayment
+    of the loan.
+  example: '1235469'
+repaymentFrequency:
+  dataType: string
+  description: Defines the recurrence interval at which the customer will make payments
+    towards the loan.
+  example: 1M
+repaymentPeriod:
+  dataType: number
+  description: Defines the number of installments that the holiday period's accruals
+    will be split over.
+  example: 12
+repaymentStartDate:
+  dataType: string
+  description: Defines the date on which the customer will begin paying back the loan.
+    The format of the date is yyyy-mm-dd.
+repaymentType:
+  dataType: string
+  description: Defines how the interest accrued during the holiday will be repaid.
+  example: REPAY_TYPE
+requestParse_time:
+  dataType: number
+  description: Contains the time taken for IRIS to parse the request.
+  example: 100.0
+responseParse_time:
+  dataType: number
+  description: Contains the time taken for IRIS to parse the response.
+  example: 100.0
+restrictionCode:
+  dataType: string
+  description: Predefined code indicating the type of posting restriction (1->DR_BLOCK,
+    2->CR_BLOCK, 3->ALL_BLOCK).
+  example: ABC123
+  reference: POSTING.RESTRICT
+restrictions:
+  dataType: array
+  description: Contains an array of identifiers representing posting restrictions
+    enforced on the account.
+  items:
+  - blockingCode
+  - blockingReason
+  - endDate
+  - restrictionCode
+  - startDate
+reversalIndicator:
+  dataType: string
+  description: Indicates whether the transaction represents a reversal of a prior
+    entry.
+  example: reversalIndicator
+rolloverOption:
+  dataType: string
+  description: Defines how the amount of the term deposit rollover is calculated.
+  example: rolloverOption
+rolloverToProduct:
+  dataType: string
+  description: Contains the name of the term deposit product to which the account
+    will change at the rollover date (e.g., TermDepositWor).
+  example: rolloverToProduct
+scheduleReduction:
+  dataType: array
+  description: Reduction amount applied to the commitment schedule.
+schedules:
+  dataType: array
+  description: List of payment schedule details for the account.
+  items:
+  - paymentFrequency
+  - paymentType
+  - properties
+  - property
+  - startDate
+serviceCode:
+  dataType: string
+  description: Defines the service that will be modified for the account. Available
+    values for this field can be retrieved from the /reference API from the static
+    reference APIs for reference tables.
+  example: ABC123
+  reference: EB.LOOKUP AA.SERVICE
+services:
+  contexts:
+    removeServicesDeposits:
+      description: This field contains an array of identifiers representing services
+        present on the account.
+  dataType: array
+  description: Contains an array of identifiers representing services on the account.
+  items:
+  - availabilityStatus
+  - serviceCode
+simulationReference:
+  dataType: string
+  description: Unique identifier of the simulation. For example - AASIM25105G946Y65X.
+  example: AASIM25105G946Y65X
+simulationRunReference:
+  dataType: string
+  description: Identifier assigned to a simulation run.
+  example: SIM123456
+startDate:
+  contexts:
+    addAccountsBlockFunds:
+      linkedField:
+      - AC.LOCKED.EVENTS_FromDate
+    createPostingRestrictions:
+      linkedField:
+      - AC.LOCKED.EVENTS_StartDate
+    updateAccountsBlockFunds:
+      linkedField:
+      - AC.LOCKED.EVENTS_FromDate
+  dataType: string
+  description: Defines the date on which the transaction, payment, or change gets
+    initiated. The format of the date is yyyy-mm-dd.
+status:
+  dataType: string
+  description: Indicates the funding status of the account (e.g., Current, Unauthorized
+    or Fully funded, Partially funded, Not Funded).
+  example: CURRENT
+subAccount:
+  dataType: string
+  description: Specifies the subaccount number within a parent account structure.
+  example: subAccount
+subAccountBalance:
+  dataType: number
+  description: Represents the current balance maintained in the sub-account.
+  example: 1000.0
+subAccountCurrency:
+  dataType: string
+  description: Contains the 3-digit ISO currency code that indicates the currency
+    of the sub-account. For example - USD.
+  example: USD
+subAccountNumber:
+  dataType: string
+  description: For multi-currency accounts, identifies the sub-account to which a
+    transaction was posted.
+  example: subAccountNumber
+subAccountProduct:
+  dataType: string
+  description: Identifies the product assigned to the sub-account within the account
+    structure.
+  example: subAccountProduct
+subAccounts:
+  dataType: array
+  description: Contains an array of sub-accounts. Each entry has the sub-account code
+    and currency. Applies if the requested account is multi-currency.
+  items:
+  - currency
+taxationPercent:
+  dataType: string
+  description: Defines the corresponding percentage of the tax on interest.
+  example: taxationPercent
+term:
+  dataType: string
+  description: Defines the term of the account. It is applicable to term deposit and
+    lending products.
+  example: term
+tierAmount:
+  dataType: number
+  description: Defines the balance amount to which the interest rate corresponds.
+  example: 1000.0
+tierPercent:
+  dataType: string
+  description: Defines the percentage of the balance to which the interest rate corresponds.
+  example: tierPercent
+tierThreshold:
+  dataType: string
+  description: Defines the tier threshold to which the interest rate corresponds.
+  example: tierThreshold
+tierThresholdType:
+  dataType: string
+  description: Defines if the tiers are configured as percentage of the balance or
+    as balance amount.
+  example: tierThresholdType
+tierType:
+  dataType: string
+  description: Defines the type of tiers defined, such as BAND or LEVEL.
+  example: tierType
+totalAccrualAmount:
+  dataType: number
+  description: Defines the total interest amount accrued for the period.
+  example: 1000.0
+totalAmount:
+  dataType: number
+  description: Defines the principal amount that will be paid.
+  example: 1000.0
+totalBalance:
+  contexts:
+    getCustomerLoanInfo:
+      description: Contains the total balance of the loan, including both the current
+        balance and overdue balance.
+  dataType: string
+  example: '100000'
+totalDisbursedAmount:
+  dataType: number
+  description: Defines the total amount given as a loan.
+  example: '1330.00'
+totalInterest:
+  dataType: number
+  description: Total interest accrued on the account up to the closure date.
+  example: 500.0
+totalPayoffAmount:
+  dataType: string
+  description: The total amount of the loan that needs to be paid off for the early
+    payoff.
+  example: '307183.32'
+transactionAmount:
+  contexts:
+    createDisbursement:
+      description: Indicates the amount of the loan that will be repaid in this transaction.
+    loanRepayment:
+      description: Indicates the amount of the loan that will be repaid in this transaction.
+  dataType: string
+  description: Specifies the transaction value in the stated currency. Negative values
+    denote debits; positive values denote credits.
+  example: transactionAmount
+transactionCode:
+  dataType: string
+  description: Defines the code used to classify and identify the transaction type.
+  example: ABC123
+transactionDescription:
+  dataType: string
+  description: Defines the descriptive text associated with the transaction code.
+  example: transactionDescription
+transactionReference:
+  dataType: string
+  description: Unique reference for transactions in deposit/account operations.
+  example: QUOT246813
+  linkedField:
+  - AC.INWARD.ENTRY_Id
+transactionStatus:
+  dataType: string
+  description: The status of the transaction
+  example: CURRENT
+transactions:
+  dataType: array
+  description: Defines the transaction details of the account.
+  items:
+  - acquirer
+  - bookingDate
+  - merchant
+  - merchantCategoryCode
+  - narrative
+  - reference
+  - reversalIndicator
+  - subAccountNumber
+  - transactionAmount
+  - transactionCode
+  - transactionDescription
+  - valueDate
+trusted:
+  contexts:
+    getBeneficiary:
+      description: Defines whether the beneficiary is considered trusted (true) or
+        not (false).
+  dataType: string
+  description: Defines whether the beneficiary is considered trusted (Yes) or not
+    (No).
+  example: trusted
+  linkedField:
+  - TRUSTED
+type:
+  dataType: string
+  description: The identifier of the type of error (e.g., System, Business, or Query).
+  example: type
+unavailability:
+  dataType: array
+  description: Describes the amount of funds that is marked as unavailable for commitment
+    schedules.
+unblockRestrictions:
+  dataType: array
+  description: Contains an array of identifiers representing posting restrictions
+    enforced on the account.
+  items:
+  - restrictionCode
+  - unblockingCode
+  - unblockingReason
+unblockingCode:
+  dataType: string
+  description: Predefined code used to lift a posting restriction linked to restrictionCode.
+  example: ABC123
+  reference: EB.LOOKUP UNBLOCK.REASON.CODES
+unblockingReason:
+  dataType: string
+  description: Free text capturing the reason for removing a posting restriction.
+  example: unblockingReason
+undisbursedAmount:
+  contexts:
+    createDisbursement:
+      description: Defines the remaining amount that can be disbursed from the loan.
+  dataType: number
+  example: 5000
+userRole:
+  contexts:
+    getReference:
+      description: User who initiated the transaction.
+  dataType: string
+  description: User who initiated the transaction.
+  example: userRole
+validate_only:
+  dataType: boolean
+  description: Indicates whether the request should be validated only (true) or executed
+    (false).
+valueDate:
+  dataType: string
+  description: Specifies the value date on which the transaction amount becomes effective
+    for interest or settlement purposes.
+versionNumber:
+  dataType: string
+  description: Defines the CURR.NO. of the record.
+  example: versionNumber
+withdrawalAmount:
+  contexts:
+    createEarlyWithdrawals:
+      linkedField:
+      - AA.ARRANGEMENT.ACTIVITY_TxnAmount
+    simulateEarlyWithdrawals:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_TxnAmount
+  dataType: number
+  description: Defines the amount withdrawn for a partial early withdrawal.
+  example: 1000.0
+withdrawalType:
+  contexts:
+    createEarlyWithdrawals:
+      linkedField:
+      - AA.ARRANGEMENT.ACTIVITY_Activity
+    simulateEarlyWithdrawals:
+      linkedField:
+      - AA.SIMULATION.CAPTURE_Activity
+  dataType: string
+  description: Defines whether an early withdrawal is full or partial.
+  example: withdrawalType

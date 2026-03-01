@@ -1,0 +1,112 @@
+@startuml DebitCreditTransaction
+!theme plain
+
+title <b>Debit/Credit Transaction Flow</b>\n<size:11><color:#546E7A>Payment Processing & Event Propagation</color></size>
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 8
+skinparam maxmessagesize 280
+skinparam responseMessageBelowArrow true
+
+skinparam sequence {
+    ArrowColor #4A6FA5
+    LifeLineBorderColor #B0BEC5
+    LifeLineBackgroundColor #F5F7FA
+    ParticipantBorderThickness 1.5
+    GroupBorderColor #5C6BC0
+    GroupBackgroundColor #E8EAF6
+    DividerBorderColor #546E7A
+    DividerBackgroundColor #ECEFF1
+    DividerFontColor #37474F
+    DividerFontStyle bold
+}
+
+skinparam participant {
+    FontColor #263238
+    FontSize 12
+    padding 10
+}
+
+skinparam note {
+    BackgroundColor #FFF8E1
+    BorderColor #FFB300
+    FontColor #37474F
+    FontSize 11
+}
+
+actor "Client\n(App/Channel)" as Client #E3F2FD
+participant "Deposits\nAPI" as API #C8E6C9
+participant "Deposits\nService" as Deposits #E1BEE7
+queue "Inbox\nTopic" as InboxTopic #F8BBD0
+database "Event\nStore" as EventStore #FFCDD2
+queue "Event\nTopic" as EventTopic #F8BBD0
+database "Holdings\n(Query)" as Holdings #B3E5FC
+
+group Step 1: Credit Transaction
+  Client -> API : POST /order/payments/creditAccount\n(accountId, amount, currency, description)
+  activate API #C8E6C9
+  API -> Deposits : Process Credit
+  activate Deposits #E1BEE7
+  Deposits -[#78909C]> Deposits : Validate & Update Balance
+  Deposits -[#E91E63]> InboxTopic : Store "AccountCredited" Event\n(ms-eventstore-inbox-topic)
+  InboxTopic -[#E91E63]> EventStore : Consume Event
+  activate EventStore #FFCDD2
+  EventStore -[#78909C]> EventStore : Persist Event
+  EventStore -[#E91E63]> EventTopic : Republish (deposits-event-topic)
+  deactivate EventStore
+  EventTopic -[#E91E63]> Holdings : Balance & Transaction Event
+  activate Holdings #B3E5FC
+  Holdings -[#78909C]> Holdings : Update Cached Balance\n& Transaction History
+  deactivate Holdings
+  Deposits --[#43A047]> API : Credit Processed
+  deactivate Deposits
+  API --[#43A047]> Client : Credit Response (200 OK)
+  deactivate API
+end
+
+group Step 2: Debit Transaction
+  Client -> API : POST /order/payments/debitAccount\n(accountId, amount, currency, description)
+  activate API #C8E6C9
+  API -> Deposits : Process Debit
+  activate Deposits #E1BEE7
+  Deposits -[#78909C]> Deposits : Validate Funds &\nUpdate Balance
+  Deposits -[#E91E63]> InboxTopic : Store "AccountDebited" Event\n(ms-eventstore-inbox-topic)
+  InboxTopic -[#E91E63]> EventStore : Consume Event
+  activate EventStore #FFCDD2
+  EventStore -[#78909C]> EventStore : Persist Event
+  EventStore -[#E91E63]> EventTopic : Republish (deposits-event-topic)
+  deactivate EventStore
+  EventTopic -[#E91E63]> Holdings : Balance & Transaction Event
+  activate Holdings #B3E5FC
+  Holdings -[#78909C]> Holdings : Update Cached Balance\n& Transaction History
+  deactivate Holdings
+  Deposits --[#43A047]> API : Debit Processed
+  deactivate Deposits
+  API --[#43A047]> Client : Debit Response (200 OK)
+  deactivate API
+end
+
+group Step 3: Query Updated State
+  Client -> Holdings : GET /holdings/accounts/{id}/balances
+  activate Holdings #B3E5FC
+  Holdings --[#43A047]> Client : Current Balances
+  deactivate Holdings
+  |||
+  Client -> Holdings : GET /holdings/accounts/{id}/transactions
+  activate Holdings #B3E5FC
+  Holdings --[#43A047]> Client : Transaction History\n(includes credit & debit entries)
+  deactivate Holdings
+end
+
+note over Client,Holdings
+  **Key Points:**
+  1. Both debit and credit follow the same event-driven pattern
+  2. Deposits Service is the system of record (writes)
+  3. Events flow through Inbox Topic → Event Store → Event Topic
+  4. Holdings is the query layer (reads) updated asynchronously
+  5. Same pattern applies to fund blocks and other operations
+end note
+
+@enduml

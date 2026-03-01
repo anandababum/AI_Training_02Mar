@@ -1,0 +1,54 @@
+@startuml ProductManagement
+!theme plain
+
+title Product Management
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam roundcorner 8
+
+skinparam package {
+    BackgroundColor #F0F2F8
+    BorderColor #5C6BC0
+    BorderThickness 2
+    FontColor #283593
+    FontSize 14
+    FontStyle bold
+    stereotypeFontSize 0
+}
+
+skinparam rectangle {
+    BorderThickness 1.5
+    FontSize 11
+    FontColor #263238
+}
+
+skinparam database {
+    BackgroundColor #FFF3E0
+    BorderColor #E65100
+    FontColor #37474F
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #546E7A
+    FontColor #455A64
+    FontSize 10
+    Thickness 1.5
+}
+
+top to bottom direction
+
+package "Product Management" {
+    rectangle "**Product Pricing Manager**\nUI for configuring\nproducts and pricing" as PPM #E8EAF6
+    rectangle "**Product Catalogue**\nStores product definitions\nand configurations" as PC #D1C4E9
+    database "Product Catalogue DB\n(NoSQL)" as PCDB
+
+    PPM --> PC : Stores Products
+    PC --> PCDB : Stores Product Data
+}
+
+PC -[#E91E63]-> EventStore : <color:#E91E63>Publishes Product\nConfiguration</color>
+PPM -[#43A047,dashed]-> GenericConfiguration : Reads Configuration
+
+@enduml

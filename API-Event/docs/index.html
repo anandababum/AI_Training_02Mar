@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+
+<html lang="" xml:lang="" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>-</title>
+<style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<link href="assets/css/style.css" rel="stylesheet"/>
+</head>
+<body>
+<h1 id="temenos-api-documentation">Temenos API Documentation</h1>
+<blockquote>
+<p>Version: 1.0.0 | Last Updated: 2025-12-08 | Build Date:
+2026-02-10</p>
+</blockquote>
+<h2 id="index">Index</h2>
+<ul>
+<li><a href="Glossary.html">API Vocabulary Glossary</a></li>
+<li><a href="holdings-accounts-service-v1.0.0.html">Accounts Swagger
+Specification</a></li>
+<li><a href="holdings-deposits-service-v1.0.0.html">Deposits Swagger
+Specification</a></li>
+<li><a href="holdings-loans-service-v1.0.0.html">Loans Swagger
+Specification</a></li>
+<li><a href="holdings-beneficiary-service-v1.0.0.html">Beneficiary
+Swagger Specification</a></li>
+<li><a href="order-genericAccountingInterface-v1.0.0.html">Loan Payments
+Swagger Specification</a></li>
+<li><a href="reference-table-service-v1.0.0.html">Reference Tables
+Swagger Specification</a></li>
+<li><a href="accounts.html">Accounts Events Catalog</a></li>
+<li><a href="deposits.html">Deposits Events Catalog</a></li>
+</ul>
+<h2 id="apis-v1.0.0">APIs v1.0.0</h2>
+<h3 id="accounts">Accounts</h3>
+<table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 8%"/>
+<col style="width: 36%"/>
+<col style="width: 36%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="Account_Closure_Simulation.html">Account Closure
+Simulation</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Account closure simulation.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/closure/simulation</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Account_Opening_Simulation.html">Account Opening
+Simulation</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Account opening simulation.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/simulation</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Add_Account_Services.html">Add
+Account Services</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Add account services.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/services</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Add_Customers_Accounts.html">Add
+Customers</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Add customers.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/parties</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Add_Posting_Restrictions_to_Current_Account.html">Add Posting
+Restrictions to Current Account</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Create posting restrictions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/restrictions</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Branch.html">Change Branch For Account</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change branch for account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/branch</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Channel.html">Change Channel For
+Account</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change channel for account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/channel</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Customers.html">Change
+Customers</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change customers.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/parties</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Dormancy_Status.html">Change Dormancy Status</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change dormancy status.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/dormancyStatus</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Line_Of_Business.html">Change Line Of Business</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change line of business for account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/lineOfBusiness</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Overdraft_Ageing_Status.html">Change Overdraft Ageing
+Status</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change overdraft ageing status.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/overdraftStatus</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Overdraft_Limit.html">Change Overdraft Limit</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Update overdraft limits..</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/overdraftLimits</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Payment_Schedule.html">Change Payment Schedule</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change payment schedule.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/paymentSchedule</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Product_Accounts.html">Change
+Product</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change product for account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/product</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Create_Account.html">Create
+Account</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Create a current account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/currentAccounts</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Create_Overdraft_Limit.html">Create Overdraft Limit</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Create overdraft limits.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/overdraftLimits</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Create_Savings_Account.html">Create Savings Account</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Create a savings account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/savingsAccounts</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Delete_Account_Services.html">Delete Account Services</a></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Delete account services.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/services</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Delete_Customers.html">Delete
+Customers</a></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Delete customers.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/parties</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Delete_Overdraft_Limit.html">Delete Overdraft Limit</a></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Delete overdraft limits.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/overdraftLimits</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Enable_Overdraft_Limit.html">Enable Overdraft Limit</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Enable overdraft limits.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/overdraftActivation</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Execute_A_Simulation.html">Execute
+Simulation</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Execute a simulation.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/simulation/{simulationRunReference}/execution</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Account_Balances.html">Get
+Account Balances</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get account balances.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/balances</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Account_Blocked_Funds.html">Get Account Blocked Funds</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get the blocked fund details for an
+account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/blockedFunds</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Account_Details.html">Get
+Account Details</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get account details.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Account_Statement_Frequency.html">Get Account Statement
+Frequency</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get account statement.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/statement</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_All_Accounts_for_Party.html">Get All Accounts for
+Party</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get account information for a specified
+party.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/parties/{partyId}/accounts</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Current_Account_Activity_History.html">Get Current Account
+Activity History</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get account activity history.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/activityHistory</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Interest_Accruals.html">Get
+Interest Accruals</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get interest accruals.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/interestAccruals</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Overdraft_Status.html">Get
+Overdraft Status</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get overdraft status.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/overdraftStatus</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Payment_Schedules.html">Get
+Payment Schedules</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get the payment schedules of an
+account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/schedules</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Migrate_Account_Balances.html">Migrate Account Balances</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Migrate account balances.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/migrations/balances</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Remove_Posting_Restrictions_from_a_Current_Account.html">Remove
+Posting Restrictions from a Current Account</a></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Unblock posting restrictions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/restrictions</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Reverse_An_Activity.html">Reverse
+An Activity</a></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Reverse an activity.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/activities/{activityReference}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Take_Over_Account_Details.html">Take Over Account Details</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Take over account details.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/migrations</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Toggle_Account_Settlement_Instructions.html">Toggle Account
+Settlement Instructions</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Enable or disable settlement
+instructions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/settlementInstructions</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Update_Account_Settlement_Instructions_-_Advanced.html">Update
+Account Settlement Instructions - Advanced</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change settlement instructions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/settlementInstructions/advanced</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Update_Account_Statement_Frequency.html">Update Account Statement
+Frequency</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change statement frequencies.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/statementFrequencies</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Update_Default_Settlement_Account_for_Current_Accounts.html">Update
+Default Settlement Account for Current Accounts</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change default settlement
+instructions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/accounts/{accountId}/settlementInstructions/default</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="beneficiary">Beneficiary</h3>
+<table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 8%"/>
+<col style="width: 36%"/>
+<col style="width: 36%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="Create_Beneficiary.html">Create
+Beneficiary</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Create new beneficiary.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/beneficiary</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Delete_A_Beneficiary.html">Delete
+Beneficiary</a></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Delete a beneficiary.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/beneficiary/{beneficiaryId}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Beneficiaries.html">Get
+Beneficiaries</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get beneficiaries.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/beneficiary/{beneficiaryId}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Update_A_Beneficiary.html">Update
+Beneficiary</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Update a beneficiary.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/beneficiary/{beneficiaryId}</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="blocked-funds">Blocked Funds</h3>
+<table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 8%"/>
+<col style="width: 36%"/>
+<col style="width: 36%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="Create_Blocked_Funds.html">Create
+Blocked Funds</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Create a credit or debit funds reservation
+to block the funds in an account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/fundBlocks</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Delete_Blocked_Funds.html">Delete
+Blocked Funds</a></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Cancel the credit or debit funds
+reservation to unblock the funds in an account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/fundBlocks/{fundBlockId}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Update_Blocked_Funds.html">Update
+Blocked Funds</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Update the credit or debit funds
+reservation to block the funds in an account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/fundBlocks/{fundBlockId}</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="deposits">Deposits</h3>
+<table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 8%"/>
+<col style="width: 36%"/>
+<col style="width: 36%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="Add_Customers_Deposits.html">Add
+Customers Deposits</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Add customers.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/parties</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Add_Posting_Restrictions_to_Term_Deposit_Account.html">Add Posting
+Restrictions to Term Deposit Account</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Create posting restrictions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/restrictions</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Add_Services_Deposits.html">Add
+Services Deposits</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Add services.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/services</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Customers_Deposits.html">Change Customers Deposits</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change customers.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/parties</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Dormancy_Status_Deposits.html">Change Dormancy Status
+Deposits</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change dormancy status.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/dormancyStatus</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Term_Deposit_Payment_Schedule.html">Change Term Deposit
+Payment Schedule</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change payment schedule.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/paymentSchedule</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Change_Term_Length.html">Change
+Term Length</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change the term length.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/term</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Create_Early_Withdrawal.html">Create Early Withdrawal</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Create early withdrawals.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/earlyWithdrawals</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Create_Early_Withdrawal_Simulation.html">Create Early Withdrawals
+Simulation</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Simulate the creation of early
+withdrawals.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/earlyWithdrawals/simulation</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Create_Term_Deposit.html">Create
+Term Deposit</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Create a term deposit.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/termDeposits</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Create_Term_Deposit_Simulation.html">Create Term Deposit
+Simulation</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">New term deposit simulation.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/termDeposits/simulation</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Delete_Customers_Deposits.html">Delete Customers Deposits</a></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Delete customers.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/parties</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Delete_Services_Deposits.html">Delete Services Deposits</a></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Delete services.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/services</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_All_Term_Deposits_for_Party.html">Get All Term Deposits for
+Party</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get term deposit information for a
+specified party.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/parties/{partyId}/deposits</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Deposit_Statement_Frequency.html">Get Deposit Statement
+Frequency</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get term deposit statement.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/statement</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Deposits_Blocked_Funds.html">Get Deposits Blocked
+Funds</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get the blocked fund details for a term
+deposit account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/blockedFunds</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Interest_Accruals_Deposits.html">Get Interest Accruals
+Deposits</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get interest accruals.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/interestAccruals</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Payment_Schedules_Deposits.html">Get Payment Schedules
+Deposits</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get the payment schedules of a term
+deposit account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/schedules</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Term_Deposit_Account_Activity_History.html">Get Term Deposit
+Account Activity History</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get deposit activity history</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/activityHistory</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Term_Deposit_Account_Details.html">Get Term Deposit Account
+Details</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get term deposits.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Term_Deposit_Accounts_for_Party.html">Get Term Deposit
+Accounts for Party</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get accounts related to the specified
+party.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/parties/{partyId}/deposits/relation</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Get_Term_Deposit_Balances.html">Get Term Deposit Balance</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Get term deposit balance.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/balances</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Manual_Rollover.html">Manual
+Rollover</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Change and execute rollover
+instructions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/rollover</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Migrate_Term_Deposit_Balances.html">Migrate Term Deposit
+Account Balances</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Migrate term deposit account
+balances.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/migrations/balances</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Remove_Posting_Restrictions_from_a_Term_Deposit_Account.html">Remove
+Posting Restrictions from a Term Deposit Account</a></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Unblock posting restrictions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/restrictions</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Reverse_An_Activity.html">Reverse Activity Deposits</a></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Reverse an activity.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/activities/{activityReference}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Take_over_Term_Deposit.html">Take Over Account Details
+Deposits</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Take over account details.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/migrations</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Toggle_Deposit_Settlement_Instructions.html">Toggle Deposit
+Settlement Instructions</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Enable or disable settlement
+instructions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/settlementInstructions</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Update_Default_Settlement_Account_for_Term_Deposit_Accounts.html">Update
+Default Settlement Account for Term Deposit Accounts</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change default settlement
+instructions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/settlementInstructions/default</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Update_Deposit_Settlement_Instructions_-_Advanced.html">Update
+Deposit Settlement Instructions - Advanced</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change settlement instructions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/settlementInstructions/advanced</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Update_Deposits_Statement_Frequency.html">Update Deposits
+Statement Frequency</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">API is used to update statement Frequency
+for deposit accounts</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/statementFrequencies</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Update_Pricing_Details.html">Update Pricing Details</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Adjust pricing details such as fees or
+interest.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/pricingAdjustments</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Update_Pricing_Details_(Advanced).html">Update Pricing Details
+(Advanced)</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Advanced API to adjust pricing details
+such as fees or interest.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/pricingAdjustments/advanced</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Update_Rollover_Instructions.html">Update Rollover
+Instructions</a></td>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Change rollover instructions.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/holdings/deposits/{accountId}/rolloverInstructions</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="payments">Payments</h3>
+<table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 8%"/>
+<col style="width: 36%"/>
+<col style="width: 36%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="Credit_Account.html">Create Credit Account</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Post credit entry.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/order/payments/creditAccount</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Debit_Account.html">Create
+Debit Account</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Post debit entry.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/order/payments/debitAccount</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Internal_Transfer.html">Create Internal Transfer</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Transfer funds between two accounts.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/order/payments/internalTransfer</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Reserve_Funds.html">Create Reserved Funds</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Lock funds in an account.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/order/payments/reserveFunds</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="Funding_an_Account.html">Funding
+an Account</a></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Post fund entry.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/order/payments/funding</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="reference">Reference</h3>
+<table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 8%"/>
+<col style="width: 36%"/>
+<col style="width: 36%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="Retrieves_Reference_Tables.html">Retrieves Reference
+Tables</a></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Retrieves reference tables.</td>
+<td style="text-align: left;"><code>/api/v1.0.0/reference/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="general-api-sequence">General API Sequence</h2>
+<ol type="1">
+<li>Client calls API (e.g
+<code>PUT /api/v1.0.0/holdings/accounts/{accountId}/overdraftLimits</code>)
+with headers (Authorization, optional X-Correlation-Id).</li>
+<li>API Gateway forwards to Deposits Account Service with correlation
+metadata.</li>
+<li>Deposits Account Service validates request (limit bounds,
+availability) and enforces idempotency if needed.</li>
+<li>Service updates Core (Accounts or Deposits API) with given
+parameters.</li>
+<li>On success, service emits <code>related event</code> to Event
+Bus.</li>
+<li>Consumers receive the event and apply side-effects.</li>
+</ol>
+<h2 id="error-handling">Error Handling</h2>
+<p>Our APIs uses standard HTTP status codes to indicate the success or
+failure of a request. The following table lists common error codes and
+what they mean.</p>
+<table>
+<colgroup>
+<col style="width: 14%"/>
+<col style="width: 22%"/>
+<col style="width: 63%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Status Code</th>
+<th>Description</th>
+<th>Suggested Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400 Bad Request</td>
+<td>Your request was malformed.</td>
+<td>Check the request body for formatting issues or missing fields.</td>
+</tr>
+<tr>
+<td>401 Unauthorized</td>
+<td>Your API key is missing or invalid.</td>
+<td>Ensure you are including a valid Authorization header with your
+request.</td>
+</tr>
+<tr>
+<td>404 Not Found</td>
+<td>The requested resource does not exist.</td>
+<td>Check that the account id in your request is correct.</td>
+</tr>
+<tr>
+<td>429 Too Many Requests</td>
+<td>You have exceeded the API’s rate limit.</td>
+<td>Reduce the frequency of your requests. The Retry-After header
+indicates when you can safely send a new request.</td>
+</tr>
+<tr>
+<td>500 Internal Server Error</td>
+<td>Something went wrong technically.</td>
+<td>Try the request again later. If the problem persists, contact
+support.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="security-compliance">Security &amp; Compliance</h2>
+<ul>
+<li><p><strong>Authentication &amp; Authorization:</strong></p>
+<ul>
+<li>All requests <strong>must use TLS</strong> (HTTPS).</li>
+<li>Send an <strong>Authorization</strong> header:
+<code>Authorization: Bearer &lt;token&gt;</code></li>
+<li>Token type: <strong>OAuth2 Client Credentials</strong> (tenant:
+<code>&lt;tenant&gt;</code>; issuer: <code>&lt;issuer&gt;</code>;
+scope(s): <code>&lt;scope1&gt;</code> <code>&lt;scope2&gt;</code>).</li>
+<li><strong>Basic/apiKey</strong> is <strong>not</strong> allowed in
+production (only <code>&lt;sandbox policy&gt;</code> if
+applicable).</li>
+<li>Optional controls: <strong>IP allowlist</strong> and
+<strong>mTLS</strong> available on request.</li>
+</ul></li>
+<li><p><strong>Handling Secrets</strong></p>
+<ul>
+<li>Never log raw tokens/keys. Redact as
+<strong><em>REDACTED</em></strong>.</li>
+<li>Rotate tokens at least every <code>&lt;X days&gt;</code>; store them
+in <strong><code>&lt;your secrets manager&gt;</code></strong>.</li>
+</ul></li>
+<li><p><strong>PII &amp; Data Minimization</strong></p>
+<ul>
+<li>Send only fields required for the operation. Do not include
+sensitive PII (e.g., full SSN, card PAN, passwords).</li>
+<li>If sensitive values appear in payloads or application logs, mask
+them (e.g., ****2345).</li>
+</ul></li>
+<li><p><strong>Audit &amp; Logging</strong></p>
+<ul>
+<li>We persist in auditing: method, path, status, duration, timestamp,
+correlation-id, and non-sensitive headers (content-type, x-request-id,
+x-correlation-id).</li>
+<li>We do not persist secrets (authorization, set-cookie, tokens).</li>
+<li>Correlate requests with header:
+<code>X-Correlation-Id: &lt;uuid&gt;</code>.</li>
+<li>Log retention: <code>&lt;N days&gt;</code>; access restricted to
+<code>&lt;roles/teams&gt;</code></li>
+</ul></li>
+<li><p><strong>Compliance Notes</strong></p>
+<ul>
+<li>Encryption in transit: TLS 1.2+.</li>
+</ul></li>
+</ul>
+<h2 id="compatibility-versioning">Compatibility &amp; Versioning</h2>
+<ul>
+<li><strong>API version:</strong> <code>1.0.0</code> path; breaking API
+changes require new base path or header versioning.</li>
+<li>Schema compatibility: prefer backward-compatible additions (optional
+fields).</li>
+</ul>
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li>1.0 – Initial publication</li>
+</ul>
+</body>
+</html>

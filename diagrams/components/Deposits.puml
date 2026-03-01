@@ -1,0 +1,61 @@
+@startuml Deposits
+!theme plain
+
+title Deposits
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam roundcorner 8
+
+skinparam package {
+    BackgroundColor #F0F2F8
+    BorderColor #5C6BC0
+    BorderThickness 2
+    FontColor #283593
+    FontSize 14
+    FontStyle bold
+    stereotypeFontSize 0
+}
+
+skinparam rectangle {
+    BorderThickness 1.5
+    FontSize 11
+    FontColor #263238
+}
+
+skinparam database {
+    BackgroundColor #FFF3E0
+    BorderColor #E65100
+    FontColor #37474F
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #546E7A
+    FontColor #455A64
+    FontSize 10
+    Thickness 1.5
+}
+
+top to bottom direction
+
+package "Deposits" {
+    rectangle "**Deposits Service**\nTransaction processing for\ncurrent accounts, savings,\nterm deposits" as DS #C8E6C9
+    rectangle "**Deposits Batch**\nBatch processing for\ndeposit products" as DBatch #E8F5E9
+    rectangle "**Deposits API**\nREST API / JSON\nLifecycle & Transactions" as DAPI #BBDEFB
+    database "Deposits DB\n(SQL)" as DDB
+
+    DAPI --> DS : Calls
+    DAPI --> DBatch : Triggers
+    DS --> DDB : Reads/Writes
+    DBatch --> DDB : Reads/Writes
+}
+
+DS -[#E91E63]-> EventStore : <color:#E91E63>Publishes Events</color>
+DS -[#43A047,dashed]-> Party : <color:#43A047>Reads via MDAL</color>
+Workbench -[#5C6BC0,dashed]-> DS : Configures
+Workbench -[#5C6BC0,dashed]-> DAPI : Configures
+DAPI -[#1565C0]-> APIGateway : Imports APIs
+PubSubBroker -[#E91E63]-> DS : <color:#E91E63>Product Config Events</color>
+
+@enduml

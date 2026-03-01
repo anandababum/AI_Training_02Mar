@@ -1,0 +1,116 @@
+@startuml ProductConfiguration
+!theme plain
+
+title <b>Product Configuration Flow</b>\n<size:11><color:#546E7A>Product Setup & Pricing Configuration Workflow</color></size>
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 8
+skinparam maxmessagesize 280
+skinparam responseMessageBelowArrow true
+
+skinparam sequence {
+    ArrowColor #4A6FA5
+    LifeLineBorderColor #B0BEC5
+    LifeLineBackgroundColor #F5F7FA
+    ParticipantBorderThickness 1.5
+    GroupBorderColor #5C6BC0
+    GroupBackgroundColor #E8EAF6
+    DividerBorderColor #546E7A
+    DividerBackgroundColor #ECEFF1
+    DividerFontColor #37474F
+    DividerFontStyle bold
+}
+
+skinparam participant {
+    FontColor #263238
+    FontSize 12
+    padding 10
+}
+
+skinparam note {
+    BackgroundColor #FFF8E1
+    BorderColor #FFB300
+    FontColor #37474F
+    FontSize 11
+}
+
+actor "Bank\nAdmin" as Admin #E3F2FD
+participant "Product Pricing\nManager" as PPM #E8EAF6
+participant "Product\nCatalogue" as Catalogue #D1C4E9
+participant "Generic\nConfiguration" as GenConfig #BBDEFB
+queue "Inbox\nTopic" as InboxTopic #F8BBD0
+database "Event\nStore" as EventStore #FFCDD2
+queue "Event\nTopic" as EventTopic #F8BBD0
+participant "Deposits\nService" as Deposits #E1BEE7
+participant "Pricing\nEngine" as Pricing #C8E6C9
+
+group Step 1: Define Product in Catalogue
+  Admin -> PPM : Configure new product\n(e.g., Savings Account, Term Deposit)
+  activate PPM #E8EAF6
+  PPM -> Catalogue : Store Product Definition\n(product type, features, limits)
+  activate Catalogue #D1C4E9
+  Catalogue -[#78909C]> Catalogue : Validate & Persist
+  Catalogue -[#E91E63]> InboxTopic : Publish "ProductCreated" Event\n(ms-eventstore-inbox-topic)
+  InboxTopic -[#E91E63]> EventStore : Consume Event
+  activate EventStore #FFCDD2
+  EventStore -[#78909C]> EventStore : Persist Event
+  EventStore -[#E91E63]> EventTopic : Republish to event topic
+  deactivate EventStore
+  Catalogue --[#43A047]> PPM : Product Created
+  deactivate Catalogue
+end
+
+group Step 2: Configure Pricing
+  PPM -> Pricing : Configure Pricing Rules\n(interest rates, fees, charges)
+  activate Pricing #C8E6C9
+  Pricing -[#78909C]> Pricing : Validate & Persist\nPricing Configuration
+  Pricing -[#E91E63]> InboxTopic : Publish "PricingConfigured" Event\n(ms-eventstore-inbox-topic)
+  InboxTopic -[#E91E63]> EventStore : Consume Event
+  activate EventStore #FFCDD2
+  EventStore -[#78909C]> EventStore : Persist Event
+  EventStore -[#E91E63]> EventTopic : Republish to event topic
+  deactivate EventStore
+  Pricing --[#43A047]> PPM : Pricing Configured
+  deactivate Pricing
+end
+
+group Step 3: Configure System Settings
+  PPM -> GenConfig : Store Runtime Configuration\n(MDAL mappings, feature toggles)
+  activate GenConfig #BBDEFB
+  GenConfig -[#78909C]> GenConfig : Persist Configuration
+  GenConfig --[#43A047]> PPM : Configuration Stored
+  deactivate GenConfig
+  deactivate PPM
+end
+
+group Step 4: Services Pick Up Configuration
+  EventTopic -[#E91E63]> Deposits : Product Configuration Event
+  activate Deposits #E1BEE7
+  Deposits -[#78909C]> Deposits : Load Product Definition\n& Pricing Rules
+  Deposits -> GenConfig : Read Runtime Configuration\n(MDAL endpoints, feature flags)
+  activate GenConfig #BBDEFB
+  GenConfig --[#43A047]> Deposits : Configuration Data
+  deactivate GenConfig
+  deactivate Deposits
+end
+
+group Step 5: Product Available for Use
+  Admin -> Deposits : POST /deposits/accounts\n(using new product)
+  activate Deposits #E1BEE7
+  Deposits -[#78909C]> Deposits : Create Account\nwith configured product
+  Deposits --[#43A047]> Admin : Account Created\n(product applied)
+  deactivate Deposits
+end
+
+note over Admin,Pricing
+  **Product Configuration Architecture:**
+  1. Product Pricing Manager is the single UI for all product setup
+  2. Product Catalogue stores product definitions (NoSQL)
+  3. Pricing Engine manages rates, fees, and charges separately
+  4. Events flow through Inbox Topic → Event Store → Event Topic
+  5. Events propagate changes to all consuming services
+end note
+
+@enduml

@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ADCB — Composable Banking Portal</title>
+<style>
+/* ── ADCB Colour System ──────────────────────────────────────────────────── */
+:root {
+  --adcb-gold:       #C8922A;
+  --adcb-gold-dark:  #A67520;
+  --adcb-gold-light: #E5B354;
+  --adcb-dark:       #231F20;
+  --adcb-charcoal:   #3D3935;
+  --adcb-cream:      #F7F2EA;
+  --adcb-white:      #FFFFFF;
+  --bg-page:         #F7F2EA;
+  --bg-card:         #FFFFFF;
+  --bg-sidebar:      #1A1714;
+  --text-primary:    #231F20;
+  --text-secondary:  #5A5450;
+  --text-light:      #8C8480;
+  --border:          #E8DED0;
+  --success:         #00875A;
+  --success-bg:      #E3FCEF;
+  --error:           #DE350B;
+  --error-bg:        #FFEBE6;
+  --warning:         #FF8B00;
+  --warning-bg:      #FFFAE6;
+  --info:            #C8922A;
+  --info-bg:         #FDF3E0;
+  --shadow-sm:       0 1px 3px rgba(0,0,0,.10);
+  --shadow-md:       0 4px 12px rgba(0,0,0,.12);
+  --shadow-lg:       0 8px 24px rgba(0,0,0,.15);
+  --radius:          8px;
+  --radius-lg:       12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── LOGIN PAGE ──────────────────────────────────────────────────────────── */
+#login-page {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--adcb-dark) 0%, var(--adcb-charcoal) 50%, #5C4A28 100%);
+}
+
+.login-container {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  width: 420px;
+  max-width: 95vw;
+}
+
+.login-header {
+  background: var(--adcb-dark);
+  padding: 32px 36px 24px;
+  text-align: center;
+}
+
+.login-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.login-logo-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--adcb-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  color: white;
+  letter-spacing: -1px;
+}
+
+.login-logo-text {
+  color: white;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.login-tagline {
+  color: rgba(255,255,255,0.75);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.login-body {
+  padding: 32px 36px 36px;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.sso-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--info-bg);
+  color: var(--info);
+  border: 1px solid rgba(0,101,255,.2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--text-primary);
+  transition: border-color .2s, box-shadow .2s;
+  background: var(--bg-card);
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--adcb-gold);
+  box-shadow: 0 0 0 3px rgba(200,146,42,.15);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--adcb-gold);
+  color: white;
+  width: 100%;
+  font-size: 15px;
+  padding: 13px;
+  letter-spacing: .3px;
+}
+.btn-primary:hover:not(:disabled) { background: var(--adcb-gold-dark); }
+
+.btn-red {
+  background: var(--adcb-charcoal);
+  color: white;
+}
+.btn-red:hover:not(:disabled) { background: var(--adcb-dark); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--adcb-gold);
+  border: 1.5px solid var(--adcb-gold);
+}
+.btn-outline:hover:not(:disabled) { background: rgba(200,146,42,.07); }
+
+.btn-success {
+  background: var(--success);
+  color: white;
+}
+.btn-success:hover:not(:disabled) { background: #006644; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+}
+.btn-ghost:hover:not(:disabled) { background: var(--bg-page); }
+
+.btn-sm { padding: 7px 14px; font-size: 12px; }
+.btn-lg { padding: 14px 28px; font-size: 15px; }
+.btn-block { width: 100%; }
+
+/* ── APP LAYOUT ──────────────────────────────────────────────────────────── */
+#app { display: none; flex-direction: column; min-height: 100vh; }
+
+/* Top Bar */
+.topbar {
+  background: var(--adcb-dark);
+  color: white;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.topbar-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--adcb-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 900;
+  color: white;
+}
+
+.topbar-logo-text {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: white;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255,255,255,.25);
+  margin: 0 4px;
+}
+
+.topbar-subtitle {
+  font-size: 12px;
+  color: rgba(255,255,255,.7);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.topbar-spacer { flex: 1; }
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,.9);
+}
+
+.topbar-avatar {
+  width: 34px;
+  height: 34px;
+  background: var(--adcb-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.topbar-btn {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: white;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .2s;
+}
+.topbar-btn:hover { background: rgba(255,255,255,.22); }
+
+/* Main body */
+.app-body {
+  display: flex;
+  flex: 1;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 230px;
+  background: var(--bg-sidebar);
+  flex-shrink: 0;
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+}
+
+.sidebar-section-label {
+  padding: 12px 20px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  color: rgba(255,255,255,.72);
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all .18s;
+  font-size: 13.5px;
+  font-weight: 500;
+  user-select: none;
+}
+
+.sidebar-item:hover { background: rgba(255,255,255,.08); color: white; }
+.sidebar-item.active {
+  background: rgba(200,146,42,.18);
+  color: white;
+  border-left-color: var(--adcb-gold);
+  font-weight: 600;
+}
+
+.sidebar-item .icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+/* ── Sections ────────────────────────────────────────────────────────────── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── Page Header ─────────────────────────────────────────────────────────── */
+.page-header {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-title { font-size: 22px; font-weight: 700; color: var(--text-primary); }
+.page-subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-body { padding: 20px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 900px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+/* ── Stat Cards ──────────────────────────────────────────────────────────── */
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.stat-card.blue::before { background: var(--adcb-gold); }
+.stat-card.red::before  { background: var(--adcb-charcoal); }
+.stat-card.gold::before { background: var(--adcb-gold-light); }
+.stat-card.green::before { background: var(--success); }
+
+.stat-label { font-size: 11px; font-weight: 600; color: var(--text-light); letter-spacing: .8px; text-transform: uppercase; }
+.stat-value { font-size: 28px; font-weight: 800; color: var(--text-primary); margin-top: 6px; line-height: 1; }
+.stat-sub   { font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+
+/* ── Form Layout ─────────────────────────────────────────────────────────── */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 700px) { .form-row { grid-template-columns: 1fr; } }
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.select-control {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  outline: none;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+.select-control:focus { border-color: var(--adcb-gold); box-shadow: 0 0 0 3px rgba(200,146,42,.15); }
+
+/* ── Alerts ──────────────────────────────────────────────────────────────── */
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.alert-success { background: var(--success-bg); color: #006640; border: 1px solid #ABF5D1; }
+.alert-error   { background: var(--error-bg);   color: #BF2600; border: 1px solid #FFBDAD; }
+.alert-warning { background: var(--warning-bg); color: #974F0C; border: 1px solid #FFE380; }
+.alert-info    { background: var(--info-bg);    color: #0747A6; border: 1px solid #B3D4FF; }
+
+.alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.alert-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: .6;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ── Loader ──────────────────────────────────────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255,255,255,.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+.spinner-dark {
+  border-color: rgba(200,146,42,.2);
+  border-top-color: var(--adcb-gold);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Badge ───────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+.badge-blue    { background: var(--info-bg);     color: var(--info);  }
+.badge-green   { background: var(--success-bg);  color: var(--success); }
+.badge-red     { background: var(--error-bg);    color: var(--error);   }
+.badge-yellow  { background: var(--warning-bg);  color: var(--warning); }
+
+/* ── Table ───────────────────────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  background: var(--bg-page);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #F8FAFF; }
+
+/* ── Result Box ──────────────────────────────────────────────────────────── */
+.result-box {
+  background: #0D1117;
+  border-radius: var(--radius);
+  padding: 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #58A6FF;
+  max-height: 280px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+/* ── Quick Flow Steps ────────────────────────────────────────────────────── */
+.flow-step {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.flow-step:last-child { border-bottom: none; }
+
+.step-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-page);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: all .3s;
+}
+
+.step-number.done  { background: var(--success); border-color: var(--success); color: white; }
+.step-number.active{ background: var(--adcb-gold); border-color: var(--adcb-gold); color: white; }
+.step-number.error { background: var(--error); border-color: var(--error); color: white; }
+
+.step-content { flex: 1; min-width: 0; }
+.step-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.step-desc  { font-size: 12px; color: var(--text-secondary); }
+.step-result{ font-size: 12px; margin-top: 8px; padding: 8px 12px; border-radius: 6px; background: var(--bg-page); }
+
+/* ── Dashboard Cards ─────────────────────────────────────────────────────── */
+.account-card {
+  background: linear-gradient(135deg, var(--adcb-dark) 0%, var(--adcb-charcoal) 100%);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.account-card::after {
+  content: '';
+  position: absolute;
+  right: -30px;
+  bottom: -30px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+}
+
+.account-card-type  { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .75; }
+.account-card-num   { font-size: 13px; opacity: .75; margin-top: 8px; font-family: monospace; letter-spacing: 2px; }
+.account-card-bal   { font-size: 32px; font-weight: 800; margin-top: 12px; }
+.account-card-sub   { font-size: 12px; opacity: .7; margin-top: 4px; }
+
+.chip-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255,255,255,.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+/* ── UPI Section ─────────────────────────────────────────────────────────── */
+.upi-card {
+  background: linear-gradient(135deg, #1A0533 0%, #4A0070 100%);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  color: white;
+}
+
+.upi-logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, #00B0FF, #E040FB, #FF4081);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.upi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 11px;
+  color: rgba(255,255,255,.8);
+  margin-bottom: 16px;
+}
+
+/* ── Divider ─────────────────────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+/* ── Input Group ─────────────────────────────────────────────────────────── */
+.input-group {
+  display: flex;
+  align-items: stretch;
+}
+.input-group .form-control {
+  border-radius: var(--radius) 0 0 var(--radius);
+  border-right: none;
+  flex: 1;
+}
+.input-group .btn {
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 0 16px;
+}
+
+/* ── Info Row ────────────────────────────────────────────────────────────── */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.info-item {
+  background: var(--bg-page);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.info-item-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.info-item-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all .2s;
+}
+
+.tab:hover { color: var(--adcb-gold); }
+.tab.active { color: var(--adcb-gold); border-bottom-color: var(--adcb-gold); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── Range Slider ────────────────────────────────────────────────────────── */
+input[type=range] {
+  width: 100%;
+  accent-color: var(--adcb-gold);
+  cursor: pointer;
+}
+
+/* ── Loader overlay ──────────────────────────────────────────────────────── */
+.loading-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.loading-overlay.show { display: flex; }
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255,255,255,.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+/* ── Toast ───────────────────────────────────────────────────────────────── */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 380px;
+}
+
+.toast {
+  background: #1A1A2E;
+  color: white;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp .3s ease;
+  border-left: 4px solid transparent;
+  line-height: 1.5;
+}
+
+.toast.success { border-left-color: var(--success); }
+.toast.error   { border-left-color: var(--error); }
+.toast.info    { border-left-color: var(--adcb-gold); }
+
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* ── Context Bar ─────────────────────────────────────────────────────────── */
+.context-bar {
+  background: linear-gradient(90deg, rgba(200,146,42,.08) 0%, rgba(200,146,42,.02) 100%);
+  border: 1px solid rgba(200,146,42,.18);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.context-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+
+.context-item strong { color: var(--adcb-gold-dark); font-weight: 700; }
+
+.context-sep { color: var(--border); font-size: 18px; }
+
+/* ── Empty State ─────────────────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-light);
+}
+
+.empty-icon { font-size: 48px; margin-bottom: 16px; opacity: .5; }
+.empty-title { font-size: 16px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+.empty-desc  { font-size: 13px; line-height: 1.5; }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ LOGIN PAGE ══════════════════ -->
+<div id="login-page">
+  <div class="login-container">
+    <div class="login-header">
+      <div class="login-logo">
+        <div class="login-logo-icon">A</div>
+        <div class="login-logo-text">ADCB</div>
+      </div>
+      <div class="login-tagline">Simplifying Your Life</div>
+    </div>
+    <div class="login-body">
+      <p class="login-subtitle">Composable Banking Portal<br/>Powered by Temenos · Abu Dhabi</p>
+      <div style="text-align:center; margin-bottom:20px;">
+        <span class="sso-badge">🔐 Temenos Single Sign-On</span>
+      </div>
+      <div id="login-error"></div>
+      <form id="login-form" onsubmit="doLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Temenos Username</label>
+          <input class="form-control" type="text" id="login-username" placeholder="e.g. officer.john" autocomplete="username" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-control" type="password" id="login-password" placeholder="Enter password" autocomplete="current-password" required/>
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-btn" style="background:var(--adcb-gold);">
+          Sign In to ADCB
+        </button>
+      </form>
+      <p style="text-align:center; font-size:11px; color:var(--text-light); margin-top:20px;">
+        Secured by ADCB &amp; Temenos T24 · Environment: modivju
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ MAIN APP ══════════════════ -->
+<div id="app">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="topbar-logo-icon">A</div>
+      <div class="topbar-logo-text">ADCB</div>
+    </div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-subtitle">Composable Banking Portal</div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-user">
+      <div class="topbar-avatar" id="user-avatar">?</div>
+      <span id="user-name">Loading...</span>
+      <a href="http://localhost:7074" target="_blank" class="topbar-btn" style="text-decoration:none; background:rgba(99,91,255,.25); border-color:rgba(99,91,255,.5);">⚡ Stripe Portal</a>
+      <button class="topbar-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="app-body">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-section-label">Overview</div>
+      <div class="sidebar-item active" onclick="showSection('dashboard')">
+        <span class="icon">🏠</span> Dashboard
+      </div>
+
+      <div class="sidebar-section-label">Customer</div>
+      <div class="sidebar-item" onclick="showSection('create-customer')">
+        <span class="icon">👤</span> Create Customer
+      </div>
+      <div class="sidebar-item" onclick="showSection('view-customer')">
+        <span class="icon">🔍</span> View Customer
+      </div>
+
+      <div class="sidebar-section-label">Accounts</div>
+      <div class="sidebar-item" onclick="showSection('create-account')">
+        <span class="icon">🏦</span> Create Current Account
+      </div>
+      <div class="sidebar-item" onclick="showSection('account-details')">
+        <span class="icon">📊</span> Account Details
+      </div>
+      <div class="sidebar-item" onclick="showSection('transactions')">
+        <span class="icon">📋</span> Transactions
+      </div>
+
+      <div class="sidebar-section-label">Lending</div>
+      <div class="sidebar-item" onclick="showSection('create-loan')">
+        <span class="icon">💰</span> Create Personal Loan
+      </div>
+      <div class="sidebar-item" onclick="showSection('view-loan')">
+        <span class="icon">📄</span> View Loan
+      </div>
+
+      <div class="sidebar-section-label">Payments</div>
+      <div class="sidebar-item" onclick="showSection('upi-pay')">
+        <span class="icon">📱</span> UPI Payment
+      </div>
+      <div class="sidebar-item" onclick="showSection('credit-debit')">
+        <span class="icon">↕️</span> Credit / Debit
+      </div>
+
+      <div class="sidebar-section-label">Stripe</div>
+      <div class="sidebar-item" onclick="showSection('stripe-pay')">
+        <span class="icon">💜</span> Card Payment
+      </div>
+
+      <div class="sidebar-section-label">Workflows</div>
+      <div class="sidebar-item" onclick="showSection('quick-flow')">
+        <span class="icon">⚡</span> Quick Onboarding
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="content">
+
+      <!-- Context Bar (shows current customer/account) -->
+      <div class="context-bar" id="context-bar" style="display:none;">
+        <div class="context-item">👤 Customer: <strong id="ctx-customer">—</strong></div>
+        <span class="context-sep">|</span>
+        <div class="context-item">🏦 Account: <strong id="ctx-account">—</strong></div>
+        <span class="context-sep">|</span>
+        <div class="context-item">💰 Loan: <strong id="ctx-loan">—</strong></div>
+      </div>
+
+      <!-- ── DASHBOARD ── -->
+      <div id="section-dashboard" class="section active">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Welcome back, <span id="dash-username">Officer</span> 👋</div>
+            <div class="page-subtitle">ADCB · Temenos Composable Banking · System Date: 2025-03-14</div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:24px;">
+          <div class="stat-card blue">
+            <div class="stat-label">Customers Created</div>
+            <div class="stat-value" id="stat-customers">0</div>
+            <div class="stat-sub">This session</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-label">Accounts Opened</div>
+            <div class="stat-value" id="stat-accounts">0</div>
+            <div class="stat-sub">Current accounts</div>
+          </div>
+          <div class="stat-card gold">
+            <div class="stat-label">Loans Disbursed</div>
+            <div class="stat-value" id="stat-loans">0</div>
+            <div class="stat-sub">Personal &amp; Consumer</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-label">UPI Transfers</div>
+            <div class="stat-value" id="stat-upi">0</div>
+            <div class="stat-sub">This session</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🚀 Quick Actions</div>
+            </div>
+            <div class="card-body" style="display:flex; flex-direction:column; gap:10px;">
+              <button class="btn btn-primary btn-block" onclick="showSection('create-customer')">👤 Create New Customer</button>
+              <button class="btn btn-outline btn-block" onclick="showSection('create-account')">🏦 Open Current Account</button>
+              <button class="btn btn-outline btn-block" onclick="showSection('create-loan')">💰 Apply for Personal Loan</button>
+              <button class="btn btn-ghost btn-block" onclick="showSection('upi-pay')">📱 Send via UPI</button>
+              <button class="btn btn-success btn-block" onclick="showSection('quick-flow')">⚡ Full Onboarding Flow</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📝 Session Summary</div>
+            </div>
+            <div class="card-body">
+              <div id="session-summary">
+                <div class="empty-state">
+                  <div class="empty-icon">📊</div>
+                  <div class="empty-title">No activity yet</div>
+                  <div class="empty-desc">Start by creating a customer or opening an account.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CREATE CUSTOMER ── -->
+      <div id="section-create-customer" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">👤 Create Customer</div>
+            <div class="page-subtitle">Register a new individual customer via Temenos Party API</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Customer Details</div></div>
+            <div class="card-body">
+              <div id="cc-alert"></div>
+              <form id="create-customer-form" onsubmit="createCustomer(event)">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">First Name *</label>
+                    <input class="form-control" type="text" id="cc-first" placeholder="e.g. Arjun" required/>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Last Name *</label>
+                    <input class="form-control" type="text" id="cc-last" placeholder="e.g. Sharma" required/>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Date of Birth</label>
+                    <input class="form-control" type="date" id="cc-dob" value="1985-06-15"/>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Gender</label>
+                    <select class="select-control" id="cc-gender">
+                      <option>Male</option>
+                      <option>Female</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input class="form-control" type="email" id="cc-email" placeholder="arjun@example.com"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number</label>
+                  <input class="form-control" type="text" id="cc-phone" placeholder="+919876543210"/>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="cc-btn">
+                    Create Customer
+                  </button>
+                  <button type="button" class="btn btn-ghost" onclick="clearForm('create-customer-form')">Clear</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Customer Created</div></div>
+            <div class="card-body" id="cc-result">
+              <div class="empty-state">
+                <div class="empty-icon">👤</div>
+                <div class="empty-title">No customer yet</div>
+                <div class="empty-desc">Fill the form and click "Create Customer".</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VIEW CUSTOMER ── -->
+      <div id="section-view-customer" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">🔍 View Customer</div>
+            <div class="page-subtitle">Look up customer details and all their arrangements</div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header"><div class="card-title">Search Customer</div></div>
+          <div class="card-body">
+            <div class="form-group" style="max-width:400px;">
+              <label class="form-label">Party ID</label>
+              <div class="input-group">
+                <input class="form-control" type="text" id="vc-partyid" placeholder="e.g. 2603564376"/>
+                <button class="btn btn-primary" onclick="viewCustomer()">Search</button>
+              </div>
+            </div>
+            <div id="vc-result"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CREATE ACCOUNT ── -->
+      <div id="section-create-account" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">🏦 Create Current Account</div>
+            <div class="page-subtitle">Open a new current (checking) account for a customer</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Account Details</div></div>
+            <div class="card-body">
+              <div id="ca-alert"></div>
+              <form id="create-account-form" onsubmit="createAccount(event)">
+                <div class="form-group">
+                  <label class="form-label">Customer Party ID *</label>
+                  <input class="form-control" type="text" id="ca-partyid" placeholder="e.g. 2603564376" required/>
+                  <div style="margin-top:6px;">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="fillFromContext('ca-partyid', 'partyId')">Use current customer</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Account Name</label>
+                  <input class="form-control" type="text" id="ca-name" placeholder="My Current Account"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Currency</label>
+                  <select class="select-control" id="ca-currency">
+                    <option value="USD">USD — US Dollar</option>
+                    <option value="GBP">GBP — British Pound</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="AED">AED — UAE Dirham</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Initial Funding Amount (USD)</label>
+                  <input class="form-control" type="number" id="ca-fund" placeholder="e.g. 50000" min="0"/>
+                  <div style="font-size:11px; color:var(--text-light); margin-top:4px;">Leave empty to skip initial funding</div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="ca-btn">Open Account</button>
+                  <button type="button" class="btn btn-ghost" onclick="clearForm('create-account-form')">Clear</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Account Opened</div></div>
+            <div class="card-body" id="ca-result">
+              <div class="empty-state">
+                <div class="empty-icon">🏦</div>
+                <div class="empty-title">No account yet</div>
+                <div class="empty-desc">Open an account to see details here.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ACCOUNT DETAILS ── -->
+      <div id="section-account-details" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">📊 Account Details</div>
+            <div class="page-subtitle">View balances and rich account information</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Look Up Account</div></div>
+          <div class="card-body">
+            <div class="form-group" style="max-width:400px;">
+              <label class="form-label">Account ID</label>
+              <div class="input-group">
+                <input class="form-control" type="text" id="ad-accountid" placeholder="e.g. 1013715579"/>
+                <button class="btn btn-primary" onclick="viewAccount()">Fetch</button>
+              </div>
+              <div style="margin-top:6px;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="fillFromContext('ad-accountid', 'accountId')">Use current account</button>
+              </div>
+            </div>
+            <div id="ad-result"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TRANSACTIONS ── -->
+      <div id="section-transactions" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">📋 Transaction History</div>
+            <div class="page-subtitle">View transaction ledger via Holdings service</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Account Transactions</div></div>
+          <div class="card-body">
+            <div class="form-group" style="max-width:400px;">
+              <label class="form-label">Account ID</label>
+              <div class="input-group">
+                <input class="form-control" type="text" id="tx-accountid" placeholder="e.g. 1013715579"/>
+                <button class="btn btn-primary" onclick="viewTransactions()">Load</button>
+              </div>
+              <div style="margin-top:6px;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="fillFromContext('tx-accountid', 'accountId')">Use current account</button>
+              </div>
+            </div>
+            <div id="tx-result"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CREATE LOAN ── -->
+      <div id="section-create-loan" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">💰 Create Personal Loan</div>
+            <div class="page-subtitle">Originate a loan and disburse proceeds to the customer's current account</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Loan Application</div></div>
+            <div class="card-body">
+              <div id="cl-alert"></div>
+              <form id="create-loan-form" onsubmit="createLoan(event)">
+                <div class="form-group">
+                  <label class="form-label">Loan Type</label>
+                  <select class="select-control" id="cl-type">
+                    <option value="personal">Personal Loan</option>
+                    <option value="consumer">Consumer Loan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Customer Party ID *</label>
+                  <input class="form-control" type="text" id="cl-partyid" placeholder="e.g. 2603564376" required/>
+                  <div style="margin-top:6px;">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="fillFromContext('cl-partyid', 'partyId')">Use current customer</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Disbursement Account ID *</label>
+                  <input class="form-control" type="text" id="cl-accountid" placeholder="Account to credit loan proceeds" required/>
+                  <div style="margin-top:6px;">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="fillFromContext('cl-accountid', 'accountId')">Use current account</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Loan Amount (USD): <strong id="cl-amount-display">$10,000</strong></label>
+                  <input type="range" id="cl-amount" min="1000" max="100000" step="1000" value="10000"
+                    oninput="document.getElementById('cl-amount-display').textContent='$'+Number(this.value).toLocaleString()"/>
+                  <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-light); margin-top:2px;">
+                    <span>$1,000</span><span>$100,000</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Loan Term (months): <strong id="cl-term-display">12 months</strong></label>
+                  <input type="range" id="cl-term" min="3" max="60" step="3" value="12"
+                    oninput="document.getElementById('cl-term-display').textContent=this.value+' months'"/>
+                  <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-light); margin-top:2px;">
+                    <span>3 months</span><span>60 months</span>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="cl-btn">Disburse Loan</button>
+                  <button type="button" class="btn btn-ghost" onclick="clearForm('create-loan-form')">Clear</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Loan Disbursed</div></div>
+            <div class="card-body" id="cl-result">
+              <div class="empty-state">
+                <div class="empty-icon">💰</div>
+                <div class="empty-title">No loan yet</div>
+                <div class="empty-desc">Submit a loan application to see disbursement details.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VIEW LOAN ── -->
+      <div id="section-view-loan" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">📄 View Loan</div>
+            <div class="page-subtitle">Retrieve loan details and repayment schedule</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Loan Lookup</div></div>
+          <div class="card-body">
+            <div class="form-group" style="max-width:400px;">
+              <label class="form-label">Loan / Arrangement ID</label>
+              <div class="input-group">
+                <input class="form-control" type="text" id="vl-loanid" placeholder="e.g. AA250730001"/>
+                <button class="btn btn-primary" onclick="viewLoan()">Fetch</button>
+              </div>
+              <div style="margin-top:6px;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="fillFromContext('vl-loanid', 'loanId')">Use current loan</button>
+              </div>
+            </div>
+            <div id="vl-result"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── UPI PAYMENT ── -->
+      <div id="section-upi-pay" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">📱 UPI Payment</div>
+            <div class="page-subtitle">Send money instantly from your current account via UPI</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="upi-card" style="margin-bottom:20px;">
+              <div class="upi-logo">UPI</div>
+              <div class="upi-badge">⚡ Instant Payment System · NPCI</div>
+              <p style="font-size:13px; opacity:.8; line-height:1.6;">
+                Send money to any UPI VPA (Virtual Payment Address) instantly.
+                Supports @okaxis, @paytm, @upi, @okicici, @ybl and more.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">Transfer Details</div></div>
+              <div class="card-body">
+                <div id="upi-alert"></div>
+                <form id="upi-form" onsubmit="sendUPI(event)">
+                  <div class="form-group">
+                    <label class="form-label">From Account ID *</label>
+                    <input class="form-control" type="text" id="upi-accountid" placeholder="e.g. 1013715579" required/>
+                    <div style="margin-top:6px;">
+                      <button type="button" class="btn btn-ghost btn-sm" onclick="fillFromContext('upi-accountid', 'accountId')">Use current account</button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">To UPI ID *</label>
+                    <input class="form-control" type="text" id="upi-id" placeholder="e.g. merchant@okaxis" required/>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Amount (USD) *</label>
+                    <input class="form-control" type="number" id="upi-amount" placeholder="e.g. 500" min="1" required/>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Remarks</label>
+                    <input class="form-control" type="text" id="upi-remarks" placeholder="e.g. Rent payment"/>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="upi-btn">Send Money</button>
+                    <button type="button" class="btn btn-ghost" onclick="clearForm('upi-form')">Clear</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card" id="upi-result-card">
+              <div class="card-header"><div class="card-title">Payment Status</div></div>
+              <div class="card-body" id="upi-result">
+                <div class="empty-state">
+                  <div class="empty-icon">📱</div>
+                  <div class="empty-title">No transfer yet</div>
+                  <div class="empty-desc">Enter UPI details and click "Send Money".</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CREDIT / DEBIT ── -->
+      <div id="section-credit-debit" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">↕️ Credit / Debit Account</div>
+            <div class="page-subtitle">Manually credit or debit funds from an account</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title" style="color:var(--success);">➕ Credit Account</div></div>
+            <div class="card-body">
+              <div id="cr-alert"></div>
+              <form id="credit-form" onsubmit="creditAccount(event)">
+                <div class="form-group">
+                  <label class="form-label">Account ID *</label>
+                  <input class="form-control" type="text" id="cr-accountid" required placeholder="e.g. 1013715579"/>
+                  <div style="margin-top:6px;">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="fillFromContext('cr-accountid', 'accountId')">Use current account</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Amount *</label>
+                  <input class="form-control" type="number" id="cr-amount" required placeholder="e.g. 10000" min="1"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Description</label>
+                  <input class="form-control" type="text" id="cr-desc" placeholder="e.g. Salary credit"/>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-success">Credit Account</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title" style="color:var(--adcb-charcoal);">➖ Debit Account</div></div>
+            <div class="card-body">
+              <div id="dr-alert"></div>
+              <form id="debit-form" onsubmit="debitAccount(event)">
+                <div class="form-group">
+                  <label class="form-label">Account ID *</label>
+                  <input class="form-control" type="text" id="dr-accountid" required placeholder="e.g. 1013715579"/>
+                  <div style="margin-top:6px;">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="fillFromContext('dr-accountid', 'accountId')">Use current account</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Amount *</label>
+                  <input class="form-control" type="number" id="dr-amount" required placeholder="e.g. 500" min="1"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Description</label>
+                  <input class="form-control" type="text" id="dr-desc" placeholder="e.g. ATM withdrawal"/>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-red">Debit Account</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── QUICK FLOW ── -->
+      <div id="section-quick-flow" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">⚡ Quick Onboarding Flow</div>
+            <div class="page-subtitle">End-to-end: Create Customer → Open Account → Fund → Disburse Loan → Access Money</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Flow Configuration</div></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">Customer First Name</label>
+                <input class="form-control" type="text" id="qf-first" value="Ahmed" placeholder="First name"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Customer Last Name</label>
+                <input class="form-control" type="text" id="qf-last" value="Al Mansoori" placeholder="Last name"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Initial Account Funding (USD)</label>
+                <input class="form-control" type="number" id="qf-fund" value="50000" min="1000"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Loan Amount (USD)</label>
+                <input class="form-control" type="number" id="qf-loan" value="10000" min="1000"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Loan Term (months)</label>
+                <input class="form-control" type="number" id="qf-term" value="12" min="3" max="60"/>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary btn-lg btn-block" id="qf-btn" onclick="runQuickFlow()">
+                  ⚡ Run Full Flow
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Flow Progress</div></div>
+            <div class="card-body" id="qf-steps">
+              <div class="flow-step">
+                <div class="step-number" id="step-1-num">1</div>
+                <div class="step-content">
+                  <div class="step-title">Create Customer</div>
+                  <div class="step-desc" id="step-1-desc">Register new party via Party API</div>
+                  <div class="step-result" id="step-1-result" style="display:none;"></div>
+                </div>
+              </div>
+              <div class="flow-step">
+                <div class="step-number" id="step-2-num">2</div>
+                <div class="step-content">
+                  <div class="step-title">Open Current Account</div>
+                  <div class="step-desc" id="step-2-desc">Create current account via Deposits API</div>
+                  <div class="step-result" id="step-2-result" style="display:none;"></div>
+                </div>
+              </div>
+              <div class="flow-step">
+                <div class="step-number" id="step-3-num">3</div>
+                <div class="step-content">
+                  <div class="step-title">Fund Account</div>
+                  <div class="step-desc" id="step-3-desc">Initial deposit via funding API</div>
+                  <div class="step-result" id="step-3-result" style="display:none;"></div>
+                </div>
+              </div>
+              <div class="flow-step">
+                <div class="step-number" id="step-4-num">4</div>
+                <div class="step-content">
+                  <div class="step-title">Disburse Personal Loan</div>
+                  <div class="step-desc" id="step-4-desc">Originate loan → disburse to account</div>
+                  <div class="step-result" id="step-4-result" style="display:none;"></div>
+                </div>
+              </div>
+              <div class="flow-step">
+                <div class="step-number" id="step-5-num">5</div>
+                <div class="step-content">
+                  <div class="step-title">Verify Account Balance</div>
+                  <div class="step-desc" id="step-5-desc">Confirm funds accessible in current account</div>
+                  <div class="step-result" id="step-5-result" style="display:none;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="qf-summary" style="display:none;">
+          <div class="card-header"><div class="card-title">✅ Onboarding Complete</div></div>
+          <div class="card-body" id="qf-summary-body"></div>
+        </div>
+      </div>
+
+      <!-- ── STRIPE CARD PAYMENT ── -->
+      <div id="section-stripe-pay" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">💜 Stripe Card Payment</div>
+            <div class="page-subtitle">Charge a card via Stripe and instantly credit the ADCB Temenos account</div>
+          </div>
+          <a href="http://localhost:7074" target="_blank" class="btn btn-outline btn-sm" style="color:var(--adcb-gold);border-color:var(--adcb-gold);">Open Stripe Portal ↗</a>
+        </div>
+
+        <!-- Stripe connection banner -->
+        <div id="stripe-status-bar" style="margin-bottom:18px;"></div>
+
+        <div class="grid-2">
+          <!-- Left: configure + pay form -->
+          <div style="display:flex;flex-direction:column;gap:16px;">
+
+            <!-- Configure Stripe -->
+            <div class="card" id="stripe-config-card">
+              <div class="card-header">
+                <div class="card-title">🔑 Connect Stripe</div>
+                <span class="badge" id="stripe-connected-badge" style="display:none;background:rgba(99,91,255,.12);color:#635BFF;">Connected</span>
+              </div>
+              <div class="card-body">
+                <div id="stripe-config-alert"></div>
+                <form onsubmit="configureStripe(event)">
+                  <div class="form-group">
+                    <label class="form-label">Stripe Secret Key</label>
+                    <input class="form-control" type="password" id="stripe-key-input"
+                      placeholder="sk_test_…" autocomplete="off" style="font-family:monospace;"/>
+                    <div style="font-size:11px;color:var(--text-light);margin-top:4px;">
+                      Stored in your session only · <a href="http://localhost:7074" target="_blank" style="color:var(--adcb-gold);">Get key from Stripe Portal →</a>
+                    </div>
+                  </div>
+                  <div class="form-actions" style="padding-top:12px;margin-top:0;">
+                    <button type="submit" class="btn btn-primary" id="stripe-config-btn"
+                      style="background:#635BFF;">Connect Stripe</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Charge form -->
+            <div class="card">
+              <div class="card-header"><div class="card-title">💳 Charge Card &amp; Fund Account</div></div>
+              <div class="card-body">
+                <div id="stripe-charge-alert"></div>
+                <form onsubmit="stripeChargeAndFund(event)">
+                  <div class="form-group">
+                    <label class="form-label">ADCB Account ID *</label>
+                    <input class="form-control" type="text" id="stripe-accountid"
+                      placeholder="e.g. 1013715579" required/>
+                    <div style="margin-top:6px;">
+                      <button type="button" class="btn btn-ghost btn-sm"
+                        onclick="fillFromContext('stripe-accountid','accountId')">Use current account</button>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Amount *</label>
+                      <input class="form-control" type="number" id="stripe-amount"
+                        placeholder="500" min="1" step="0.01" required/>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Currency</label>
+                      <select class="select-control" id="stripe-currency">
+                        <option value="usd">USD</option>
+                        <option value="eur">EUR</option>
+                        <option value="gbp">GBP</option>
+                        <option value="aed">AED</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Test Payment Method</label>
+                    <select class="select-control" id="stripe-pm">
+                      <option value="pm_card_visa">Visa — Succeeds</option>
+                      <option value="pm_card_mastercard">Mastercard — Succeeds</option>
+                      <option value="pm_card_visa_debit">Visa Debit — Succeeds</option>
+                      <option value="pm_card_chargeDeclined">Card Declined (test error)</option>
+                      <option value="pm_card_insufficientFunds">Insufficient Funds (test)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <input class="form-control" type="text" id="stripe-desc"
+                      placeholder="e.g. Initial deposit via card"/>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-block" id="stripe-charge-btn"
+                      style="background:#635BFF;color:white;font-weight:700;">
+                      💳 Charge Card &amp; Credit Account
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: result + flow diagram -->
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="card">
+              <div class="card-header"><div class="card-title">Payment Result</div></div>
+              <div class="card-body" id="stripe-result">
+                <div class="empty-state">
+                  <div class="empty-icon">💳</div>
+                  <div class="empty-title">No payment yet</div>
+                  <div class="empty-desc">Configure Stripe and submit a charge.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">How it works</div></div>
+              <div class="card-body">
+                <div class="flow-step" style="padding:10px 0;">
+                  <div class="step-number done">1</div>
+                  <div class="step-content">
+                    <div class="step-title" style="font-size:13px;">Stripe charges the card</div>
+                    <div class="step-desc">A Payment Intent is created and confirmed via Stripe API</div>
+                  </div>
+                </div>
+                <div class="flow-step" style="padding:10px 0;">
+                  <div class="step-number done">2</div>
+                  <div class="step-content">
+                    <div class="step-title" style="font-size:13px;">ADCB account credited</div>
+                    <div class="step-desc">Temenos funding API credits the matching amount to your account</div>
+                  </div>
+                </div>
+                <div class="flow-step" style="padding:10px 0; border-bottom:none;">
+                  <div class="step-number done">3</div>
+                  <div class="step-content">
+                    <div class="step-title" style="font-size:13px;">Both IDs returned</div>
+                    <div class="step-desc">Stripe Payment Intent ID + Temenos transaction reference</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loading-spinner"></div>
+  <div id="loading-text">Processing...</div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<script>
+// ── State ─────────────────────────────────────────────────────────────────────
+const state = {
+  partyId:   null,
+  partyName: null,
+  accountId: null,
+  loanId:    null,
+  stats: { customers: 0, accounts: 0, loans: 0, upi: 0 }
+};
+
+// ── Utilities ─────────────────────────────────────────────────────────────────
+function $(id) { return document.getElementById(id); }
+
+function setLoading(show, text = 'Processing...') {
+  const el = $('loading-overlay');
+  el.classList.toggle('show', show);
+  $('loading-text').textContent = text;
+}
+
+function toast(msg, type = 'info', duration = 4000) {
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  $('toast-container').appendChild(el);
+  setTimeout(() => el.remove(), duration);
+}
+
+function showAlert(containerId, msg, type) {
+  $(containerId).innerHTML = `
+    <div class="alert alert-${type}" style="margin-bottom:12px;">
+      <span class="alert-icon">${type==='success'?'✅':type==='error'?'❌':'ℹ️'}</span>
+      <span>${msg}</span>
+      <button class="alert-close" onclick="this.parentElement.remove()">×</button>
+    </div>`;
+}
+
+function clearForm(id) {
+  document.getElementById(id).querySelectorAll('input[type=text],input[type=number],input[type=email]')
+    .forEach(el => { el.value = ''; });
+}
+
+async function api(method, url, body) {
+  const opts = {
+    method,
+    headers: { 'Content-Type': 'application/json' }
+  };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(url, opts);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+function fmt(n) {
+  if (n == null) return '—';
+  return Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtJSON(obj) {
+  return JSON.stringify(obj, null, 2);
+}
+
+function fillFromContext(inputId, field) {
+  const val = state[field];
+  if (val) {
+    $(inputId).value = val;
+    toast(`Filled from context: ${val}`, 'info', 2000);
+  } else {
+    toast(`No ${field} in current context`, 'error', 2000);
+  }
+}
+
+function updateContext() {
+  const bar = $('context-bar');
+  if (state.partyId || state.accountId || state.loanId) {
+    bar.style.display = 'flex';
+    $('ctx-customer').textContent = state.partyId ? `${state.partyName||''} (${state.partyId})` : '—';
+    $('ctx-account').textContent  = state.accountId || '—';
+    $('ctx-loan').textContent     = state.loanId || '—';
+  } else {
+    bar.style.display = 'none';
+  }
+}
+
+function updateStats() {
+  $('stat-customers').textContent = state.stats.customers;
+  $('stat-accounts').textContent  = state.stats.accounts;
+  $('stat-loans').textContent     = state.stats.loans;
+  $('stat-upi').textContent       = state.stats.upi;
+  updateSessionSummary();
+}
+
+function updateSessionSummary() {
+  const s = state;
+  if (!s.partyId && !s.accountId && !s.loanId) {
+    $('session-summary').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📊</div>
+        <div class="empty-title">No activity yet</div>
+        <div class="empty-desc">Start by creating a customer or opening an account.</div>
+      </div>`;
+    return;
+  }
+  $('session-summary').innerHTML = `
+    <div class="info-grid">
+      ${s.partyId ? `
+        <div class="info-item">
+          <div class="info-item-label">Last Customer</div>
+          <div class="info-item-value">${s.partyName||s.partyId}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-label">Party ID</div>
+          <div class="info-item-value">${s.partyId}</div>
+        </div>` : ''}
+      ${s.accountId ? `
+        <div class="info-item">
+          <div class="info-item-label">Account ID</div>
+          <div class="info-item-value">${s.accountId}</div>
+        </div>` : ''}
+      ${s.loanId ? `
+        <div class="info-item">
+          <div class="info-item-label">Loan ID</div>
+          <div class="info-item-value">${s.loanId}</div>
+        </div>` : ''}
+    </div>`;
+}
+
+// ── Navigation ────────────────────────────────────────────────────────────────
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+  $(`section-${id}`).classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(el => {
+    if (el.getAttribute('onclick')?.includes(`'${id}'`)) el.classList.add('active');
+  });
+}
+
+// ── Auth ──────────────────────────────────────────────────────────────────────
+async function doLogin(e) {
+  e.preventDefault();
+  const username = $('login-username').value.trim();
+  const password = $('login-password').value;
+  const btn = $('login-btn');
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Signing in...';
+  $('login-error').innerHTML = '';
+
+  try {
+    const data = await api('POST', '/api/login', { username, password });
+    $('login-page').style.display = 'none';
+    $('app').style.display = 'flex';
+    $('user-name').textContent = data.user.username;
+    $('user-avatar').textContent = data.user.username[0].toUpperCase();
+    $('dash-username').textContent = data.user.username;
+    toast(`Welcome, ${data.user.username}!`, 'success');
+  } catch (err) {
+    $('login-error').innerHTML = `<div class="alert alert-error"><span class="alert-icon">❌</span>${err.message}</div>`;
+    btn.disabled = false;
+    btn.textContent = 'Sign In to Temenos';
+  }
+}
+
+async function doLogout() {
+  await fetch('/api/logout', { method: 'POST' });
+  location.reload();
+}
+
+// ── Create Customer ───────────────────────────────────────────────────────────
+async function createCustomer(e) {
+  e.preventDefault();
+  const btn = $('cc-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Creating...';
+  $('cc-alert').innerHTML = '';
+
+  try {
+    const data = await api('POST', '/api/customers', {
+      firstName:   $('cc-first').value,
+      lastName:    $('cc-last').value,
+      dateOfBirth: $('cc-dob').value,
+      gender:      $('cc-gender').value,
+      email:       $('cc-email').value,
+      phone:       $('cc-phone').value
+    });
+
+    state.partyId   = data.partyId;
+    state.partyName = data.name;
+    state.stats.customers++;
+    updateContext();
+    updateStats();
+
+    $('cc-result').innerHTML = `
+      <div class="alert alert-success">✅ Customer created successfully!</div>
+      <div class="account-card" style="background:linear-gradient(135deg,var(--adcb-dark) 0%,var(--adcb-charcoal) 100%); margin-bottom:16px; border-left:4px solid var(--adcb-gold);">
+        <div class="account-card-type">New Customer</div>
+        <div style="font-size:24px; font-weight:800; margin-top:8px;">${data.name}</div>
+        <div class="account-card-num">Party ID: ${data.partyId}</div>
+        <div class="chip-bar">
+          <span class="chip">✅ Active</span>
+          <span class="chip">🇦🇪 UAE</span>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-item-label">Party ID</div><div class="info-item-value">${data.partyId}</div></div>
+        <div class="info-item"><div class="info-item-label">Full Name</div><div class="info-item-value">${data.name}</div></div>
+      </div>
+      <details style="margin-top:12px;"><summary style="cursor:pointer;font-size:12px;color:var(--text-secondary);">Raw API Response</summary>
+        <div class="result-box">${fmtJSON(data.raw)}</div>
+      </details>`;
+
+    showAlert('cc-alert', `Customer ${data.name} (ID: ${data.partyId}) created!`, 'success');
+    toast(`Customer ${data.name} created`, 'success');
+  } catch (err) {
+    showAlert('cc-alert', err.message, 'error');
+    toast(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Create Customer';
+  }
+}
+
+// ── View Customer ─────────────────────────────────────────────────────────────
+async function viewCustomer() {
+  const partyId = $('vc-partyid').value.trim();
+  if (!partyId) return toast('Enter a Party ID', 'error', 2000);
+  setLoading(true, 'Loading customer...');
+
+  try {
+    const [cust, arrs] = await Promise.allSettled([
+      api('GET', `/api/customers/${partyId}`),
+      api('GET', `/api/customers/${partyId}/arrangements`)
+    ]);
+
+    const c = cust.status === 'fulfilled' ? cust.value : null;
+    const a = arrs.status === 'fulfilled' ? arrs.value : null;
+
+    let html = '';
+    if (c && !c.error) {
+      const name = `${c.firstName||''} ${c.lastName||''}`.trim() || partyId;
+      html += `
+        <div class="account-card" style="margin:16px 0;">
+          <div class="account-card-type">Customer Profile</div>
+          <div style="font-size:22px; font-weight:800; margin-top:8px;">${name}</div>
+          <div class="account-card-num">Party ID: ${partyId}</div>
+        </div>
+        <div class="info-grid" style="margin-bottom:16px;">
+          ${c.dateOfBirth ? `<div class="info-item"><div class="info-item-label">Date of Birth</div><div class="info-item-value">${c.dateOfBirth}</div></div>` : ''}
+          ${c.partyType ? `<div class="info-item"><div class="info-item-label">Party Type</div><div class="info-item-value">${c.partyType}</div></div>` : ''}
+          ${c.partyStatus ? `<div class="info-item"><div class="info-item-label">Status</div><div class="info-item-value">${c.partyStatus}</div></div>` : ''}
+          ${c.gender ? `<div class="info-item"><div class="info-item-label">Gender</div><div class="info-item-value">${c.gender}</div></div>` : ''}
+        </div>`;
+    }
+
+    if (a && a.arrangements && a.arrangements.length > 0) {
+      html += `<div class="card-title" style="margin-bottom:12px;">Arrangements (${a.arrangements.length})</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Arrangement ID</th><th>Product Group</th><th>Product Line</th><th>Status</th></tr></thead>
+          <tbody>
+          ${a.arrangements.map(arr => `
+            <tr>
+              <td><strong>${arr.arrangementId||'—'}</strong></td>
+              <td>${arr.productGroup||'—'}</td>
+              <td><span class="badge badge-blue">${arr.productLine||'—'}</span></td>
+              <td><span class="badge badge-green">${arr.arrangementStatus||'ACTIVE'}</span></td>
+            </tr>`).join('')}
+          </tbody>
+        </table></div>`;
+    }
+
+    if (!html) {
+      html = `<div class="alert alert-warning">⚠️ Could not load customer details. Check the Party ID.</div>`;
+    }
+
+    $('vc-result').innerHTML = html;
+    toast(`Customer ${partyId} loaded`, 'success');
+  } catch (err) {
+    $('vc-result').innerHTML = `<div class="alert alert-error">❌ ${err.message}</div>`;
+    toast(err.message, 'error');
+  } finally {
+    setLoading(false);
+  }
+}
+
+// ── Create Account ────────────────────────────────────────────────────────────
+async function createAccount(e) {
+  e.preventDefault();
+  const btn = $('ca-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Opening...';
+  $('ca-alert').innerHTML = '';
+
+  try {
+    const partyId   = $('ca-partyid').value.trim();
+    const currency  = $('ca-currency').value;
+    const fundAmt   = $('ca-fund').value;
+    const accName   = $('ca-name').value.trim();
+
+    const accData = await api('POST', '/api/accounts/current', { partyId, currency, accountName: accName });
+    const accountId = accData.accountId;
+
+    state.accountId = accountId;
+    state.stats.accounts++;
+    updateContext();
+    updateStats();
+
+    let fundResult = null;
+    if (fundAmt && Number(fundAmt) > 0) {
+      try {
+        fundResult = await api('POST', `/api/accounts/${accountId}/fund`, { amount: fundAmt });
+      } catch (fe) {
+        fundResult = { error: fe.message };
+      }
+    }
+
+    $('ca-result').innerHTML = `
+      <div class="alert alert-success">✅ Account opened${fundResult && !fundResult.error ? ' and funded' : ''}!</div>
+      <div class="account-card" style="margin-bottom:16px;">
+        <div class="account-card-type">Current Account · ${currency}</div>
+        <div class="account-card-num">${accountId}</div>
+        <div class="account-card-bal">${fundAmt ? '$'+Number(fundAmt).toLocaleString() : '$0.00'}</div>
+        <div class="account-card-sub">Opening date: 2025-03-14</div>
+        <div class="chip-bar">
+          <span class="chip">✅ Active</span>
+          <span class="chip">CurrentAccount</span>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-item-label">Account ID</div><div class="info-item-value">${accountId}</div></div>
+        <div class="info-item"><div class="info-item-label">Party ID</div><div class="info-item-value">${partyId}</div></div>
+        <div class="info-item"><div class="info-item-label">Currency</div><div class="info-item-value">${currency}</div></div>
+        ${fundAmt ? `<div class="info-item"><div class="info-item-label">Funded</div><div class="info-item-value">$${Number(fundAmt).toLocaleString()}</div></div>` : ''}
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="$('ad-accountid').value='${accountId}'; showSection('account-details'); viewAccount()">View Details</button>
+        <button class="btn btn-ghost btn-sm" onclick="$('upi-accountid').value='${accountId}'; showSection('upi-pay')">Send via UPI</button>
+      </div>`;
+
+    showAlert('ca-alert', `Account ${accountId} opened!`, 'success');
+    toast(`Account ${accountId} opened`, 'success');
+  } catch (err) {
+    showAlert('ca-alert', err.message, 'error');
+    toast(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Open Account';
+  }
+}
+
+// ── View Account ──────────────────────────────────────────────────────────────
+async function viewAccount() {
+  const accountId = $('ad-accountid').value.trim();
+  if (!accountId) return toast('Enter an Account ID', 'error', 2000);
+  setLoading(true, 'Loading account...');
+
+  try {
+    const [bal, det] = await Promise.allSettled([
+      api('GET', `/api/accounts/${accountId}/balances`),
+      api('GET', `/api/accounts/${accountId}/details`)
+    ]);
+
+    const b = bal.status === 'fulfilled' ? bal.value : null;
+    const d = det.status === 'fulfilled' ? det.value : null;
+
+    let availBal = '—', currBal = '—', currency = 'USD';
+
+    if (b) {
+      // Try various balance field paths
+      if (Array.isArray(b.balances)) {
+        const avail = b.balances.find(x => x.balanceType === 'AvailableBalance' || x.balanceType === 'AVAILABLE');
+        const curr  = b.balances.find(x => x.balanceType === 'CurrentBalance'   || x.balanceType === 'CURRENT');
+        if (avail) availBal = fmt(avail.amount ?? avail.balanceAmount);
+        if (curr)  currBal  = fmt(curr.amount  ?? curr.balanceAmount);
+        currency = avail?.currency || b.currency || 'USD';
+      } else if (b.availableBalance != null) {
+        availBal = fmt(b.availableBalance);
+        currBal  = fmt(b.currentBalance ?? b.openingBalance);
+        currency = b.currency || 'USD';
+      }
+    }
+
+    let html = `
+      <div class="account-card" style="margin:16px 0;">
+        <div class="account-card-type">Current Account · ${currency}</div>
+        <div class="account-card-num">${accountId}</div>
+        <div class="account-card-bal">${availBal !== '—' ? currency+' '+availBal : '—'}</div>
+        <div class="account-card-sub">Available Balance</div>
+        <div class="chip-bar">
+          <span class="chip">Current Balance: ${currBal !== '—' ? currency+' '+currBal : '—'}</span>
+        </div>
+      </div>`;
+
+    if (d && d.baseDetails) {
+      const bd = d.baseDetails;
+      html += `<div class="info-grid" style="margin-bottom:16px;">
+        ${bd.accountId ? `<div class="info-item"><div class="info-item-label">Account ID</div><div class="info-item-value">${bd.accountId}</div></div>` : ''}
+        ${bd.accountStatus ? `<div class="info-item"><div class="info-item-label">Status</div><div class="info-item-value">${bd.accountStatus}</div></div>` : ''}
+        ${bd.currency ? `<div class="info-item"><div class="info-item-label">Currency</div><div class="info-item-value">${bd.currency}</div></div>` : ''}
+        ${bd.productId ? `<div class="info-item"><div class="info-item-label">Product</div><div class="info-item-value">${bd.productId}</div></div>` : ''}
+      </div>`;
+    }
+
+    html += `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+      <button class="btn btn-outline btn-sm" onclick="$('tx-accountid').value='${accountId}'; showSection('transactions'); viewTransactions()">View Transactions</button>
+      <button class="btn btn-ghost btn-sm" onclick="$('upi-accountid').value='${accountId}'; showSection('upi-pay')">Send via UPI</button>
+      <button class="btn btn-ghost btn-sm" onclick="$('cr-accountid').value='${accountId}'; showSection('credit-debit')">Credit/Debit</button>
+    </div>`;
+
+    if (b) {
+      html += `<details style="margin-top:12px;"><summary style="cursor:pointer;font-size:12px;color:var(--text-secondary);">Raw Balance Response</summary>
+        <div class="result-box">${fmtJSON(b)}</div></details>`;
+    }
+
+    $('ad-result').innerHTML = html;
+    toast(`Account ${accountId} loaded`, 'success');
+  } catch (err) {
+    $('ad-result').innerHTML = `<div class="alert alert-error">❌ ${err.message}</div>`;
+    toast(err.message, 'error');
+  } finally {
+    setLoading(false);
+  }
+}
+
+// ── View Transactions ─────────────────────────────────────────────────────────
+async function viewTransactions() {
+  const accountId = $('tx-accountid').value.trim();
+  if (!accountId) return toast('Enter an Account ID', 'error', 2000);
+  setLoading(true, 'Loading transactions...');
+
+  try {
+    const data = await api('GET', `/api/accounts/${accountId}/transactions`);
+    const items = data.items || [];
+
+    if (items.length === 0) {
+      $('tx-result').innerHTML = `<div class="empty-state" style="padding:24px;"><div class="empty-icon">📋</div><div class="empty-title">No transactions</div><div class="empty-desc">No transactions found for this account.</div></div>`;
+      return;
+    }
+
+    $('tx-result').innerHTML = `
+      <div style="margin:16px 0; font-size:13px; color:var(--text-secondary);">${items.length} transaction(s) found</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Date</th><th>Narrative</th><th>Reference</th><th style="text-align:right;">Amount</th>
+          </tr></thead>
+          <tbody>
+          ${items.map(tx => {
+            const amt = tx.amountInAccountCurrency ?? tx.transactionAmount ?? 0;
+            const isCredit = amt >= 0;
+            return `<tr>
+              <td>${tx.bookingDate || '—'}</td>
+              <td>${tx.narrative || tx.description || '—'}</td>
+              <td style="font-size:11px;color:var(--text-light);">${tx.transactionReference || tx.externalReference || '—'}</td>
+              <td style="text-align:right; font-weight:600; color:${isCredit ? 'var(--success)' : 'var(--error)'};">
+                ${isCredit ? '+' : ''}${fmt(Math.abs(amt))}
+              </td>
+            </tr>`;
+          }).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    toast(`${items.length} transactions loaded`, 'success');
+  } catch (err) {
+    $('tx-result').innerHTML = `<div class="alert alert-error">❌ ${err.message}</div>`;
+    toast(err.message, 'error');
+  } finally {
+    setLoading(false);
+  }
+}
+
+// ── Create Loan ───────────────────────────────────────────────────────────────
+async function createLoan(e) {
+  e.preventDefault();
+  const btn = $('cl-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Disbursing...';
+  $('cl-alert').innerHTML = '';
+
+  try {
+    const type      = $('cl-type').value;
+    const partyId   = $('cl-partyid').value.trim();
+    const accountId = $('cl-accountid').value.trim();
+    const amount    = $('cl-amount').value;
+    const termMonths = $('cl-term').value;
+
+    const endpoint = type === 'personal' ? '/api/loans/personal' : '/api/loans/consumer';
+    const data = await api('POST', endpoint, { partyId, accountId, amount, termMonths });
+
+    state.loanId = data.loanId;
+    state.stats.loans++;
+    updateContext();
+    updateStats();
+
+    const loanTypeName = type === 'personal' ? 'Personal' : 'Consumer';
+
+    $('cl-result').innerHTML = `
+      <div class="alert alert-success">✅ ${loanTypeName} Loan disbursed to account ${accountId}!</div>
+      <div style="background:linear-gradient(135deg,var(--adcb-dark) 0%,var(--adcb-charcoal) 100%); border-radius:var(--radius-lg); padding:20px; color:white; margin-bottom:16px; border-left:4px solid var(--adcb-gold);">
+        <div style="font-size:11px; letter-spacing:1.5px; opacity:.7; text-transform:uppercase;">${loanTypeName} Loan · ADCB</div>
+        <div style="font-size:28px; font-weight:800; margin-top:8px;">$${Number(amount).toLocaleString()}</div>
+        <div style="font-size:13px; opacity:.75; margin-top:4px;">${termMonths} months repayment · Disbursed to ${accountId}</div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span style="background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.2); border-radius:12px; padding:3px 12px; font-size:11px;">✅ Disbursed</span>
+          <span style="background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.2); border-radius:12px; padding:3px 12px; font-size:11px;">ID: ${data.loanId || '—'}</span>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-item-label">Loan ID</div><div class="info-item-value">${data.loanId || '—'}</div></div>
+        <div class="info-item"><div class="info-item-label">Amount</div><div class="info-item-value">$${Number(amount).toLocaleString()}</div></div>
+        <div class="info-item"><div class="info-item-label">Term</div><div class="info-item-value">${termMonths} months</div></div>
+        <div class="info-item"><div class="info-item-label">Disbursed To</div><div class="info-item-value">${accountId}</div></div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        ${data.loanId ? `<button class="btn btn-outline btn-sm" onclick="$('vl-loanid').value='${data.loanId}'; showSection('view-loan'); viewLoan()">View Loan Details</button>` : ''}
+        <button class="btn btn-ghost btn-sm" onclick="$('ad-accountid').value='${accountId}'; showSection('account-details'); viewAccount()">Check Account Balance</button>
+      </div>
+      <details style="margin-top:12px;"><summary style="cursor:pointer;font-size:12px;color:var(--text-secondary);">Raw API Response</summary>
+        <div class="result-box">${fmtJSON(data.raw)}</div>
+      </details>`;
+
+    showAlert('cl-alert', `Loan ${data.loanId} disbursed to account ${accountId}!`, 'success');
+    toast(`Loan disbursed! ID: ${data.loanId}`, 'success');
+  } catch (err) {
+    showAlert('cl-alert', err.message, 'error');
+    toast(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Disburse Loan';
+  }
+}
+
+// ── View Loan ─────────────────────────────────────────────────────────────────
+async function viewLoan() {
+  const loanId = $('vl-loanid').value.trim();
+  if (!loanId) return toast('Enter a Loan ID', 'error', 2000);
+  setLoading(true, 'Loading loan...');
+
+  try {
+    const [details, schedules] = await Promise.allSettled([
+      api('GET', `/api/loans/${loanId}`),
+      api('GET', `/api/loans/${loanId}/schedules`)
+    ]);
+
+    const d = details.status === 'fulfilled' ? details.value : null;
+    const s = schedules.status === 'fulfilled' ? schedules.value : null;
+
+    let html = '';
+
+    if (d) {
+      html += `
+        <div class="info-grid" style="margin:16px 0;">
+          <div class="info-item"><div class="info-item-label">Loan ID</div><div class="info-item-value">${loanId}</div></div>
+          ${d.body?.productId ? `<div class="info-item"><div class="info-item-label">Product</div><div class="info-item-value">${d.body.productId}</div></div>` : ''}
+          ${d.body?.currency  ? `<div class="info-item"><div class="info-item-label">Currency</div><div class="info-item-value">${d.body.currency}</div></div>` : ''}
+          ${d.body?.commitment?.[0]?.amount ? `<div class="info-item"><div class="info-item-label">Amount</div><div class="info-item-value">$${Number(d.body.commitment[0].amount).toLocaleString()}</div></div>` : ''}
+        </div>
+        <details style="margin-bottom:12px;"><summary style="cursor:pointer;font-size:12px;color:var(--text-secondary);">Loan Details (raw)</summary>
+          <div class="result-box">${fmtJSON(d)}</div>
+        </details>`;
+    }
+
+    if (s && (s.items || Array.isArray(s))) {
+      const schedArr = s.items || (Array.isArray(s) ? s : []);
+      if (schedArr.length > 0) {
+        html += `<div class="card-title" style="margin-bottom:8px;">Repayment Schedule (${schedArr.length} entries)</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>#</th><th>Date</th><th>Principal</th><th>Interest</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+            ${schedArr.slice(0, 24).map((p, i) => `<tr>
+              <td>${i+1}</td>
+              <td>${p.date || p.paymentDate || '—'}</td>
+              <td>${fmt(p.principal ?? p.principalAmount)}</td>
+              <td>${fmt(p.interest  ?? p.interestAmount)}</td>
+              <td><strong>${fmt((p.principal??p.principalAmount??0) + (p.interest??p.interestAmount??0))}</strong></td>
+              <td><span class="badge badge-blue">${p.status || 'SCHEDULED'}</span></td>
+            </tr>`).join('')}
+            </tbody>
+          </table></div>`;
+      }
+    }
+
+    if (!html) html = `<div class="alert alert-warning">⚠️ Could not load loan details.</div>`;
+
+    $('vl-result').innerHTML = html;
+    toast(`Loan ${loanId} loaded`, 'success');
+  } catch (err) {
+    $('vl-result').innerHTML = `<div class="alert alert-error">❌ ${err.message}</div>`;
+    toast(err.message, 'error');
+  } finally {
+    setLoading(false);
+  }
+}
+
+// ── UPI Payment ───────────────────────────────────────────────────────────────
+async function sendUPI(e) {
+  e.preventDefault();
+  const btn = $('upi-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Sending...';
+  $('upi-alert').innerHTML = '';
+
+  try {
+    const accountId = $('upi-accountid').value.trim();
+    const upiId     = $('upi-id').value.trim();
+    const amount    = $('upi-amount').value;
+    const remarks   = $('upi-remarks').value.trim();
+
+    const data = await api('POST', `/api/accounts/${accountId}/upi`, { amount, upiId, remarks });
+
+    state.stats.upi++;
+    updateStats();
+
+    $('upi-result').innerHTML = `
+      <div style="background:linear-gradient(135deg,#1A0533 0%,#4A0070 100%); border-radius:var(--radius-lg); padding:24px; color:white; margin-bottom:16px; text-align:center;">
+        <div style="font-size:40px; margin-bottom:8px;">✅</div>
+        <div style="font-size:20px; font-weight:800;">Payment Successful!</div>
+        <div style="font-size:28px; font-weight:900; margin:12px 0;">$${Number(amount).toLocaleString()}</div>
+        <div style="opacity:.75; font-size:13px;">Sent to <strong>${upiId}</strong></div>
+      </div>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-item-label">UPI Transaction ID</div><div class="info-item-value" style="font-family:monospace;">${data.upiTransactionId}</div></div>
+        <div class="info-item"><div class="info-item-label">From Account</div><div class="info-item-value">${accountId}</div></div>
+        <div class="info-item"><div class="info-item-label">To UPI ID</div><div class="info-item-value">${upiId}</div></div>
+        <div class="info-item"><div class="info-item-label">Amount</div><div class="info-item-value">$${Number(amount).toLocaleString()}</div></div>
+        <div class="info-item"><div class="info-item-label">Status</div><div class="info-item-value"><span class="badge badge-green">SUCCESS</span></div></div>
+        ${remarks ? `<div class="info-item"><div class="info-item-label">Remarks</div><div class="info-item-value">${remarks}</div></div>` : ''}
+      </div>`;
+
+    showAlert('upi-alert', `₹${Number(amount).toLocaleString()} sent to ${upiId} — Txn: ${data.upiTransactionId}`, 'success');
+    toast(`UPI payment to ${upiId} successful!`, 'success');
+  } catch (err) {
+    showAlert('upi-alert', err.message, 'error');
+    toast(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send Money';
+  }
+}
+
+// ── Credit / Debit ────────────────────────────────────────────────────────────
+async function creditAccount(e) {
+  e.preventDefault();
+  setLoading(true, 'Processing credit...');
+  try {
+    const data = await api('POST', `/api/accounts/${$('cr-accountid').value}/credit`, {
+      amount: $('cr-amount').value,
+      description: $('cr-desc').value
+    });
+    showAlert('cr-alert', `Account credited with $${Number($('cr-amount').value).toLocaleString()}`, 'success');
+    toast('Account credited successfully', 'success');
+  } catch (err) {
+    showAlert('cr-alert', err.message, 'error');
+    toast(err.message, 'error');
+  } finally { setLoading(false); }
+}
+
+async function debitAccount(e) {
+  e.preventDefault();
+  setLoading(true, 'Processing debit...');
+  try {
+    const data = await api('POST', `/api/accounts/${$('dr-accountid').value}/debit`, {
+      amount: $('dr-amount').value,
+      description: $('dr-desc').value
+    });
+    showAlert('dr-alert', `Account debited $${Number($('dr-amount').value).toLocaleString()}`, 'success');
+    toast('Account debited successfully', 'success');
+  } catch (err) {
+    showAlert('dr-alert', err.message, 'error');
+    toast(err.message, 'error');
+  } finally { setLoading(false); }
+}
+
+// ── Quick Flow ────────────────────────────────────────────────────────────────
+function setStep(num, status, desc, result) {
+  const numEl  = $(`step-${num}-num`);
+  const descEl = $(`step-${num}-desc`);
+  const resEl  = $(`step-${num}-result`);
+
+  numEl.className = `step-number ${status}`;
+  if (status === 'active') numEl.innerHTML = `<span class="spinner spinner-dark" style="width:14px;height:14px;border-width:2px;"></span>`;
+  else numEl.textContent = num;
+
+  if (desc) descEl.textContent = desc;
+  if (result) {
+    resEl.style.display = 'block';
+    resEl.innerHTML = result;
+  }
+}
+
+async function runQuickFlow() {
+  const btn = $('qf-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Running flow...';
+
+  // Reset steps
+  for (let i = 1; i <= 5; i++) {
+    setStep(i, '', null, null);
+    $(`step-${i}-result`).style.display = 'none';
+  }
+  $('qf-summary').style.display = 'none';
+
+  let partyId, accountId, loanId;
+
+  try {
+    // ── Step 1: Create Customer ───────────────────────────────────────────────
+    setStep(1, 'active', 'Creating customer via Party API...');
+    try {
+      const firstName = $('qf-first').value || 'Arjun';
+      const lastName  = $('qf-last').value  || 'Al Mansoori';
+      const cust = await api('POST', '/api/customers', {
+        firstName, lastName, dateOfBirth: '1985-06-15', gender: 'Male'
+      });
+      partyId = cust.partyId;
+      state.partyId   = partyId;
+      state.partyName = cust.name;
+      state.stats.customers++;
+      updateContext(); updateStats();
+      setStep(1, 'done', 'Customer created', `✅ <strong>${cust.name}</strong> — Party ID: <code>${partyId}</code>`);
+    } catch (err) {
+      setStep(1, 'error', 'Failed to create customer', `❌ ${err.message}`);
+      throw new Error(`Step 1 failed: ${err.message}`);
+    }
+
+    // ── Step 2: Create Account ────────────────────────────────────────────────
+    setStep(2, 'active', 'Opening current account via Deposits API...');
+    try {
+      const acc = await api('POST', '/api/accounts/current', {
+        partyId, currency: 'USD'
+      });
+      accountId = acc.accountId;
+      state.accountId = accountId;
+      state.stats.accounts++;
+      updateContext(); updateStats();
+      setStep(2, 'done', 'Current account opened', `✅ Account ID: <code>${accountId}</code>`);
+    } catch (err) {
+      setStep(2, 'error', 'Failed to open account', `❌ ${err.message}`);
+      throw new Error(`Step 2 failed: ${err.message}`);
+    }
+
+    // ── Step 3: Fund Account ──────────────────────────────────────────────────
+    setStep(3, 'active', 'Funding account with initial deposit...');
+    const fundAmt = $('qf-fund').value || '50000';
+    try {
+      await api('POST', `/api/accounts/${accountId}/fund`, { amount: fundAmt });
+      setStep(3, 'done', 'Account funded', `✅ $${Number(fundAmt).toLocaleString()} deposited into ${accountId}`);
+    } catch (err) {
+      setStep(3, 'error', 'Funding failed (account still usable)', `⚠️ ${err.message}`);
+      // Non-fatal — continue
+    }
+
+    // ── Step 4: Disburse Loan ─────────────────────────────────────────────────
+    setStep(4, 'active', 'Originating personal loan and disbursing to account...');
+    const loanAmt  = $('qf-loan').value  || '10000';
+    const loanTerm = $('qf-term').value  || '12';
+    try {
+      const loan = await api('POST', '/api/loans/personal', {
+        partyId, accountId, amount: loanAmt, termMonths: loanTerm
+      });
+      loanId = loan.loanId;
+      state.loanId = loanId;
+      state.stats.loans++;
+      updateContext(); updateStats();
+      setStep(4, 'done', 'Loan disbursed to account', `✅ Loan ID: <code>${loanId}</code> · $${Number(loanAmt).toLocaleString()} disbursed to ${accountId}`);
+    } catch (err) {
+      setStep(4, 'error', 'Loan disbursement failed', `❌ ${err.message}`);
+      // Non-fatal — show warning
+    }
+
+    // ── Step 5: Verify Balance ────────────────────────────────────────────────
+    setStep(5, 'active', 'Verifying account balance...');
+    try {
+      const bal = await api('GET', `/api/accounts/${accountId}/balances`);
+      let availBal = '—';
+      if (Array.isArray(bal.balances)) {
+        const avail = bal.balances.find(x => x.balanceType === 'AvailableBalance' || x.balanceType === 'AVAILABLE');
+        if (avail) availBal = 'USD ' + fmt(avail.amount ?? avail.balanceAmount);
+      } else if (bal.availableBalance != null) {
+        availBal = 'USD ' + fmt(bal.availableBalance);
+      }
+      setStep(5, 'done', 'Balance verified — funds accessible', `✅ Available Balance: <strong>${availBal}</strong>`);
+    } catch (err) {
+      setStep(5, 'done', 'Account active (balance query unavailable)', `ℹ️ Account ${accountId} is active`);
+    }
+
+    // ── Summary ───────────────────────────────────────────────────────────────
+    $('qf-summary').style.display = 'block';
+    $('qf-summary-body').innerHTML = `
+      <div class="info-grid">
+        <div class="info-item"><div class="info-item-label">Customer</div><div class="info-item-value">${state.partyName}</div></div>
+        <div class="info-item"><div class="info-item-label">Party ID</div><div class="info-item-value">${partyId}</div></div>
+        <div class="info-item"><div class="info-item-label">Account ID</div><div class="info-item-value">${accountId}</div></div>
+        ${loanId ? `<div class="info-item"><div class="info-item-label">Loan ID</div><div class="info-item-value">${loanId}</div></div>` : ''}
+        <div class="info-item"><div class="info-item-label">Funded</div><div class="info-item-value">$${Number(fundAmt).toLocaleString()}</div></div>
+        ${loanId ? `<div class="info-item"><div class="info-item-label">Loan Amount</div><div class="info-item-value">$${Number(loanAmt).toLocaleString()}</div></div>` : ''}
+      </div>
+      <hr class="divider"/>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="$('ad-accountid').value='${accountId}'; showSection('account-details'); viewAccount()">📊 View Account</button>
+        <button class="btn btn-outline btn-sm" onclick="$('tx-accountid').value='${accountId}'; showSection('transactions'); viewTransactions()">📋 Transactions</button>
+        <button class="btn btn-ghost btn-sm" onclick="$('upi-accountid').value='${accountId}'; showSection('upi-pay')">📱 Send via UPI</button>
+        ${loanId ? `<button class="btn btn-ghost btn-sm" onclick="$('vl-loanid').value='${loanId}'; showSection('view-loan'); viewLoan()">📄 View Loan</button>` : ''}
+      </div>`;
+
+    toast('Onboarding flow completed!', 'success', 6000);
+  } catch (err) {
+    toast(`Flow stopped: ${err.message}`, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '⚡ Run Full Flow';
+  }
+}
+
+// ── Stripe Integration ────────────────────────────────────────────────────────
+async function configureStripe(e) {
+  e.preventDefault();
+  const key = $('stripe-api-key').value.trim();
+  if (!key.startsWith('sk_')) { toast('Please enter a valid Stripe secret key (starts with sk_)', 'error'); return; }
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Configuring...';
+  try {
+    const data = await api('POST', '/api/stripe/configure', { apiKey: key });
+    if (data.success) {
+      $('stripe-config-result').innerHTML = `<div class="result-success"><strong>✅ Stripe Connected</strong><br>Balance: ${data.balance}</div>`;
+      toast('Stripe API key configured!', 'success');
+    } else { throw new Error(data.error || 'Configuration failed'); }
+  } catch (err) {
+    $('stripe-config-result').innerHTML = `<div class="result-error">❌ ${err.message}</div>`;
+    toast(err.message, 'error');
+  } finally { btn.disabled = false; btn.innerHTML = '🔑 Connect Stripe'; }
+}
+
+async function stripeChargeAndFund(e) {
+  e.preventDefault();
+  const accountId = $('stripe-fund-accountid').value.trim();
+  const amount    = $('stripe-fund-amount').value.trim();
+  const currency  = $('stripe-fund-currency').value;
+  const pm        = $('stripe-fund-pm').value;
+  const desc      = $('stripe-fund-desc').value.trim() || 'Card payment via Stripe';
+  if (!accountId || !amount) { toast('Account ID and amount are required', 'error'); return; }
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Processing...';
+  try {
+    const data = await api('POST', `/api/stripe/charge-and-fund/${accountId}`, { amount, currency, paymentMethod: pm, description: desc });
+    if (data.success) {
+      $('stripe-fund-result').innerHTML = `
+        <div class="result-success">
+          <strong>✅ Payment &amp; Funding Successful</strong>
+          <div class="info-grid" style="margin-top:12px;">
+            <div class="info-item"><div class="info-item-label">Stripe PI</div><div class="info-item-value" style="font-family:monospace;font-size:11px;">${data.paymentIntentId}</div></div>
+            <div class="info-item"><div class="info-item-label">Status</div><div class="info-item-value">${data.paymentStatus}</div></div>
+            <div class="info-item"><div class="info-item-label">Charged</div><div class="info-item-value">${currency.toUpperCase()} ${Number(amount).toLocaleString()}</div></div>
+            <div class="info-item"><div class="info-item-label">Temenos Account</div><div class="info-item-value">${accountId}</div></div>
+            <div class="info-item"><div class="info-item-label">Funding Ref</div><div class="info-item-value" style="font-family:monospace;font-size:11px;">${data.fundingReference || '—'}</div></div>
+          </div>
+        </div>`;
+      toast('Card charged and account funded!', 'success');
+    } else { throw new Error(data.error || 'Operation failed'); }
+  } catch (err) {
+    $('stripe-fund-result').innerHTML = `<div class="result-error">❌ ${err.message}</div>`;
+    toast(err.message, 'error');
+  } finally { btn.disabled = false; btn.innerHTML = '💳 Charge Card &amp; Fund Account'; }
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+(async () => {
+  try {
+    const data = await api('GET', '/api/me');
+    if (data.user) {
+      $('login-page').style.display = 'none';
+      $('app').style.display = 'flex';
+      $('user-name').textContent = data.user.username;
+      $('user-avatar').textContent = data.user.username[0].toUpperCase();
+      $('dash-username').textContent = data.user.username;
+    }
+  } catch (_) { /* Not logged in — show login */ }
+})();
+</script>
+</body>
+</html>

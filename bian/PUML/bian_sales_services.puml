@@ -1,0 +1,177 @@
+@startuml BIAN Sales and Services
+
+title <b>BIAN Sales and Services</b>\n<size:11><color:#546E7A>v12.0 Business Area</color></size>
+
+!theme plain
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam roundcorner 8
+
+skinparam package {
+    BackgroundColor #F0F2F8
+    BorderColor #5C6BC0
+    BorderThickness 2
+    FontColor #283593
+    FontSize 13
+    FontStyle bold
+    stereotypeFontSize 0
+}
+
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #78909C
+    BorderThickness 1.5
+    HeaderBackgroundColor #E8EAF6
+    FontColor #263238
+    FontSize 11
+    AttributeFontSize 10
+    AttributeFontColor #37474F
+}
+
+skinparam arrow {
+    Color #546E7A
+    FontColor #455A64
+    FontSize 10
+    Thickness 1.5
+}
+
+' Row 1 - Customer Management
+together {
+  package "Customer Management" as CUST_MGMT {
+    class "Customer Relationship" as CRM {
+      Customer Relationship Management
+      Customer Product And Service Eligibility
+      Customer Agreement
+      Sales Product Agreement
+      Customer Access Entitlement
+      Customer Behavior Insights
+      Customer Credit Rating
+      Customer Event History
+      Customer Proposition
+    }
+
+    class "Party Management <color:#0000CC>(Temenos: Party module)</color>" as PARTY {
+      <color:#0000CC>Party Reference Data Directory</color>
+    }
+  }
+
+  package "Servicing" as SERVICING {
+    class "Servicing Services" as SVC {
+      Servicing Issue
+      Customer Case Management
+      Case Root Cause Analysis
+      Customer Case
+      Card Case
+      Servicing Order
+      Servicing Mandate
+    }
+  }
+}
+
+' Row 2 - Channels
+together {
+  package "Channel Specific" as CHANNEL_SPECIFIC {
+    class "Digital Channels" as DIGITAL {
+      eBranch Management
+      eBranch Operations
+      Advanced Voice Services Management
+      Advanced Voice Services Operations
+      Card Terminal Administration
+      Card Terminal Operation
+    }
+
+    class "Branch Operations" as BRANCH {
+      Branch Location Management
+      Branch Network Management
+      Branch Location Operations
+      Branch Currency Management
+      Branch Currency Distribution
+    }
+
+    class "ATM Operations" as ATM {
+      ATM Network Management
+      ATM Network Operations
+    }
+
+    class "Contact Center" as CONTACT {
+      Contact Center Management
+      Contact Center Operations
+    }
+  }
+}
+
+' Row 3 - Cross Channel and Onboarding
+together {
+  package "Cross Channel <color:#0000CC>(Temenos: Journey Manager)</color>" as CROSS_CHANNEL {
+    class "Cross Channel Services" as CROSS_CHAN {
+      <color:#0000CC>Onboarding (Journey Manager)</color>
+      Party Authentication
+      Transaction Authorization
+      Point of Service
+      Servicing Event History
+      Contact Routing
+      Session Dialogue
+      Interactive Help
+      Contact Handler
+      Customer Workbench
+    }
+  }
+}
+
+' Row 4 - Marketing & Sales
+together {
+  package "Marketing" as MARKETING {
+    class "Marketing Services" as MKT {
+      Business Development
+      Brand Management
+      Advertising
+      Promotional Events
+      Customer Campaign Management
+      Customer Campaign Design
+      Customer Surveys
+    }
+  }
+
+  package "Sales" as SALES {
+    class "Sales Services" as SALES_SVC {
+      Lead and Opportunity Management
+      Customer Campaign Execution
+      Customer Offer
+      Sales Planning
+      Underwriting
+      Commission Agreement
+      Commissions
+      Product Matching
+    }
+  }
+}
+
+' Row 5 - Consumer Services (Not Offered)
+together {
+  package "Consumer Services" as CONSUMER_SERVICES {
+    class "Consumer Banking Services" as CONSUMER_SVC {
+      Corporate Trust Services
+      Currency Exchange
+      Bank Drafts
+      Brokered Product
+    }
+
+    class "Consumer Advisory" as CONSUMER_ADV {
+      Consumer Investments
+      Customer Tax Handling
+      Consumer Advisory Services
+      Trust Services
+    }
+  }
+}
+
+' Layout positioning
+CUST_MGMT -[hidden]right- SERVICING
+CHANNEL_SPECIFIC -[hidden]down- CROSS_CHANNEL
+CUST_MGMT -[hidden]down- CHANNEL_SPECIFIC
+CROSS_CHANNEL -[hidden]down- MARKETING
+MARKETING -[hidden]right- SALES
+SALES -[hidden]down- CONSUMER_SERVICES
+
+@enduml

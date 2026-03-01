@@ -1,0 +1,108 @@
+@startuml BIAN Reference Data
+
+title <b>BIAN Reference Data</b>\n<size:11><color:#546E7A>v12.0 Business Area</color></size>
+
+!theme plain
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam roundcorner 8
+
+skinparam package {
+    BackgroundColor #F0F2F8
+    BorderColor #5C6BC0
+    BorderThickness 2
+    FontColor #283593
+    FontSize 13
+    FontStyle bold
+    stereotypeFontSize 0
+}
+
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #78909C
+    BorderThickness 1.5
+    HeaderBackgroundColor #E8EAF6
+    FontColor #263238
+    FontSize 11
+    AttributeFontSize 10
+    AttributeFontColor #37474F
+}
+
+skinparam arrow {
+    Color #546E7A
+    FontColor #455A64
+    FontSize 10
+    Thickness 1.5
+}
+
+' Row 1 - Party Data
+together {
+  package "Party" as PARTY {
+    class "Party Data <color:#0000CC>(Temenos: Party module)</color>" as PARTY_DATA {
+      <color:#0000CC>Party Reference Data Directory</color>
+      Party Routing Profile
+      Legal Entity Directory
+    }
+  }
+
+  package "Product Management" as PRODUCT_MGMT {
+    class "Product Services <color:#0000CC>(Temenos: Product Management)</color>" as PROD {
+      <color:#0000CC>Product Design (Product Management)</color>
+      <color:#0000CC>Product Deployment (Product Management)</color>
+      Product Training
+      Product Quality Assurance
+      <color:#0000CC>Product Directory (Product Management)</color>
+    }
+  }
+}
+
+' Row 2 - Market Data
+together {
+  package "Market Data" as MARKET_DATA {
+    class "Market Information <color:#0000CC>(Temenos: Reference Data Proxy)</color>" as MKT_INFO {
+      <color:#0000CC>Financial Instrument Reference Data Management</color>
+      <color:#0000CC>Public Reference Data Management</color>
+      <color:#0000CC>Location Data Management</color>
+      Information Provider Operation
+      Market Information Management
+      Financial Market Analysis
+      Financial Market Research
+      Quant Model
+      Market Data Switch Administration
+      Market Data Switch Operation
+    }
+  }
+}
+
+' Row 3 - External Agency & Counterparty
+together {
+  package "External Agency" as EXTERNAL {
+    class "External Services" as EXT_SVC {
+      Information Provider Administration
+      Syndicate Management
+      Interbank Relationship Management
+      Correspondent Bank Relationship Management
+      Correspondent Bank Directory
+      Sub Custodian Agreement
+      Product Service Agency
+      Product Broker Agreement
+      Contractor and Supplier Agreement
+    }
+  }
+
+  package "Counterparty" as COUNTERPARTY {
+    class "Counterparty Services" as CPTY_SVC {
+      Counterparty Administration
+      Counterparty Risk Assessment
+    }
+  }
+}
+
+' Layout positioning
+PARTY -[hidden]right- PRODUCT_MGMT
+PARTY -[hidden]down- MARKET_DATA
+MARKET_DATA -[hidden]down- EXTERNAL
+EXTERNAL -[hidden]right- COUNTERPARTY
+
+@enduml

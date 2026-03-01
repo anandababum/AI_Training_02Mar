@@ -1,0 +1,124 @@
+@startuml CobOrchestration
+!theme plain
+
+title <b>Close of Business (COB) Orchestration</b>\n<size:11><color:#546E7A>Sequential EOD Processing Across Services</color></size>
+
+skinparam backgroundColor #FAFBFF
+skinparam shadowing true
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 8
+skinparam maxmessagesize 280
+skinparam responseMessageBelowArrow true
+
+skinparam sequence {
+    ArrowColor #4A6FA5
+    LifeLineBorderColor #B0BEC5
+    LifeLineBackgroundColor #F5F7FA
+    ParticipantBorderThickness 1.5
+    GroupBorderColor #5C6BC0
+    GroupBackgroundColor #E8EAF6
+    DividerBorderColor #546E7A
+    DividerBackgroundColor #ECEFF1
+    DividerFontColor #37474F
+    DividerFontStyle bold
+}
+
+skinparam participant {
+    FontColor #263238
+    FontSize 12
+    padding 10
+}
+
+skinparam note {
+    BackgroundColor #FFF8E1
+    BorderColor #FFB300
+    FontColor #37474F
+    FontSize 11
+}
+
+actor "User" as User #E3F2FD
+participant "COB\nOrchestrator" as Orch #E1BEE7
+participant "Deposits\nService" as Deposits #C8E6C9
+participant "Loans\nService" as Loans #FFE0B2
+participant "GL\nService" as GL #D7CCC8
+queue "Inbox\nTopic" as InboxTopic #F8BBD0
+database "Event\nStore" as EventStore #FFCDD2
+queue "Event\nTopic" as EventTopic #F8BBD0
+
+== COB Initiation ==
+
+User -> Orch : Start COB Process
+activate Orch #E1BEE7
+
+== Stage 1: Deposits EOD ==
+
+Orch -> Deposits : POST /cob/deposits/start
+activate Deposits #C8E6C9
+Deposits -[#78909C]> Deposits : Run EOD Processing
+Deposits -[#E91E63]> InboxTopic : Publish "COB.Deposits.StageCompleted"
+Deposits --[#43A047]> Orch : Stage Initiated
+deactivate Deposits
+
+InboxTopic -[#E91E63]> EventStore : Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish
+deactivate EventStore
+EventTopic -[#E91E63]> Orch : Consume "COB.Deposits.StageCompleted"
+
+== Stage 2: Loans EOD ==
+
+Orch -> Loans : POST /cob/loans/start
+activate Loans #FFE0B2
+Loans -[#78909C]> Loans : Run EOD Processing
+Loans -[#E91E63]> InboxTopic : Publish "COB.Loans.StageCompleted"
+Loans --[#43A047]> Orch : Stage Initiated
+deactivate Loans
+
+InboxTopic -[#E91E63]> EventStore : Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish
+deactivate EventStore
+EventTopic -[#E91E63]> Orch : Consume "COB.Loans.StageCompleted"
+
+== Stage 3: GL Consolidation ==
+
+Orch -> GL : POST /cob/gl/start
+activate GL #D7CCC8
+GL -[#78909C]> GL : Run GL Consolidation
+GL -[#E91E63]> InboxTopic : Publish "COB.GL.StageCompleted"
+GL --[#43A047]> Orch : Stage Initiated
+deactivate GL
+
+InboxTopic -[#E91E63]> EventStore : Persist
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish
+deactivate EventStore
+EventTopic -[#E91E63]> Orch : Consume "COB.GL.StageCompleted"
+
+== COB Completion ==
+
+Deposits -[#E91E63]> InboxTopic : Publish "COB.Deposits.COBFinished"
+Loans -[#E91E63]> InboxTopic : Publish "COB.Loans.COBFinished"
+GL -[#E91E63]> InboxTopic : Publish "COB.GL.COBFinished"
+
+InboxTopic -[#E91E63]> EventStore : Persist All
+activate EventStore #FFCDD2
+EventStore -[#E91E63]> EventTopic : Republish All
+deactivate EventStore
+
+EventTopic -[#E91E63]> Orch : Consume All COBFinished Events
+
+Orch -[#E91E63]> InboxTopic : Publish "COB.Finished"
+Orch --[#43A047]> User : COB Successfully Finished
+deactivate Orch
+
+note over User,EventTopic
+  **Key Points:**
+  1. COB Orchestrator coordinates sequential stages via API + Events
+  2. Each stage: Direct API call to start, event feedback for completion
+  3. Stages run in order: Deposits EOD → Loans EOD → GL Consolidation
+  4. Each service publishes COBFinished after all its EOD tasks complete
+  5. Final "COB.Finished" event marks the end of the business day
+end note
+
+@enduml
