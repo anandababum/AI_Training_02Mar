@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stripe Developer Portal</title>
+<style>
+/* ── Stripe Colour System ─────────────────────────────────────────────────── */
+:root {
+  --stripe-purple:      #635BFF;
+  --stripe-purple-dark: #4B44C9;
+  --stripe-purple-pale: #EEF0FF;
+  --stripe-navy:        #0A2540;
+  --stripe-navy-mid:    #1A3550;
+  --stripe-teal:        #00D4AA;
+  --stripe-teal-dark:   #00B894;
+  --stripe-orange:      #FF6B35;
+  --bg-page:            #F6F9FC;
+  --bg-card:            #FFFFFF;
+  --bg-sidebar:         #0A2540;
+  --text-primary:       #1A1F36;
+  --text-secondary:     #4F566B;
+  --text-light:         #8792A2;
+  --border:             #E3E8EE;
+  --border-dark:        #C1C9D2;
+  --success:            #09825D;
+  --success-bg:         #CBFFF3;
+  --error:              #C0392B;
+  --error-bg:           #FEE8E8;
+  --warning:            #B7751A;
+  --warning-bg:         #FFF3CD;
+  --info-bg:            #EEF0FF;
+  --shadow-sm:          0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:          0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg:          0 8px 32px rgba(0,0,0,.12);
+  --radius:             6px;
+  --radius-lg:          10px;
+  --mono:               'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg-page); color: var(--text-primary); min-height: 100vh; font-size: 14px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 3px; }
+
+/* ── Connect Page ─────────────────────────────────────────────────────────── */
+#connect-page {
+  display: flex; min-height: 100vh;
+  background: linear-gradient(135deg, var(--stripe-navy) 0%, #1B3A5C 60%, #2D1B8C 100%);
+}
+
+.connect-left {
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  padding: 60px; color: white; max-width: 520px;
+}
+
+.connect-logo {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 48px;
+}
+
+.stripe-s {
+  width: 46px; height: 46px; background: var(--stripe-purple);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 900; color: white; font-style: italic;
+}
+
+.connect-brand { font-size: 22px; font-weight: 700; color: white; }
+.connect-brand span { color: var(--stripe-purple); }
+
+.connect-headline {
+  font-size: 38px; font-weight: 800; line-height: 1.2; margin-bottom: 16px;
+}
+
+.connect-sub {
+  font-size: 16px; color: rgba(255,255,255,.65); line-height: 1.7; margin-bottom: 36px;
+}
+
+.feature-list { display: flex; flex-direction: column; gap: 12px; }
+.feature-item {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 14px; color: rgba(255,255,255,.8);
+}
+.feature-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--stripe-teal); flex-shrink: 0;
+}
+
+.connect-right {
+  width: 440px; background: white; display: flex;
+  flex-direction: column; justify-content: center; padding: 60px 48px;
+}
+
+.connect-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.connect-desc  { font-size: 13px; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.6; }
+
+.form-group { margin-bottom: 18px; }
+.form-label {
+  display: block; font-size: 12px; font-weight: 600;
+  color: var(--text-secondary); letter-spacing: .4px; margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%; padding: 10px 13px; border: 1.5px solid var(--border);
+  border-radius: var(--radius); font-size: 13px; color: var(--text-primary);
+  outline: none; transition: border-color .2s, box-shadow .2s;
+  font-family: var(--mono);
+}
+.form-control:focus { border-color: var(--stripe-purple); box-shadow: 0 0 0 3px rgba(99,91,255,.15); }
+.form-control::placeholder { color: var(--text-light); font-family: inherit; }
+
+.key-mode-row {
+  display: flex; gap: 8px; margin-bottom: 20px;
+}
+.key-mode-btn {
+  flex: 1; padding: 8px; border: 1.5px solid var(--border);
+  border-radius: var(--radius); font-size: 12px; font-weight: 600;
+  cursor: pointer; background: white; color: var(--text-secondary);
+  transition: all .18s; text-align: center;
+}
+.key-mode-btn.active { background: var(--stripe-purple-pale); border-color: var(--stripe-purple); color: var(--stripe-purple); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 10px 18px; border: none; border-radius: var(--radius);
+  font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all .18s;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-primary  { background: var(--stripe-purple); color: white; }
+.btn-primary:hover:not(:disabled) { background: var(--stripe-purple-dark); }
+.btn-teal     { background: var(--stripe-teal); color: #001A12; }
+.btn-teal:hover:not(:disabled) { background: var(--stripe-teal-dark); }
+.btn-outline  { background: transparent; color: var(--stripe-purple); border: 1.5px solid var(--stripe-purple); }
+.btn-outline:hover:not(:disabled) { background: var(--stripe-purple-pale); }
+.btn-ghost    { background: transparent; color: var(--text-secondary); border: 1.5px solid var(--border); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg-page); }
+.btn-danger   { background: var(--error); color: white; }
+.btn-danger:hover:not(:disabled) { background: #a93226; }
+.btn-success  { background: var(--success); color: white; }
+.btn-success:hover:not(:disabled) { background: #076449; }
+.btn-sm  { padding: 6px 12px; font-size: 12px; }
+.btn-lg  { padding: 13px 26px; font-size: 15px; }
+.btn-block { width: 100%; }
+
+#connect-error { margin-bottom: 12px; }
+
+.connect-footer {
+  margin-top: 24px; text-align: center; font-size: 11px; color: var(--text-light);
+}
+.connect-footer a { color: var(--stripe-purple); text-decoration: none; }
+
+/* ── App Layout ───────────────────────────────────────────────────────────── */
+#app { display: none; flex-direction: column; min-height: 100vh; }
+
+/* Topbar */
+.topbar {
+  background: var(--stripe-navy); color: white; height: 52px;
+  display: flex; align-items: center; padding: 0 20px; gap: 14px;
+  position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,.3);
+}
+
+.topbar-logo { display: flex; align-items: center; gap: 10px; }
+.topbar-s {
+  width: 30px; height: 30px; background: var(--stripe-purple);
+  border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 900; color: white; font-style: italic;
+}
+.topbar-name { font-size: 16px; font-weight: 700; color: white; }
+
+.mode-badge {
+  padding: 2px 9px; border-radius: 12px; font-size: 10px; font-weight: 700;
+  letter-spacing: .8px; text-transform: uppercase;
+}
+.mode-test { background: rgba(255,107,53,.15); color: #FF9A70; border: 1px solid rgba(255,107,53,.3); }
+.mode-live { background: rgba(0,212,170,.15); color: var(--stripe-teal); border: 1px solid rgba(0,212,170,.3); }
+
+.topbar-spacer { flex: 1; }
+
+.topbar-account {
+  font-size: 12px; color: rgba(255,255,255,.65);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.topbar-disconnect {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  color: rgba(255,255,255,.8); padding: 5px 12px; border-radius: var(--radius);
+  font-size: 12px; cursor: pointer; transition: background .2s;
+}
+.topbar-disconnect:hover { background: rgba(255,255,255,.18); }
+
+/* Body */
+.app-body { display: flex; flex: 1; }
+
+/* Sidebar */
+.sidebar {
+  width: 220px; background: var(--bg-sidebar); flex-shrink: 0;
+  padding: 12px 0; position: sticky; top: 52px; height: calc(100vh - 52px);
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  padding: 14px 16px 4px; font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,.3);
+}
+
+.sidebar-item {
+  display: flex; align-items: center; gap: 9px; padding: 8px 16px;
+  color: rgba(255,255,255,.65); cursor: pointer;
+  border-left: 3px solid transparent; transition: all .15s;
+  font-size: 13px; font-weight: 500; user-select: none;
+}
+.sidebar-item:hover { background: rgba(255,255,255,.07); color: white; }
+.sidebar-item.active {
+  background: rgba(99,91,255,.18); color: white;
+  border-left-color: var(--stripe-purple); font-weight: 600;
+}
+.sidebar-item .icon { font-size: 15px; width: 18px; text-align: center; flex-shrink: 0; }
+
+/* Content */
+.content { flex: 1; padding: 28px; overflow-y: auto; min-width: 0; }
+
+/* Sections */
+.section { display: none; }
+.section.active { display: block; }
+
+/* Page header */
+.page-header { margin-bottom: 24px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.page-title { font-size: 20px; font-weight: 700; }
+.page-subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+
+/* Cards */
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+.card-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+.card-body { padding: 18px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+@media(max-width:900px) { .grid-2,.grid-3,.grid-4 { grid-template-columns:1fr; } }
+
+/* Stat cards */
+.stat-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm);
+  position: relative; overflow: hidden;
+}
+.stat-card::after {
+  content:''; position:absolute; right:-16px; top:-16px;
+  width:72px; height:72px; border-radius:50%; opacity:.06;
+  background: currentColor;
+}
+.stat-card.purple { color: var(--stripe-purple); }
+.stat-card.teal   { color: var(--stripe-teal-dark); }
+.stat-card.orange { color: var(--stripe-orange); }
+.stat-card.navy   { color: var(--stripe-navy); }
+.stat-label { font-size: 11px; font-weight: 600; color: var(--text-light); letter-spacing: .5px; text-transform: uppercase; }
+.stat-value { font-size: 26px; font-weight: 800; color: var(--text-primary); margin-top: 6px; line-height: 1; }
+.stat-sub   { font-size: 12px; color: var(--text-secondary); margin-top: 5px; }
+
+/* Balance bar */
+.balance-bar {
+  background: linear-gradient(135deg, var(--stripe-navy) 0%, #1B3A5C 100%);
+  border-radius: var(--radius-lg); padding: 22px; color: white; margin-bottom: 22px;
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.balance-item { flex: 1; min-width: 120px; }
+.balance-label { font-size: 11px; opacity: .6; letter-spacing: .8px; text-transform: uppercase; }
+.balance-amount { font-size: 24px; font-weight: 800; margin-top: 4px; }
+.balance-currency { font-size: 12px; opacity: .65; margin-top: 2px; }
+.balance-divider { width: 1px; height: 48px; background: rgba(255,255,255,.15); }
+
+/* Alerts */
+.alert { padding: 11px 14px; border-radius: var(--radius); font-size: 13px; display: flex; align-items: flex-start; gap: 9px; line-height: 1.5; margin-bottom: 14px; }
+.alert-success { background: var(--success-bg); color: #064E3B; border: 1px solid #6EE7CC; }
+.alert-error   { background: var(--error-bg);   color: #7F1D1D; border: 1px solid #FCA5A5; }
+.alert-warning { background: var(--warning-bg); color: #78350F; border: 1px solid #FDE68A; }
+.alert-info    { background: var(--info-bg);    color: var(--stripe-purple-dark); border: 1px solid #C4C0FF; }
+.alert-close { margin-left:auto; background:none; border:none; cursor:pointer; font-size:15px; opacity:.5; flex-shrink:0; }
+
+/* Spinner */
+.spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:white; border-radius:50%; animation:spin .7s linear infinite; }
+.spinner-dark { border-color:rgba(99,91,255,.2); border-top-color:var(--stripe-purple); }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* Badge */
+.badge { display:inline-flex; align-items:center; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600; }
+.badge-purple { background:var(--stripe-purple-pale); color:var(--stripe-purple); }
+.badge-green  { background:var(--success-bg);   color:var(--success); }
+.badge-red    { background:var(--error-bg);     color:var(--error); }
+.badge-yellow { background:var(--warning-bg);   color:var(--warning); }
+.badge-grey   { background:#F0F3F8; color:var(--text-secondary); }
+.badge-teal   { background:rgba(0,212,170,.12); color:var(--stripe-teal-dark); }
+
+/* Table */
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+thead th { background:var(--bg-page); padding:9px 13px; text-align:left; font-size:11px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--text-secondary); border-bottom:1px solid var(--border); }
+tbody td { padding:10px 13px; border-bottom:1px solid var(--border); }
+tbody tr:last-child td { border-bottom:none; }
+tbody tr:hover td { background:#FAFBFF; }
+
+/* Code block */
+.code-block {
+  background: #1E2A3A; border-radius: var(--radius); padding: 16px;
+  font-family: var(--mono); font-size: 12px; color: #8BE8FF;
+  max-height: 320px; overflow-y: auto; white-space: pre-wrap; word-break: break-all;
+  line-height: 1.7; position: relative;
+}
+.code-block .kw  { color: #C792EA; }
+.code-block .str { color: #C3E88D; }
+.code-block .num { color: #F78C6C; }
+.code-block .cmt { color: #546E7A; }
+.code-block .key { color: #82AAFF; }
+
+.copy-btn {
+  position:absolute; top:10px; right:10px;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.7); padding:4px 10px; border-radius:4px;
+  font-size:11px; cursor:pointer; transition:background .2s;
+}
+.copy-btn:hover { background:rgba(255,255,255,.2); }
+
+/* Form */
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:700px) { .form-row { grid-template-columns:1fr; } }
+.form-actions { display:flex; gap:8px; margin-top:18px; padding-top:18px; border-top:1px solid var(--border); flex-wrap:wrap; }
+
+.select-control { width:100%; padding:10px 13px; border:1.5px solid var(--border); border-radius:var(--radius); font-size:13px; color:var(--text-primary); background:var(--bg-card); outline:none; cursor:pointer; transition:border-color .2s; }
+.select-control:focus { border-color:var(--stripe-purple); box-shadow:0 0 0 3px rgba(99,91,255,.12); }
+
+.input-prefix { display:flex; align-items:stretch; }
+.input-prefix-label { padding:0 12px; background:var(--bg-page); border:1.5px solid var(--border); border-right:none; border-radius:var(--radius) 0 0 var(--radius); display:flex; align-items:center; font-size:13px; color:var(--text-secondary); font-weight:600; }
+.input-prefix .form-control { border-radius:0 var(--radius) var(--radius) 0; }
+
+/* Info grid */
+.info-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:10px; }
+.info-item { background:var(--bg-page); border-radius:var(--radius); padding:11px 13px; }
+.info-label { font-size:10px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:var(--text-light); margin-bottom:3px; }
+.info-value { font-size:13px; font-weight:600; color:var(--text-primary); word-break:break-all; font-family:var(--mono); }
+
+/* ID chip */
+.id-chip { font-family:var(--mono); font-size:11px; background:var(--info-bg); color:var(--stripe-purple); padding:2px 7px; border-radius:4px; }
+
+/* Event row */
+.event-row { display:flex; align-items:flex-start; gap:12px; padding:11px 0; border-bottom:1px solid var(--border); }
+.event-row:last-child { border-bottom:none; }
+.event-dot { width:8px; height:8px; border-radius:50%; background:var(--stripe-teal); flex-shrink:0; margin-top:5px; }
+.event-type { font-size:13px; font-weight:600; font-family:var(--mono); color:var(--stripe-navy); }
+.event-id   { font-size:11px; color:var(--text-light); margin-top:2px; }
+.event-time { margin-left:auto; font-size:11px; color:var(--text-light); white-space:nowrap; }
+
+/* Tabs */
+.tabs { display:flex; gap:2px; border-bottom:2px solid var(--border); margin-bottom:18px; }
+.tab { padding:9px 16px; font-size:13px; font-weight:600; color:var(--text-secondary); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-2px; transition:all .18s; }
+.tab:hover { color:var(--stripe-purple); }
+.tab.active { color:var(--stripe-purple); border-bottom-color:var(--stripe-purple); }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* Loading */
+.loading-overlay { display:none; position:fixed; inset:0; background:rgba(10,37,64,.55); z-index:999; align-items:center; justify-content:center; flex-direction:column; gap:14px; color:white; font-size:14px; font-weight:600; }
+.loading-overlay.show { display:flex; }
+.loading-spinner { width:44px; height:44px; border:4px solid rgba(255,255,255,.2); border-top-color:var(--stripe-purple); border-radius:50%; animation:spin .8s linear infinite; }
+
+/* Toast */
+#toast-container { position:fixed; bottom:20px; right:20px; z-index:1000; display:flex; flex-direction:column; gap:7px; max-width:360px; }
+.toast { background:#1E2A3A; color:white; padding:12px 16px; border-radius:var(--radius); font-size:13px; display:flex; align-items:center; gap:9px; box-shadow:var(--shadow-lg); animation:slideUp .25s ease; border-left:4px solid transparent; line-height:1.5; }
+.toast.success { border-left-color:var(--stripe-teal); }
+.toast.error   { border-left-color:#FF6B6B; }
+.toast.info    { border-left-color:var(--stripe-purple); }
+@keyframes slideUp { from{transform:translateY(16px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+/* Test card grid */
+.test-card { background:linear-gradient(135deg,#1A1F36 0%,#2D3561 100%); border-radius:var(--radius-lg); padding:16px 18px; color:white; }
+.tc-brand { font-size:11px; opacity:.6; letter-spacing:.8px; text-transform:uppercase; }
+.tc-number { font-size:17px; font-weight:700; font-family:var(--mono); margin-top:8px; letter-spacing:2px; }
+.tc-desc { font-size:11px; color:rgba(255,255,255,.6); margin-top:6px; }
+.tc-copy { margin-top:10px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.8); padding:4px 12px; border-radius:4px; font-size:11px; cursor:pointer; transition:background .2s; }
+.tc-copy:hover { background:rgba(255,255,255,.2); }
+.tc-declined { border-top:2px solid #FF6B6B; }
+.tc-3ds      { border-top:2px solid var(--stripe-orange); }
+
+/* Divider */
+hr { border:none; border-top:1px solid var(--border); margin:18px 0; }
+
+/* Empty state */
+.empty { text-align:center; padding:40px 20px; color:var(--text-light); }
+.empty-icon { font-size:40px; margin-bottom:12px; opacity:.4; }
+.empty-title { font-size:15px; font-weight:600; color:var(--text-secondary); margin-bottom:5px; }
+.empty-desc { font-size:12px; line-height:1.6; }
+
+/* Amount display */
+.amount-positive { color:var(--success); font-weight:700; }
+.amount-negative { color:var(--error); font-weight:700; }
+
+/* Status pill */
+.status-pill {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:3px 9px; border-radius:12px; font-size:11px; font-weight:600;
+}
+.status-pill::before { content:''; width:6px; height:6px; border-radius:50%; }
+.sp-succeeded::before { background:var(--stripe-teal); }
+.sp-succeeded { background:rgba(0,212,170,.1); color:var(--stripe-teal-dark); }
+.sp-requires_payment_method::before,.sp-requires_action::before,.sp-requires_confirmation::before { background:var(--stripe-orange); }
+.sp-requires_payment_method,.sp-requires_action,.sp-requires_confirmation { background:rgba(255,107,53,.1); color:var(--stripe-orange); }
+.sp-canceled::before { background:var(--text-light); }
+.sp-canceled { background:#F0F3F8; color:var(--text-secondary); }
+.sp-active::before { background:var(--stripe-teal); }
+.sp-active { background:rgba(0,212,170,.1); color:var(--stripe-teal-dark); }
+.sp-trialing::before { background:var(--stripe-purple); }
+.sp-trialing { background:var(--stripe-purple-pale); color:var(--stripe-purple); }
+.sp-past_due::before { background:var(--error); }
+.sp-past_due { background:var(--error-bg); color:var(--error); }
+</style>
+</head>
+<body>
+
+<!-- ══════════ CONNECT PAGE ══════════ -->
+<div id="connect-page">
+  <div class="connect-left">
+    <div class="connect-logo">
+      <div class="stripe-s">S</div>
+      <div class="connect-brand">Stripe <span>Developer</span> Portal</div>
+    </div>
+    <div class="connect-headline">Explore every Stripe API interactively</div>
+    <p class="connect-sub">
+      Connect your Stripe test key and get full interactive access to Payments, Customers,
+      Products, Subscriptions, Events and more — with live code examples alongside every action.
+    </p>
+    <div class="feature-list">
+      <div class="feature-item"><div class="feature-dot"></div> Create &amp; confirm Payment Intents</div>
+      <div class="feature-item"><div class="feature-dot"></div> Manage Customers, Products &amp; Prices</div>
+      <div class="feature-item"><div class="feature-dot"></div> Create and cancel Subscriptions</div>
+      <div class="feature-item"><div class="feature-dot"></div> View Events &amp; Webhook log</div>
+      <div class="feature-item"><div class="feature-dot"></div> Refunds, Disputes &amp; Payouts</div>
+      <div class="feature-item"><div class="feature-dot"></div> Copy-paste code snippets for every call</div>
+    </div>
+  </div>
+
+  <div class="connect-right">
+    <div class="connect-title">Connect your account</div>
+    <p class="connect-desc">Enter your Stripe secret key to begin. Use a <strong>test key</strong> (sk_test_…) to explore safely without real charges.</p>
+
+    <div class="key-mode-row">
+      <div class="key-mode-btn active" onclick="setKeyMode('test',this)">🧪 Test mode</div>
+      <div class="key-mode-btn" onclick="setKeyMode('live',this)">🔴 Live mode</div>
+    </div>
+
+    <div id="connect-error"></div>
+
+    <form onsubmit="doConnect(event)">
+      <div class="form-group">
+        <label class="form-label">Secret API Key</label>
+        <input class="form-control" type="password" id="api-key"
+          placeholder="sk_test_…" autocomplete="off" required/>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="connect-btn">
+        Connect to Stripe
+      </button>
+    </form>
+
+    <div class="connect-footer">
+      Your key is only stored in your browser session and never persisted.<br/>
+      <a href="https://dashboard.stripe.com/apikeys" target="_blank">Get your API key →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MAIN APP ══════════ -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="topbar-s">S</div>
+      <div class="topbar-name">Stripe Developer Portal</div>
+    </div>
+    <span class="mode-badge" id="mode-badge">TEST</span>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-account" id="topbar-account"></div>
+    <button class="topbar-disconnect" onclick="doDisconnect()">Disconnect</button>
+  </div>
+
+  <div class="app-body">
+    <nav class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <div class="sidebar-item active" onclick="nav('dashboard')"><span class="icon">📊</span> Dashboard</div>
+
+      <div class="sidebar-section">Payments</div>
+      <div class="sidebar-item" onclick="nav('payment-intents')"><span class="icon">⚡</span> Payment Intents</div>
+      <div class="sidebar-item" onclick="nav('charges')"><span class="icon">💳</span> Charges</div>
+      <div class="sidebar-item" onclick="nav('refunds')"><span class="icon">↩️</span> Refunds</div>
+
+      <div class="sidebar-section">Customers</div>
+      <div class="sidebar-item" onclick="nav('customers')"><span class="icon">👥</span> Customers</div>
+      <div class="sidebar-section">Billing</div>
+      <div class="sidebar-item" onclick="nav('products')"><span class="icon">📦</span> Products &amp; Prices</div>
+      <div class="sidebar-item" onclick="nav('subscriptions')"><span class="icon">🔄</span> Subscriptions</div>
+      <div class="sidebar-item" onclick="nav('invoices')"><span class="icon">🧾</span> Invoices</div>
+
+      <div class="sidebar-section">Payouts</div>
+      <div class="sidebar-item" onclick="nav('payouts')"><span class="icon">🏦</span> Payouts</div>
+      <div class="sidebar-item" onclick="nav('disputes')"><span class="icon">⚠️</span> Disputes</div>
+
+      <div class="sidebar-section">Developer</div>
+      <div class="sidebar-item" onclick="nav('events')"><span class="icon">📡</span> Events</div>
+      <div class="sidebar-item" onclick="nav('test-cards')"><span class="icon">🃏</span> Test Cards</div>
+      <div class="sidebar-item" onclick="nav('code-snippets')"><span class="icon">💻</span> Code Snippets</div>
+
+      <div class="sidebar-section">ADCB Bank</div>
+      <div class="sidebar-item" onclick="nav('adcb')"><span class="icon">🏦</span> ADCB Accounts</div>
+    </nav>
+
+    <main class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div id="section-dashboard" class="section active">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Dashboard</div>
+            <div class="page-subtitle">Live overview of your Stripe account</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="loadDashboard()">↺ Refresh</button>
+        </div>
+        <div id="balance-bar"></div>
+        <div class="grid-4" style="margin-bottom:22px;" id="dash-stats">
+          <div class="stat-card purple"><div class="stat-label">Payment Intents</div><div class="stat-value" id="d-pi">—</div><div class="stat-sub">Recent</div></div>
+          <div class="stat-card teal">  <div class="stat-label">Customers</div><div class="stat-value" id="d-cu">—</div><div class="stat-sub">Total</div></div>
+          <div class="stat-card orange"><div class="stat-label">Subscriptions</div><div class="stat-value" id="d-su">—</div><div class="stat-sub">Active</div></div>
+          <div class="stat-card navy"> <div class="stat-label">Events</div><div class="stat-value" id="d-ev">—</div><div class="stat-sub">Last 24 h</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">⚡ Quick Actions</div></div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:9px;">
+              <button class="btn btn-primary btn-block" onclick="nav('payment-intents')">Create Payment Intent</button>
+              <button class="btn btn-outline btn-block" onclick="nav('customers')">Add Customer</button>
+              <button class="btn btn-outline btn-block" onclick="nav('products')">Create Product &amp; Price</button>
+              <button class="btn btn-ghost btn-block" onclick="nav('subscriptions')">Start Subscription</button>
+              <button class="btn btn-ghost btn-block" onclick="nav('events')">View Event Log</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">📡 Recent Events</div></div>
+            <div class="card-body" id="dash-events">
+              <div class="empty"><div class="empty-icon">📡</div><div class="empty-title">Loading…</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAYMENT INTENTS ── -->
+      <div id="section-payment-intents" class="section">
+        <div class="page-header">
+          <div><div class="page-title">⚡ Payment Intents</div>
+          <div class="page-subtitle">Create, confirm, and manage payment intents</div></div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab active" onclick="switchTab('pi','create',this)">Create</div>
+          <div class="tab" onclick="switchTab('pi','list',this)">List</div>
+          <div class="tab" onclick="switchTab('pi','lookup',this)">Lookup</div>
+        </div>
+
+        <div id="pi-create" class="tab-panel active">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><div class="card-title">New Payment Intent</div></div>
+              <div class="card-body">
+                <div id="pi-create-alert"></div>
+                <form onsubmit="createPaymentIntent(event)">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Amount *</label>
+                      <div class="input-prefix">
+                        <div class="input-prefix-label">$</div>
+                        <input class="form-control" type="number" id="pi-amount" placeholder="50.00" step="0.01" min="0.50" required/>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Currency</label>
+                      <select class="select-control" id="pi-currency">
+                        <option value="usd">USD</option>
+                        <option value="eur">EUR</option>
+                        <option value="gbp">GBP</option>
+                        <option value="aed">AED</option>
+                        <option value="sgd">SGD</option>
+                        <option value="aud">AUD</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Customer ID (optional)</label>
+                    <input class="form-control" type="text" id="pi-customer" placeholder="cus_…"/>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <input class="form-control" type="text" id="pi-desc" placeholder="e.g. Order #1234"/>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="pi-create-btn">Create Payment Intent</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">Result</div></div>
+              <div class="card-body" id="pi-create-result">
+                <div class="empty"><div class="empty-icon">⚡</div><div class="empty-title">No payment intent yet</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pi-list" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Payment Intents</div>
+              <button class="btn btn-outline btn-sm" onclick="listPaymentIntents()">Load</button>
+            </div>
+            <div class="card-body" id="pi-list-result">
+              <div class="empty"><div class="empty-icon">⚡</div><div class="empty-title">Click Load to fetch</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pi-lookup" class="tab-panel">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Lookup Payment Intent</div></div>
+            <div class="card-body">
+              <div class="form-group" style="max-width:420px;">
+                <label class="form-label">Payment Intent ID</label>
+                <div style="display:flex;gap:8px;">
+                  <input class="form-control" type="text" id="pi-lookup-id" placeholder="pi_…"/>
+                  <button class="btn btn-primary" onclick="lookupPI()">Fetch</button>
+                </div>
+              </div>
+              <div id="pi-lookup-result"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CHARGES ── -->
+      <div id="section-charges" class="section">
+        <div class="page-header">
+          <div><div class="page-title">💳 Charges</div>
+          <div class="page-subtitle">All charges on your account</div></div>
+          <button class="btn btn-outline btn-sm" onclick="loadCharges()">Load</button>
+        </div>
+        <div class="card">
+          <div class="card-body" id="charges-result">
+            <div class="empty"><div class="empty-icon">💳</div><div class="empty-title">Click Load to fetch charges</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── REFUNDS ── -->
+      <div id="section-refunds" class="section">
+        <div class="page-header">
+          <div><div class="page-title">↩️ Refunds</div>
+          <div class="page-subtitle">Issue and view refunds</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Issue Refund</div></div>
+            <div class="card-body">
+              <div id="refund-alert"></div>
+              <form onsubmit="createRefund(event)">
+                <div class="form-group">
+                  <label class="form-label">Payment Intent ID</label>
+                  <input class="form-control" type="text" id="refund-pi" placeholder="pi_…"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Charge ID (alternative)</label>
+                  <input class="form-control" type="text" id="refund-charge" placeholder="ch_…"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Amount (partial refund — leave blank for full)</label>
+                  <div class="input-prefix">
+                    <div class="input-prefix-label">$</div>
+                    <input class="form-control" type="number" id="refund-amount" placeholder="Full refund" step="0.01" min="0.01"/>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Reason</label>
+                  <select class="select-control" id="refund-reason">
+                    <option value="">— Select reason —</option>
+                    <option value="duplicate">Duplicate</option>
+                    <option value="fraudulent">Fraudulent</option>
+                    <option value="customer_requested">Customer requested</option>
+                  </select>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Issue Refund</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="loadRefunds()">View All Refunds</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Refunds</div></div>
+            <div class="card-body" id="refund-result">
+              <div class="empty"><div class="empty-icon">↩️</div><div class="empty-title">No refunds loaded</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CUSTOMERS ── -->
+      <div id="section-customers" class="section">
+        <div class="page-header">
+          <div><div class="page-title">👥 Customers</div>
+          <div class="page-subtitle">Create and manage Stripe customers</div></div>
+        </div>
+        <div class="tabs">
+          <div class="tab active" onclick="switchTab('cust','create',this)">Create</div>
+          <div class="tab" onclick="switchTab('cust','list',this)">List</div>
+          <div class="tab" onclick="switchTab('cust','lookup',this)">Lookup</div>
+        </div>
+        <div id="cust-create" class="tab-panel active">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><div class="card-title">New Customer</div></div>
+              <div class="card-body">
+                <div id="cust-create-alert"></div>
+                <form onsubmit="createCustomer(event)">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Name</label>
+                      <input class="form-control" type="text" id="cust-name" placeholder="Ahmed Al Mansoori"/>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Email</label>
+                      <input class="form-control" type="email" id="cust-email" placeholder="ahmed@example.ae"/>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input class="form-control" type="text" id="cust-phone" placeholder="+971501234567"/>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <input class="form-control" type="text" id="cust-desc" placeholder="Notes about this customer"/>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="cust-create-btn">Create Customer</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">Result</div></div>
+              <div class="card-body" id="cust-create-result">
+                <div class="empty"><div class="empty-icon">👥</div><div class="empty-title">No customer yet</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="cust-list" class="tab-panel">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Customer List</div><button class="btn btn-outline btn-sm" onclick="listCustomers()">Load</button></div>
+            <div class="card-body" id="cust-list-result">
+              <div class="empty"><div class="empty-icon">👥</div><div class="empty-title">Click Load</div></div>
+            </div>
+          </div>
+        </div>
+        <div id="cust-lookup" class="tab-panel">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Lookup Customer</div></div>
+            <div class="card-body">
+              <div class="form-group" style="max-width:420px;">
+                <label class="form-label">Customer ID</label>
+                <div style="display:flex;gap:8px;">
+                  <input class="form-control" type="text" id="cust-lookup-id" placeholder="cus_…"/>
+                  <button class="btn btn-primary" onclick="lookupCustomer()">Fetch</button>
+                </div>
+              </div>
+              <div id="cust-lookup-result"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PRODUCTS & PRICES ── -->
+      <div id="section-products" class="section">
+        <div class="page-header">
+          <div><div class="page-title">📦 Products &amp; Prices</div>
+          <div class="page-subtitle">Build your product catalog</div></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Create Product</div></div>
+            <div class="card-body">
+              <div id="prod-alert"></div>
+              <form onsubmit="createProduct(event)">
+                <div class="form-group">
+                  <label class="form-label">Product Name *</label>
+                  <input class="form-control" type="text" id="prod-name" placeholder="e.g. Premium Plan" required/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Description</label>
+                  <input class="form-control" type="text" id="prod-desc" placeholder="What does this product provide?"/>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="prod-btn">Create Product</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Add Price to Product</div></div>
+            <div class="card-body">
+              <div id="price-alert"></div>
+              <form onsubmit="createPrice(event)">
+                <div class="form-group">
+                  <label class="form-label">Product ID *</label>
+                  <input class="form-control" type="text" id="price-product" placeholder="prod_…" required/>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Unit Amount *</label>
+                    <div class="input-prefix">
+                      <div class="input-prefix-label">$</div>
+                      <input class="form-control" type="number" id="price-amount" placeholder="29.99" step="0.01" required/>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Currency</label>
+                    <select class="select-control" id="price-currency">
+                      <option value="usd">USD</option><option value="eur">EUR</option>
+                      <option value="gbp">GBP</option><option value="aed">AED</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Billing Interval (leave blank for one-time)</label>
+                    <select class="select-control" id="price-interval">
+                      <option value="">One-time</option>
+                      <option value="day">Daily</option>
+                      <option value="week">Weekly</option>
+                      <option value="month">Monthly</option>
+                      <option value="year">Yearly</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="price-btn">Add Price</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Product Catalog</div>
+            <button class="btn btn-outline btn-sm" onclick="loadProducts()">Load</button>
+          </div>
+          <div class="card-body" id="prod-list-result">
+            <div class="empty"><div class="empty-icon">📦</div><div class="empty-title">Click Load to fetch products</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SUBSCRIPTIONS ── -->
+      <div id="section-subscriptions" class="section">
+        <div class="page-header">
+          <div><div class="page-title">🔄 Subscriptions</div>
+          <div class="page-subtitle">Create and manage recurring billing</div></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">New Subscription</div></div>
+            <div class="card-body">
+              <div id="sub-create-alert"></div>
+              <form onsubmit="createSubscription(event)">
+                <div class="form-group">
+                  <label class="form-label">Customer ID *</label>
+                  <input class="form-control" type="text" id="sub-customer" placeholder="cus_…" required/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Price ID *</label>
+                  <input class="form-control" type="text" id="sub-price" placeholder="price_…" required/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Trial Days (optional)</label>
+                  <input class="form-control" type="number" id="sub-trial" placeholder="e.g. 14" min="1"/>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="sub-btn">Create Subscription</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Result</div></div>
+            <div class="card-body" id="sub-create-result">
+              <div class="empty"><div class="empty-icon">🔄</div><div class="empty-title">No subscription yet</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Subscription List</div>
+            <button class="btn btn-outline btn-sm" onclick="loadSubscriptions()">Load</button>
+          </div>
+          <div class="card-body" id="sub-list-result">
+            <div class="empty"><div class="empty-icon">🔄</div><div class="empty-title">Click Load</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── INVOICES ── -->
+      <div id="section-invoices" class="section">
+        <div class="page-header">
+          <div><div class="page-title">🧾 Invoices</div>
+          <div class="page-subtitle">All invoices on your account</div></div>
+          <button class="btn btn-outline btn-sm" onclick="loadInvoices()">Load</button>
+        </div>
+        <div class="card">
+          <div class="card-body" id="invoices-result">
+            <div class="empty"><div class="empty-icon">🧾</div><div class="empty-title">Click Load</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAYOUTS ── -->
+      <div id="section-payouts" class="section">
+        <div class="page-header">
+          <div><div class="page-title">🏦 Payouts</div>
+          <div class="page-subtitle">Funds sent to your bank account</div></div>
+          <button class="btn btn-outline btn-sm" onclick="loadPayouts()">Load</button>
+        </div>
+        <div class="card">
+          <div class="card-body" id="payouts-result">
+            <div class="empty"><div class="empty-icon">🏦</div><div class="empty-title">Click Load</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── DISPUTES ── -->
+      <div id="section-disputes" class="section">
+        <div class="page-header">
+          <div><div class="page-title">⚠️ Disputes</div>
+          <div class="page-subtitle">Chargebacks and dispute cases</div></div>
+          <button class="btn btn-outline btn-sm" onclick="loadDisputes()">Load</button>
+        </div>
+        <div class="card">
+          <div class="card-body" id="disputes-result">
+            <div class="empty"><div class="empty-icon">⚠️</div><div class="empty-title">Click Load</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── EVENTS ── -->
+      <div id="section-events" class="section">
+        <div class="page-header">
+          <div><div class="page-title">📡 Events</div>
+          <div class="page-subtitle">Webhook event log from your Stripe account</div></div>
+          <button class="btn btn-outline btn-sm" onclick="loadEvents()">Refresh</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Event Stream</div>
+            <select class="select-control" style="width:220px;" id="event-type-filter">
+              <option value="">All event types</option>
+              <option value="payment_intent.succeeded">payment_intent.succeeded</option>
+              <option value="payment_intent.payment_failed">payment_intent.payment_failed</option>
+              <option value="customer.created">customer.created</option>
+              <option value="customer.subscription.created">customer.subscription.created</option>
+              <option value="customer.subscription.deleted">customer.subscription.deleted</option>
+              <option value="invoice.paid">invoice.paid</option>
+              <option value="invoice.payment_failed">invoice.payment_failed</option>
+              <option value="charge.refunded">charge.refunded</option>
+              <option value="charge.dispute.created">charge.dispute.created</option>
+            </select>
+          </div>
+          <div class="card-body" id="events-result">
+            <div class="empty"><div class="empty-icon">📡</div><div class="empty-title">Click Refresh</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TEST CARDS ── -->
+      <div id="section-test-cards" class="section">
+        <div class="page-header">
+          <div><div class="page-title">🃏 Test Cards</div>
+          <div class="page-subtitle">Stripe test card numbers for every scenario</div></div>
+        </div>
+        <div class="alert alert-info">
+          ℹ️ These cards only work in <strong>test mode</strong>. Use any future expiry date, any 3-digit CVC, and any postal code.
+        </div>
+        <div id="test-cards-content">
+          <div class="empty"><div class="empty-icon">🃏</div><div class="empty-title">Loading…</div></div>
+        </div>
+      </div>
+
+      <!-- ── CODE SNIPPETS ── -->
+      <div id="section-code-snippets" class="section">
+        <div class="page-header">
+          <div><div class="page-title">💻 Code Snippets</div>
+          <div class="page-subtitle">Copy-paste ready examples for every Stripe API</div></div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab active" onclick="switchTab('code','node',this)">Node.js</div>
+          <div class="tab" onclick="switchTab('code','python',this)">Python</div>
+          <div class="tab" onclick="switchTab('code','curl',this)">cURL</div>
+        </div>
+
+        <div id="code-node" class="tab-panel active" id="code-node">
+          <div style="display:flex;flex-direction:column;gap:14px;" id="snippets-node"></div>
+        </div>
+        <div id="code-python" class="tab-panel">
+          <div style="display:flex;flex-direction:column;gap:14px;" id="snippets-python"></div>
+        </div>
+        <div id="code-curl" class="tab-panel">
+          <div style="display:flex;flex-direction:column;gap:14px;" id="snippets-curl"></div>
+        </div>
+      </div>
+
+      <!-- ── ADCB BANK INTEGRATION ── -->
+      <div id="section-adcb" class="section">
+        <div class="page-header">
+          <div>
+            <div class="page-title">🏦 ADCB Bank — Temenos Accounts</div>
+            <div class="page-subtitle">Look up balances and credit accounts on the Temenos Composable Banking platform</div>
+          </div>
+          <a href="http://localhost:7073" target="_blank" class="btn btn-outline" style="text-decoration:none;">↗ Open ADCB Portal</a>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;">
+          <!-- Balance Lookup -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">💰 Account Balance</div></div>
+            <div class="card-body">
+              <form onsubmit="adcbGetBalance(event)">
+                <div class="form-group">
+                  <label class="form-label">Account ID</label>
+                  <input class="form-input" id="adcb-bal-accountid" placeholder="e.g. 1013715579" required />
+                </div>
+                <button class="btn btn-primary" type="submit" style="width:100%;">🔍 Check Balance</button>
+              </form>
+              <div id="adcb-bal-result" style="margin-top:14px;"></div>
+            </div>
+          </div>
+
+          <!-- Account Details -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">📋 Account Details</div></div>
+            <div class="card-body">
+              <form onsubmit="adcbGetDetails(event)">
+                <div class="form-group">
+                  <label class="form-label">Account ID</label>
+                  <input class="form-input" id="adcb-det-accountid" placeholder="e.g. 1013715579" required />
+                </div>
+                <button class="btn btn-primary" type="submit" style="width:100%;">📄 Get Details</button>
+              </form>
+              <div id="adcb-det-result" style="margin-top:14px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post-Payment Credit -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚡ Credit Account After Payment</div>
+            <div class="card-subtitle">After a successful Stripe payment, credit the equivalent amount into a Temenos account</div>
+          </div>
+          <div class="card-body">
+            <form onsubmit="adcbCreditAccount(event)" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:end;">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Temenos Account ID</label>
+                <input class="form-input" id="adcb-cred-accountid" placeholder="e.g. 1013715579" required />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Amount</label>
+                <input class="form-input" id="adcb-cred-amount" type="number" min="1" placeholder="e.g. 5000" required />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Currency</label>
+                <select class="form-input" id="adcb-cred-currency">
+                  <option value="USD">USD</option>
+                  <option value="AED">AED</option>
+                  <option value="GBP">GBP</option>
+                  <option value="EUR">EUR</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;grid-column:1/-1;">
+                <label class="form-label">Description</label>
+                <input class="form-input" id="adcb-cred-desc" placeholder="e.g. Stripe payment settlement — pi_xxxxx" />
+              </div>
+              <div style="grid-column:1/-1;">
+                <button class="btn btn-primary" type="submit">💸 Credit Temenos Account</button>
+              </div>
+            </form>
+            <div id="adcb-cred-result" style="margin-top:14px;"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;background:linear-gradient(135deg,#0A2540 0%,#1a3a5c 100%);border:none;">
+          <div class="card-body" style="color:white;">
+            <div style="font-weight:600;margin-bottom:10px;">How the Stripe → ADCB flow works</div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;opacity:.9;">
+              <span style="background:rgba(255,255,255,.15);padding:4px 10px;border-radius:20px;">1. Customer pays via Stripe</span>
+              <span>→</span>
+              <span style="background:rgba(255,255,255,.15);padding:4px 10px;border-radius:20px;">2. PaymentIntent succeeds</span>
+              <span>→</span>
+              <span style="background:rgba(255,255,255,.15);padding:4px 10px;border-radius:20px;">3. Credit Temenos account here</span>
+              <span>→</span>
+              <span style="background:rgba(99,91,255,.5);padding:4px 10px;border-radius:20px;">4. Funds available in ADCB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loading-spinner"></div>
+  <div id="loading-text">Loading…</div>
+</div>
+<div id="toast-container"></div>
+
+<script>
+// ── Utilities ─────────────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+let currentKeyMode = 'test';
+
+function setKeyMode(mode, el) {
+  currentKeyMode = mode;
+  document.querySelectorAll('.key-mode-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  const inp = $('api-key');
+  inp.placeholder = mode === 'test' ? 'sk_test_…' : 'sk_live_…';
+}
+
+function setLoading(show, text='Loading…') {
+  $('loading-overlay').classList.toggle('show', show);
+  $('loading-text').textContent = text;
+}
+
+function toast(msg, type='info', ms=4000) {
+  const icons = { success:'✅', error:'❌', info:'ℹ️' };
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${icons[type]}</span><span>${msg}</span>`;
+  $('toast-container').appendChild(el);
+  setTimeout(() => el.remove(), ms);
+}
+
+function showAlert(id, msg, type) {
+  $(id).innerHTML = `<div class="alert alert-${type}" style="margin-bottom:12px;">
+    <span>${type==='success'?'✅':type==='error'?'❌':'ℹ️'}</span>
+    <span>${msg}</span>
+    <button class="alert-close" onclick="this.parentElement.remove()">×</button>
+  </div>`;
+}
+
+async function api(method, url, body) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch(url, opts);
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+  return d;
+}
+
+function fmtAmt(amount, currency='usd') {
+  return new Intl.NumberFormat('en-US', { style:'currency', currency: currency.toUpperCase() })
+    .format(amount / 100);
+}
+
+function fmtDate(ts) {
+  if (!ts) return '—';
+  return new Date(ts * 1000).toLocaleString();
+}
+
+function fmtDateShort(ts) {
+  if (!ts) return '—';
+  return new Date(ts * 1000).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+}
+
+function statusPill(status) {
+  const cls = `sp-${status}`;
+  return `<span class="status-pill ${cls}">${status.replace(/_/g,' ')}</span>`;
+}
+
+function idChip(id) { return id ? `<span class="id-chip">${id}</span>` : '—'; }
+
+function nav(section) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  $(`section-${section}`).classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(s => {
+    if (s.getAttribute('onclick')?.includes(`'${section}'`)) s.classList.add('active');
+  });
+  // Auto-load some sections
+  if (section === 'dashboard') loadDashboard();
+  if (section === 'test-cards') loadTestCards();
+  if (section === 'code-snippets') renderSnippets();
+}
+
+function switchTab(prefix, name, el) {
+  const container = el.closest('.section') || document.body;
+  container.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  $(`${prefix}-${name}`).classList.add('active');
+}
+
+// ── Connect ───────────────────────────────────────────────────────────────────
+async function doConnect(e) {
+  e.preventDefault();
+  const key = $('api-key').value.trim();
+  const btn = $('connect-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Connecting…';
+  $('connect-error').innerHTML = '';
+
+  try {
+    const data = await api('POST', '/api/auth/connect', { apiKey: key });
+    $('connect-page').style.display = 'none';
+    $('app').style.display = 'flex';
+
+    const modeBadge = $('mode-badge');
+    modeBadge.textContent = data.mode;
+    modeBadge.className = `mode-badge mode-${data.mode.toLowerCase()}`;
+
+    $('topbar-account').innerHTML = `Account: ${idChip(data.accountId)} · ${(data.currency||'usd').toUpperCase()} · ${data.country||''}`;
+
+    toast(`Connected to Stripe (${data.mode})`, 'success');
+    loadDashboard();
+  } catch (err) {
+    $('connect-error').innerHTML = `<div class="alert alert-error"><span>❌</span>${err.message}</div>`;
+    btn.disabled = false;
+    btn.textContent = 'Connect to Stripe';
+  }
+}
+
+async function doDisconnect() {
+  await fetch('/api/auth/disconnect', { method:'POST' });
+  location.reload();
+}
+
+// ── Dashboard ─────────────────────────────────────────────────────────────────
+async function loadDashboard() {
+  try {
+    const [bal, pis, cus, subs, evts] = await Promise.allSettled([
+      api('GET', '/api/balance'),
+      api('GET', '/api/payment-intents?limit=5'),
+      api('GET', '/api/customers?limit=1'),
+      api('GET', '/api/subscriptions'),
+      api('GET', '/api/events?limit=10')
+    ]);
+
+    // Balance bar
+    if (bal.status === 'fulfilled') {
+      const b = bal.value;
+      const avail = b.available || [];
+      $('balance-bar').innerHTML = `
+        <div class="balance-bar">
+          ${avail.map(a => `
+            <div class="balance-item">
+              <div class="balance-label">Available · ${a.currency.toUpperCase()}</div>
+              <div class="balance-amount">${fmtAmt(a.amount, a.currency)}</div>
+            </div>`).join('<div class="balance-divider"></div>')}
+          ${b.pending?.length ? '<div class="balance-divider"></div>' : ''}
+          ${(b.pending||[]).map(a => `
+            <div class="balance-item">
+              <div class="balance-label">Pending · ${a.currency.toUpperCase()}</div>
+              <div class="balance-amount" style="opacity:.7;">${fmtAmt(a.amount, a.currency)}</div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    if (pis.status === 'fulfilled')  $('d-pi').textContent = pis.value.data?.length ?? '—';
+    if (cus.status === 'fulfilled')  $('d-cu').textContent = cus.value.has_more ? '20+' : cus.value.data?.length ?? '—';
+    if (subs.status === 'fulfilled') $('d-su').textContent = subs.value.data?.length ?? '—';
+    if (evts.status === 'fulfilled') $('d-ev').textContent = evts.value.data?.length ?? '—';
+
+    // Recent events
+    if (evts.status === 'fulfilled' && evts.value.data?.length) {
+      $('dash-events').innerHTML = evts.value.data.slice(0,8).map(ev => `
+        <div class="event-row">
+          <div class="event-dot"></div>
+          <div>
+            <div class="event-type">${ev.type}</div>
+            <div class="event-id">${ev.id}</div>
+          </div>
+          <div class="event-time">${fmtDateShort(ev.created)}</div>
+        </div>`).join('');
+    }
+  } catch (err) {
+    toast('Dashboard load error: ' + err.message, 'error');
+  }
+}
+
+// ── Payment Intents ───────────────────────────────────────────────────────────
+async function createPaymentIntent(e) {
+  e.preventDefault();
+  const btn = $('pi-create-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Creating…';
+  $('pi-create-alert').innerHTML = '';
+
+  try {
+    const data = await api('POST', '/api/payment-intents', {
+      amount:     $('pi-amount').value,
+      currency:   $('pi-currency').value,
+      customerId: $('pi-customer').value || undefined,
+      description:$('pi-desc').value || undefined
+    });
+
+    $('pi-create-result').innerHTML = `
+      <div class="alert alert-success">✅ Payment Intent created</div>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-label">ID</div><div class="info-value">${data.id}</div></div>
+        <div class="info-item"><div class="info-label">Amount</div><div class="info-value">${fmtAmt(data.amount, data.currency)}</div></div>
+        <div class="info-item"><div class="info-label">Status</div><div class="info-value">${statusPill(data.status)}</div></div>
+        <div class="info-item"><div class="info-label">Currency</div><div class="info-value">${data.currency.toUpperCase()}</div></div>
+      </div>
+      ${data.client_secret ? `
+        <div style="margin-top:12px;">
+          <div class="info-label" style="margin-bottom:4px;">Client Secret</div>
+          <div class="code-block" style="max-height:60px; font-size:11px;">${data.client_secret}</div>
+        </div>` : ''}
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-teal btn-sm" onclick="confirmPI('${data.id}')">✓ Confirm with test card</button>
+        <button class="btn btn-danger btn-sm" onclick="cancelPI('${data.id}')">✗ Cancel</button>
+      </div>`;
+
+    showAlert('pi-create-alert', `Payment Intent ${data.id} created`, 'success');
+    toast('Payment Intent created', 'success');
+  } catch (err) {
+    showAlert('pi-create-alert', err.message, 'error');
+    toast(err.message, 'error');
+  } finally { btn.disabled = false; btn.textContent = 'Create Payment Intent'; }
+}
+
+async function confirmPI(id) {
+  setLoading(true, 'Confirming payment…');
+  try {
+    const data = await api('POST', `/api/payment-intents/${id}/confirm`, { paymentMethod: 'pm_card_visa' });
+    toast(`Payment ${data.status === 'succeeded' ? '✅ succeeded' : data.status}`, data.status === 'succeeded' ? 'success' : 'error');
+    $('pi-create-result').querySelector('.alert')?.remove();
+    $('pi-create-result').insertAdjacentHTML('afterbegin', `<div class="alert alert-${data.status==='succeeded'?'success':'warning'}">
+      ${data.status==='succeeded'?'✅':'⚠️'} Status: <strong>${data.status}</strong></div>`);
+  } catch (err) { toast(err.message, 'error'); }
+  finally { setLoading(false); }
+}
+
+async function cancelPI(id) {
+  setLoading(true, 'Cancelling…');
+  try {
+    await api('POST', `/api/payment-intents/${id}/cancel`);
+    toast('Payment Intent cancelled', 'info');
+  } catch (err) { toast(err.message, 'error'); }
+  finally { setLoading(false); }
+}
+
+async function listPaymentIntents() {
+  setLoading(true, 'Fetching payment intents…');
+  try {
+    const data = await api('GET', '/api/payment-intents?limit=20');
+    if (!data.data?.length) { $('pi-list-result').innerHTML = '<div class="empty"><div class="empty-icon">⚡</div><div class="empty-title">No payment intents</div></div>'; return; }
+    $('pi-list-result').innerHTML = `
+      <div class="table-wrap"><table>
+        <thead><tr><th>ID</th><th>Amount</th><th>Currency</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+        <tbody>
+        ${data.data.map(pi => `<tr>
+          <td>${idChip(pi.id)}</td>
+          <td class="${pi.amount>0?'amount-positive':''}">${fmtAmt(pi.amount, pi.currency)}</td>
+          <td>${pi.currency.toUpperCase()}</td>
+          <td>${statusPill(pi.status)}</td>
+          <td>${fmtDateShort(pi.created)}</td>
+          <td>
+            ${pi.status==='requires_payment_method'||pi.status==='requires_confirmation' ? `<button class="btn btn-teal btn-sm" onclick="confirmPI('${pi.id}')">Confirm</button>` : ''}
+            ${pi.status!=='canceled'&&pi.status!=='succeeded' ? `<button class="btn btn-danger btn-sm" onclick="cancelPI('${pi.id}')">Cancel</button>` : ''}
+          </td>
+        </tr>`).join('')}
+        </tbody>
+      </table></div>`;
+  } catch (err) { $('pi-list-result').innerHTML = `<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally { setLoading(false); }
+}
+
+async function lookupPI() {
+  const id = $('pi-lookup-id').value.trim();
+  if (!id) return toast('Enter a Payment Intent ID', 'error', 2000);
+  setLoading(true);
+  try {
+    const d = await api('GET', `/api/payment-intents/${id}`);
+    $('pi-lookup-result').innerHTML = `
+      <div class="info-grid" style="margin-top:16px;">
+        <div class="info-item"><div class="info-label">ID</div><div class="info-value">${d.id}</div></div>
+        <div class="info-item"><div class="info-label">Amount</div><div class="info-value">${fmtAmt(d.amount,d.currency)}</div></div>
+        <div class="info-item"><div class="info-label">Status</div><div class="info-value">${statusPill(d.status)}</div></div>
+        <div class="info-item"><div class="info-label">Created</div><div class="info-value">${fmtDate(d.created)}</div></div>
+        <div class="info-item"><div class="info-label">Customer</div><div class="info-value">${d.customer||'—'}</div></div>
+        <div class="info-item"><div class="info-label">Description</div><div class="info-value">${d.description||'—'}</div></div>
+      </div>`;
+    toast('Loaded', 'success');
+  } catch (err) { $('pi-lookup-result').innerHTML = `<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally { setLoading(false); }
+}
+
+// ── Charges ───────────────────────────────────────────────────────────────────
+async function loadCharges() {
+  setLoading(true,'Fetching charges…');
+  try {
+    const data = await api('GET','/api/charges');
+    if (!data.data?.length) { $('charges-result').innerHTML='<div class="empty"><div class="empty-icon">💳</div><div class="empty-title">No charges</div></div>'; return; }
+    $('charges-result').innerHTML=`<div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Amount</th><th>Status</th><th>Description</th><th>Created</th></tr></thead>
+      <tbody>${data.data.map(c=>`<tr>
+        <td>${idChip(c.id)}</td>
+        <td class="amount-positive">${fmtAmt(c.amount,c.currency)}</td>
+        <td>${statusPill(c.status)}</td>
+        <td>${c.description||'—'}</td>
+        <td>${fmtDateShort(c.created)}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  } catch(err){ $('charges-result').innerHTML=`<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally{ setLoading(false); }
+}
+
+// ── Refunds ───────────────────────────────────────────────────────────────────
+async function createRefund(e) {
+  e.preventDefault();
+  setLoading(true,'Issuing refund…');
+  $('refund-alert').innerHTML='';
+  try {
+    const data = await api('POST','/api/refunds',{
+      paymentIntentId: $('refund-pi').value||undefined,
+      chargeId:        $('refund-charge').value||undefined,
+      amount:          $('refund-amount').value||undefined,
+      reason:          $('refund-reason').value||undefined
+    });
+    showAlert('refund-alert',`Refund ${data.id} issued — ${fmtAmt(data.amount,data.currency)}`,'success');
+    toast('Refund issued','success');
+  } catch(err){ showAlert('refund-alert',err.message,'error'); toast(err.message,'error'); }
+  finally{ setLoading(false); }
+}
+
+async function loadRefunds() {
+  setLoading(true);
+  try {
+    const data = await api('GET','/api/refunds');
+    if (!data.data?.length) { $('refund-result').innerHTML='<div class="empty"><div class="empty-icon">↩️</div><div class="empty-title">No refunds</div></div>'; return; }
+    $('refund-result').innerHTML=`<div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Amount</th><th>Status</th><th>Reason</th><th>Created</th></tr></thead>
+      <tbody>${data.data.map(r=>`<tr>
+        <td>${idChip(r.id)}</td>
+        <td class="amount-negative">-${fmtAmt(r.amount,r.currency)}</td>
+        <td><span class="badge badge-green">${r.status}</span></td>
+        <td>${r.reason||'—'}</td>
+        <td>${fmtDateShort(r.created)}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  } catch(err){ $('refund-result').innerHTML=`<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally{ setLoading(false); }
+}
+
+// ── Customers ─────────────────────────────────────────────────────────────────
+async function createCustomer(e) {
+  e.preventDefault();
+  const btn = $('cust-create-btn');
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Creating…';
+  try {
+    const data = await api('POST','/api/customers',{
+      name: $('cust-name').value||undefined,
+      email:$('cust-email').value||undefined,
+      phone:$('cust-phone').value||undefined,
+      description:$('cust-desc').value||undefined
+    });
+    $('cust-create-result').innerHTML=`
+      <div class="alert alert-success">✅ Customer created</div>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-label">ID</div><div class="info-value">${data.id}</div></div>
+        <div class="info-item"><div class="info-label">Name</div><div class="info-value">${data.name||'—'}</div></div>
+        <div class="info-item"><div class="info-label">Email</div><div class="info-value">${data.email||'—'}</div></div>
+        <div class="info-item"><div class="info-label">Created</div><div class="info-value">${fmtDateShort(data.created)}</div></div>
+      </div>`;
+    showAlert('cust-create-alert',`Customer ${data.id} created`,'success');
+    toast(`Customer ${data.name||data.id} created`,'success');
+  } catch(err){ showAlert('cust-create-alert',err.message,'error'); toast(err.message,'error'); }
+  finally{ btn.disabled=false; btn.textContent='Create Customer'; }
+}
+
+async function listCustomers() {
+  setLoading(true,'Fetching customers…');
+  try {
+    const data = await api('GET','/api/customers?limit=20');
+    if (!data.data?.length) { $('cust-list-result').innerHTML='<div class="empty"><div class="empty-icon">👥</div><div class="empty-title">No customers</div></div>'; return; }
+    $('cust-list-result').innerHTML=`<div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Created</th><th></th></tr></thead>
+      <tbody>${data.data.map(c=>`<tr>
+        <td>${idChip(c.id)}</td>
+        <td>${c.name||'—'}</td>
+        <td>${c.email||'—'}</td>
+        <td>${fmtDateShort(c.created)}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteCustomer('${c.id}',this)">Delete</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  } catch(err){ $('cust-list-result').innerHTML=`<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally{ setLoading(false); }
+}
+
+async function deleteCustomer(id, btn) {
+  btn.disabled=true; btn.textContent='…';
+  try {
+    await api('DELETE',`/api/customers/${id}`);
+    btn.closest('tr').remove();
+    toast(`Customer ${id} deleted`,'info');
+  } catch(err){ toast(err.message,'error'); btn.disabled=false; btn.textContent='Delete'; }
+}
+
+async function lookupCustomer() {
+  const id = $('cust-lookup-id').value.trim();
+  if(!id) return toast('Enter a Customer ID','error',2000);
+  setLoading(true);
+  try {
+    const d = await api('GET',`/api/customers/${id}`);
+    $('cust-lookup-result').innerHTML=`<div class="info-grid" style="margin-top:16px;">
+      <div class="info-item"><div class="info-label">ID</div><div class="info-value">${d.id}</div></div>
+      <div class="info-item"><div class="info-label">Name</div><div class="info-value">${d.name||'—'}</div></div>
+      <div class="info-item"><div class="info-label">Email</div><div class="info-value">${d.email||'—'}</div></div>
+      <div class="info-item"><div class="info-label">Phone</div><div class="info-value">${d.phone||'—'}</div></div>
+      <div class="info-item"><div class="info-label">Balance</div><div class="info-value">${d.balance!=null?fmtAmt(d.balance,'usd'):'—'}</div></div>
+      <div class="info-item"><div class="info-label">Created</div><div class="info-value">${fmtDate(d.created)}</div></div>
+    </div>`;
+    toast('Loaded','success');
+  } catch(err){ $('cust-lookup-result').innerHTML=`<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally{ setLoading(false); }
+}
+
+// ── Products & Prices ─────────────────────────────────────────────────────────
+async function createProduct(e) {
+  e.preventDefault();
+  const btn=$('prod-btn'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span>';
+  try {
+    const data = await api('POST','/api/products',{ name:$('prod-name').value, description:$('prod-desc').value||undefined });
+    showAlert('prod-alert',`Product ${data.id} created — copy the ID to add prices below`,'success');
+    $('price-product').value = data.id;
+    toast(`Product "${data.name}" created`,'success');
+    loadProducts();
+  } catch(err){ showAlert('prod-alert',err.message,'error'); toast(err.message,'error'); }
+  finally{ btn.disabled=false; btn.textContent='Create Product'; }
+}
+
+async function createPrice(e) {
+  e.preventDefault();
+  const btn=$('price-btn'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span>';
+  try {
+    const interval=$('price-interval').value;
+    const data = await api('POST','/api/prices',{
+      productId:$('price-product').value,
+      unitAmount:$('price-amount').value,
+      currency:$('price-currency').value,
+      interval: interval||undefined
+    });
+    showAlert('price-alert',`Price ${data.id} added (${interval||'one-time'})`,'success');
+    $('sub-price').value = data.id;
+    toast('Price created','success');
+  } catch(err){ showAlert('price-alert',err.message,'error'); toast(err.message,'error'); }
+  finally{ btn.disabled=false; btn.textContent='Add Price'; }
+}
+
+async function loadProducts() {
+  setLoading(true);
+  try {
+    const data = await api('GET','/api/products');
+    const prices = await api('GET','/api/prices');
+    if (!data.data?.length){ $('prod-list-result').innerHTML='<div class="empty"><div class="empty-icon">📦</div><div class="empty-title">No products</div></div>'; return; }
+    const priceMap={};
+    (prices.data||[]).forEach(p=>{ if(!priceMap[p.product]) priceMap[p.product]=[]; priceMap[p.product].push(p); });
+    $('prod-list-result').innerHTML=data.data.map(prod=>`
+      <div style="margin-bottom:14px; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;">
+        <div style="padding:12px 14px; background:var(--bg-page); display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <strong>${prod.name}</strong> <span class="id-chip" style="margin-left:6px;">${prod.id}</span>
+            ${prod.description?`<div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${prod.description}</div>`:''}
+          </div>
+          <span class="badge badge-green">Active</span>
+        </div>
+        ${priceMap[prod.id]?.length ? `
+          <div style="padding:10px 14px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text-light);margin-bottom:8px;">Prices</div>
+            ${priceMap[prod.id].map(p=>`
+              <div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);">
+                <span class="id-chip">${p.id}</span>
+                <span style="font-weight:700;">${fmtAmt(p.unit_amount,p.currency)}</span>
+                <span class="badge badge-grey">${p.recurring?.interval?`/ ${p.recurring.interval}`:'one-time'}</span>
+                <button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText('${p.id}');toast('Copied!','info',1500)">Copy ID</button>
+              </div>`).join('')}
+          </div>` : `<div style="padding:10px 14px;font-size:12px;color:var(--text-light);">No prices yet</div>`}
+      </div>`).join('');
+  } catch(err){ $('prod-list-result').innerHTML=`<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally{ setLoading(false); }
+}
+
+// ── Subscriptions ─────────────────────────────────────────────────────────────
+async function createSubscription(e) {
+  e.preventDefault();
+  const btn=$('sub-btn'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Creating…';
+  try {
+    const data = await api('POST','/api/subscriptions',{
+      customerId:$('sub-customer').value,
+      priceId:   $('sub-price').value,
+      trialDays: $('sub-trial').value||undefined
+    });
+    $('sub-create-result').innerHTML=`
+      <div class="alert alert-success">✅ Subscription created</div>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-label">ID</div><div class="info-value">${data.id}</div></div>
+        <div class="info-item"><div class="info-label">Status</div><div class="info-value">${statusPill(data.status)}</div></div>
+        <div class="info-item"><div class="info-label">Customer</div><div class="info-value">${data.customer}</div></div>
+        <div class="info-item"><div class="info-label">Current Period</div><div class="info-value">${fmtDateShort(data.current_period_start)} → ${fmtDateShort(data.current_period_end)}</div></div>
+      </div>`;
+    showAlert('sub-create-alert',`Subscription ${data.id} created`,'success');
+    toast('Subscription created','success');
+  } catch(err){ showAlert('sub-create-alert',err.message,'error'); toast(err.message,'error'); }
+  finally{ btn.disabled=false; btn.textContent='Create Subscription'; }
+}
+
+async function loadSubscriptions() {
+  setLoading(true);
+  try {
+    const data = await api('GET','/api/subscriptions');
+    if (!data.data?.length){ $('sub-list-result').innerHTML='<div class="empty"><div class="empty-icon">🔄</div><div class="empty-title">No subscriptions</div></div>'; return; }
+    $('sub-list-result').innerHTML=`<div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Customer</th><th>Status</th><th>Period End</th><th></th></tr></thead>
+      <tbody>${data.data.map(s=>`<tr>
+        <td>${idChip(s.id)}</td>
+        <td>${s.customer}</td>
+        <td>${statusPill(s.status)}</td>
+        <td>${fmtDateShort(s.current_period_end)}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="cancelSub('${s.id}',this)">Cancel</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  } catch(err){ $('sub-list-result').innerHTML=`<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally{ setLoading(false); }
+}
+
+async function cancelSub(id,btn){ btn.disabled=true; btn.textContent='…';
+  try{ await api('DELETE',`/api/subscriptions/${id}`); btn.closest('tr').querySelector('td:nth-child(3)').innerHTML=statusPill('canceled'); btn.remove(); toast('Subscription cancelled','info'); }
+  catch(err){ toast(err.message,'error'); btn.disabled=false; btn.textContent='Cancel'; }
+}
+
+// ── Invoices ──────────────────────────────────────────────────────────────────
+async function loadInvoices(){
+  setLoading(true);
+  try{
+    const data=await api('GET','/api/invoices');
+    if(!data.data?.length){ $('invoices-result').innerHTML='<div class="empty"><div class="empty-icon">🧾</div><div class="empty-title">No invoices</div></div>'; return; }
+    $('invoices-result').innerHTML=`<div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Customer</th><th>Amount</th><th>Status</th><th>Due</th></tr></thead>
+      <tbody>${data.data.map(i=>`<tr>
+        <td>${idChip(i.id)}</td>
+        <td>${i.customer}</td>
+        <td>${fmtAmt(i.amount_due||i.total,i.currency)}</td>
+        <td><span class="badge ${i.paid?'badge-green':'badge-yellow'}">${i.status||'draft'}</span></td>
+        <td>${i.due_date?fmtDateShort(i.due_date):'—'}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  } catch(err){ $('invoices-result').innerHTML=`<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally{ setLoading(false); }
+}
+
+// ── Payouts ───────────────────────────────────────────────────────────────────
+async function loadPayouts(){
+  setLoading(true);
+  try{
+    const data=await api('GET','/api/payouts');
+    if(!data.data?.length){ $('payouts-result').innerHTML='<div class="empty"><div class="empty-icon">🏦</div><div class="empty-title">No payouts</div></div>'; return; }
+    $('payouts-result').innerHTML=`<div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Amount</th><th>Status</th><th>Arrival</th><th>Description</th></tr></thead>
+      <tbody>${data.data.map(p=>`<tr>
+        <td>${idChip(p.id)}</td>
+        <td class="amount-positive">${fmtAmt(p.amount,p.currency)}</td>
+        <td><span class="badge badge-${p.status==='paid'?'green':'yellow'}">${p.status}</span></td>
+        <td>${fmtDateShort(p.arrival_date)}</td>
+        <td>${p.description||'—'}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  } catch(err){ $('payouts-result').innerHTML=`<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally{ setLoading(false); }
+}
+
+// ── Disputes ──────────────────────────────────────────────────────────────────
+async function loadDisputes(){
+  setLoading(true);
+  try{
+    const data=await api('GET','/api/disputes');
+    if(!data.data?.length){ $('disputes-result').innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><div class="empty-title">No disputes — great!</div></div>'; return; }
+    $('disputes-result').innerHTML=`<div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Amount</th><th>Status</th><th>Reason</th><th>Created</th></tr></thead>
+      <tbody>${data.data.map(d=>`<tr>
+        <td>${idChip(d.id)}</td>
+        <td class="amount-negative">-${fmtAmt(d.amount,d.currency)}</td>
+        <td><span class="badge badge-red">${d.status}</span></td>
+        <td>${d.reason}</td>
+        <td>${fmtDateShort(d.created)}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  } catch(err){ $('disputes-result').innerHTML=`<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally{ setLoading(false); }
+}
+
+// ── Events ────────────────────────────────────────────────────────────────────
+async function loadEvents(){
+  setLoading(true,'Fetching events…');
+  try{
+    const type=$('event-type-filter').value;
+    const url='/api/events?limit=30'+(type?`&type=${type}`:'');
+    const data=await api('GET',url);
+    if(!data.data?.length){ $('events-result').innerHTML='<div class="empty"><div class="empty-icon">📡</div><div class="empty-title">No events</div></div>'; return; }
+    $('events-result').innerHTML=data.data.map(ev=>`
+      <div class="event-row">
+        <div class="event-dot" style="background:${ev.type.includes('fail')||ev.type.includes('dispute')?'#FF6B6B':'var(--stripe-teal)'}"></div>
+        <div style="flex:1;">
+          <div class="event-type">${ev.type}</div>
+          <div class="event-id">${ev.id} · ${ev.data?.object?.id||''}</div>
+        </div>
+        <div class="event-time">${fmtDate(ev.created)}</div>
+      </div>`).join('');
+  } catch(err){ $('events-result').innerHTML=`<div class="alert alert-error">❌ ${err.message}</div>`; }
+  finally{ setLoading(false); }
+}
+
+// ── Test Cards ────────────────────────────────────────────────────────────────
+async function loadTestCards(){
+  try{
+    const data=await api('GET','/api/test-cards');
+    $('test-cards-content').innerHTML=`
+      <div style="margin-bottom:20px;">
+        <div class="page-subtitle" style="margin-bottom:12px;font-weight:700;">✅ Success Cards</div>
+        <div class="grid-4">${data.success.map(c=>`
+          <div class="test-card">
+            <div class="tc-brand">${c.brand}</div>
+            <div class="tc-number">${c.number.replace(/(\d{4})/g,'$1 ').trim()}</div>
+            <div class="tc-desc">${c.description}</div>
+            <button class="tc-copy" onclick="navigator.clipboard.writeText('${c.number}');toast('Copied!','info',1500)">Copy</button>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div style="margin-bottom:20px;">
+        <div class="page-subtitle" style="margin-bottom:12px;font-weight:700;">❌ Declined Cards</div>
+        <div class="grid-4">${data.declined.map(c=>`
+          <div class="test-card tc-declined">
+            <div class="tc-brand">${c.brand}</div>
+            <div class="tc-number">${c.number.replace(/(\d{4})/g,'$1 ').trim()}</div>
+            <div class="tc-desc">${c.description}</div>
+            <button class="tc-copy" onclick="navigator.clipboard.writeText('${c.number}');toast('Copied!','info',1500)">Copy</button>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div class="page-subtitle" style="margin-bottom:12px;font-weight:700;">🔐 3D Secure Cards</div>
+        <div class="grid-4">${data.authentication.map(c=>`
+          <div class="test-card tc-3ds">
+            <div class="tc-brand">${c.brand}</div>
+            <div class="tc-number">${c.number.replace(/(\d{4})/g,'$1 ').trim()}</div>
+            <div class="tc-desc">${c.description}</div>
+            <button class="tc-copy" onclick="navigator.clipboard.writeText('${c.number}');toast('Copied!','info',1500)">Copy</button>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="page-subtitle" style="margin-bottom:12px;font-weight:700;">🆔 Payment Method IDs (for API use)</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Payment Method ID</th><th>Description</th><th></th></tr></thead>
+          <tbody>${data.paymentMethods.map(p=>`<tr>
+            <td>${idChip(p.id)}</td>
+            <td>${p.description}</td>
+            <td><button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText('${p.id}');toast('Copied!','info',1500)">Copy</button></td>
+          </tr>`).join('')}</tbody>
+        </table></div>
+      </div>`;
+  } catch(err){ $('test-cards-content').innerHTML=`<div class="alert alert-error">❌ ${err.message}</div>`; }
+}
+
+// ── Code Snippets ─────────────────────────────────────────────────────────────
+const snippets = {
+  node: [
+    { title:'Install Stripe SDK', code:`npm install stripe` },
+    { title:'Initialize', code:`const Stripe = require('stripe');\nconst stripe = Stripe('sk_test_YOUR_KEY');` },
+    { title:'Create Payment Intent', code:`const paymentIntent = await stripe.paymentIntents.create({\n  amount: 2000,          // $20.00 in cents\n  currency: 'usd',\n  payment_method_types: ['card'],\n});\nconsole.log(paymentIntent.client_secret);` },
+    { title:'Create Customer', code:`const customer = await stripe.customers.create({\n  name: 'Ahmed Al Mansoori',\n  email: 'ahmed@example.ae',\n  phone: '+971501234567',\n});\nconsole.log(customer.id); // cus_xxx` },
+    { title:'Create Product + Price', code:`const product = await stripe.products.create({ name: 'Premium Plan' });\n\nconst price = await stripe.prices.create({\n  product: product.id,\n  unit_amount: 2999,   // $29.99\n  currency: 'usd',\n  recurring: { interval: 'month' },\n});` },
+    { title:'Create Subscription', code:`const subscription = await stripe.subscriptions.create({\n  customer: 'cus_xxx',\n  items: [{ price: 'price_xxx' }],\n  payment_behavior: 'default_incomplete',\n  expand: ['latest_invoice.payment_intent'],\n});` },
+    { title:'Issue Refund', code:`const refund = await stripe.refunds.create({\n  payment_intent: 'pi_xxx',\n  // amount: 1000,  // partial refund in cents\n});` },
+    { title:'List Events', code:`const events = await stripe.events.list({\n  limit: 20,\n  type: 'payment_intent.succeeded',\n});\nevents.data.forEach(e => console.log(e.type, e.created));` },
+  ],
+  python: [
+    { title:'Install Stripe SDK', code:`pip install stripe` },
+    { title:'Initialize', code:`import stripe\nstripe.api_key = 'sk_test_YOUR_KEY'` },
+    { title:'Create Payment Intent', code:`payment_intent = stripe.PaymentIntent.create(\n    amount=2000,\n    currency='usd',\n    payment_method_types=['card'],\n)\nprint(payment_intent.client_secret)` },
+    { title:'Create Customer', code:`customer = stripe.Customer.create(\n    name='Ahmed Al Mansoori',\n    email='ahmed@example.ae',\n    phone='+971501234567',\n)\nprint(customer.id)` },
+    { title:'Create Product + Price', code:`product = stripe.Product.create(name='Premium Plan')\n\nprice = stripe.Price.create(\n    product=product.id,\n    unit_amount=2999,\n    currency='usd',\n    recurring={'interval': 'month'},\n)` },
+    { title:'Create Subscription', code:`subscription = stripe.Subscription.create(\n    customer='cus_xxx',\n    items=[{'price': 'price_xxx'}],\n    expand=['latest_invoice.payment_intent'],\n)` },
+    { title:'Issue Refund', code:`refund = stripe.Refund.create(\n    payment_intent='pi_xxx',\n)` },
+    { title:'List Events', code:`events = stripe.Event.list(limit=20, type='payment_intent.succeeded')\nfor event in events.data:\n    print(event.type, event.created)` },
+  ],
+  curl: [
+    { title:'Create Payment Intent', code:`curl https://api.stripe.com/v1/payment_intents \\\n  -u sk_test_YOUR_KEY: \\\n  -d amount=2000 \\\n  -d currency=usd \\\n  -d "payment_method_types[]=card"` },
+    { title:'Create Customer', code:`curl https://api.stripe.com/v1/customers \\\n  -u sk_test_YOUR_KEY: \\\n  -d name="Ahmed Al Mansoori" \\\n  -d email="ahmed@example.ae"` },
+    { title:'List Payment Intents', code:`curl "https://api.stripe.com/v1/payment_intents?limit=20" \\\n  -u sk_test_YOUR_KEY:` },
+    { title:'Issue Refund', code:`curl https://api.stripe.com/v1/refunds \\\n  -u sk_test_YOUR_KEY: \\\n  -d payment_intent=pi_xxx` },
+    { title:'Create Product', code:`curl https://api.stripe.com/v1/products \\\n  -u sk_test_YOUR_KEY: \\\n  -d name="Premium Plan"` },
+    { title:'Create Price', code:`curl https://api.stripe.com/v1/prices \\\n  -u sk_test_YOUR_KEY: \\\n  -d product=prod_xxx \\\n  -d unit_amount=2999 \\\n  -d currency=usd \\\n  -d "recurring[interval]=month"` },
+    { title:'Create Subscription', code:`curl https://api.stripe.com/v1/subscriptions \\\n  -u sk_test_YOUR_KEY: \\\n  -d customer=cus_xxx \\\n  -d "items[0][price]=price_xxx"` },
+    { title:'List Events', code:`curl "https://api.stripe.com/v1/events?limit=20&type=payment_intent.succeeded" \\\n  -u sk_test_YOUR_KEY:` },
+  ]
+};
+
+function renderSnippets(){
+  ['node','python','curl'].forEach(lang=>{
+    $(`snippets-${lang}`).innerHTML = snippets[lang].map(s=>`
+      <div class="card">
+        <div class="card-header" style="padding:10px 16px;">
+          <div class="card-title" style="font-family:var(--mono);font-size:13px;">${s.title}</div>
+        </div>
+        <div style="position:relative;">
+          <div class="code-block" style="border-radius:0 0 var(--radius-lg) var(--radius-lg);">${escHtml(s.code)}</div>
+          <button class="copy-btn" onclick="copySnippet(this,'${btoa(s.code)}')">Copy</button>
+        </div>
+      </div>`).join('');
+  });
+}
+
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function copySnippet(btn,b64){ navigator.clipboard.writeText(atob(b64)); btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy',2000); }
+
+// ── ADCB Bank Integration ─────────────────────────────────────────────────────
+async function adcbGetBalance(e) {
+  e.preventDefault();
+  const accountId = $('adcb-bal-accountid').value.trim();
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Checking...';
+  try {
+    const data = await api('GET', `/api/adcb/accounts/${accountId}/balance`);
+    $('adcb-bal-result').innerHTML = `
+      <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:14px;">
+        <div style="font-weight:600;color:#166534;margin-bottom:8px;">✅ Account Found</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+          <div><span style="color:#6b7280;">Account ID</span><br><strong>${data.accountId || accountId}</strong></div>
+          <div><span style="color:#6b7280;">Currency</span><br><strong>${data.currency || '—'}</strong></div>
+          <div><span style="color:#6b7280;">Status</span><br><strong>${data.accountStatus || '—'}</strong></div>
+          <div><span style="color:#6b7280;">Available Balance</span><br><strong>${data.onlineActualBalance !== undefined ? Number(data.onlineActualBalance).toLocaleString() : '—'}</strong></div>
+        </div>
+      </div>`;
+    $('adcb-cred-accountid').value = accountId;
+  } catch (err) {
+    $('adcb-bal-result').innerHTML = `<div style="color:#dc2626;padding:10px;background:#fef2f2;border-radius:6px;">❌ ${err.message}</div>`;
+  } finally { btn.disabled = false; btn.textContent = '🔍 Check Balance'; }
+}
+
+async function adcbGetDetails(e) {
+  e.preventDefault();
+  const accountId = $('adcb-det-accountid').value.trim();
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Loading...';
+  try {
+    const data = await api('GET', `/api/adcb/accounts/${accountId}/details`);
+    const base = data.baseDetails || data;
+    $('adcb-det-result').innerHTML = `
+      <div style="background:#f8faff;border:1px solid #c7d2fe;border-radius:8px;padding:14px;font-size:13px;">
+        <div style="font-weight:600;color:#3730a3;margin-bottom:8px;">📋 Account Details</div>
+        <pre style="white-space:pre-wrap;word-break:break-all;font-size:11px;color:#374151;max-height:200px;overflow-y:auto;">${JSON.stringify(data, null, 2)}</pre>
+      </div>`;
+  } catch (err) {
+    $('adcb-det-result').innerHTML = `<div style="color:#dc2626;padding:10px;background:#fef2f2;border-radius:6px;">❌ ${err.message}</div>`;
+  } finally { btn.disabled = false; btn.textContent = '📄 Get Details'; }
+}
+
+async function adcbCreditAccount(e) {
+  e.preventDefault();
+  const accountId = $('adcb-cred-accountid').value.trim();
+  const amount    = $('adcb-cred-amount').value.trim();
+  const currency  = $('adcb-cred-currency').value;
+  const desc      = $('adcb-cred-desc').value.trim() || 'Stripe payment settlement';
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Crediting...';
+  try {
+    const data = await api('POST', `/api/adcb/accounts/${accountId}/credit`, { amount, currency, description: desc });
+    if (data.success) {
+      $('adcb-cred-result').innerHTML = `
+        <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:14px;">
+          <div style="font-weight:600;color:#166534;margin-bottom:8px;">✅ Account Credited Successfully</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+            <div><span style="color:#6b7280;">Account</span><br><strong>${accountId}</strong></div>
+            <div><span style="color:#6b7280;">Amount</span><br><strong>${currency} ${Number(amount).toLocaleString()}</strong></div>
+            <div><span style="color:#6b7280;">Reference</span><br><strong style="font-family:monospace;font-size:11px;">${data.reference || '—'}</strong></div>
+            <div><span style="color:#6b7280;">Status</span><br><strong>${data.status || 'success'}</strong></div>
+          </div>
+        </div>`;
+      toast(`Temenos account ${accountId} credited ${currency} ${amount}`, 'success');
+    } else { throw new Error(data.error || 'Credit failed'); }
+  } catch (err) {
+    $('adcb-cred-result').innerHTML = `<div style="color:#dc2626;padding:10px;background:#fef2f2;border-radius:6px;">❌ ${err.message}</div>`;
+    toast(err.message, 'error');
+  } finally { btn.disabled = false; btn.textContent = '💸 Credit Temenos Account'; }
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+(async()=>{
+  try{
+    const d=await api('GET','/api/auth/status');
+    if(d.authenticated){
+      $('connect-page').style.display='none';
+      $('app').style.display='flex';
+      const mb=$('mode-badge');
+      mb.textContent=d.mode; mb.className=`mode-badge mode-${d.mode.toLowerCase()}`;
+      loadDashboard();
+    }
+  }catch(_){}
+})();
+</script>
+</body>
+</html>
